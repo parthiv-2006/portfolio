@@ -1,8 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
-import sans from '../fonts/instrument-sans-latin-wght-normal.woff2?url';
-import serif from '../fonts/instrument-serif-latin-400-normal.woff2?url';
+import sans from '../fonts/archivo-latin-wght-normal.woff2?url';
+import serif from '../fonts/literata-latin-wght-normal.woff2?url';
 import home from '../data/home.json';
 
 interface Props {
@@ -12,9 +12,11 @@ interface Props {
   noindex?: boolean;
   theme?: string;
   schema?: Record<string, unknown>;
+  /** The home page carries the name in its heading, so the bar leaves it out. */
+  home?: boolean;
 }
 
-const { title, description, ogImage = '/og/home.jpg', noindex = false, theme = '#15264A', schema } = Astro.props;
+const { title, description, ogImage = '/og/home.jpg', noindex = false, theme = '#A9D0EE', schema, home: isHome = false } = Astro.props;
 const { contact } = home;
 
 // The build writes work/foundry.html, but the public address has no extension.
@@ -58,7 +60,7 @@ const image = new URL(ogImage, Astro.site).href;
               target.classList.add('play');
               seen.unobserve(target);
             }
-          }, { threshold: 0.35, rootMargin: '0px 0px -12% 0px' });
+          }, { rootMargin: '0px 0px -30% 0px' });
           document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
         });
       }
@@ -68,24 +70,24 @@ const image = new URL(ogImage, Astro.site).href;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="name" href="/">Parthiv Paul</a>
+        {!isHome && <a class="name" href="/">Parthiv Paul</a>}
         <nav aria-label="Main">
-          <a href="/#work">Work</a>
+          <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
+          <a href="#contact">Contact</a>
           <a href={contact.resume}>Resume</a>
         </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="foot">
+    <footer class="foot" id="contact">
       <div class="wrap">
-        <h2>{contact.heading}</h2>
-        <div class="links">
-          <a class="button" href={`mailto:${contact.email}`}>Email me</a>
+        <h2><a href={`mailto:${contact.email}`}>{contact.email}</a></h2>
+        <p class="links">
+          <a href={contact.resume}>Resume (PDF)</a>
           <a href={contact.linkedin}>LinkedIn</a>
           <a href={contact.github}>GitHub</a>
-          <a href={contact.resume}>Resume</a>
-        </div>
+        </p>
         <p>{contact.aside}</p>
       </div>
     </footer>
