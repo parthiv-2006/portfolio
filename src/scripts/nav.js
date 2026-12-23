@@ -77,18 +77,28 @@ if (!calm && matchMedia('(hover: hover)').matches) {
     twin.style.transform = `translate(${HALF - spot.x * ZOOM}px,${HALF - spot.y * ZOOM}px) scale(${ZOOM})`;
     if (Math.abs(goal.x - spot.x) + Math.abs(goal.y - spot.y) > 0.2) frame ||= requestAnimationFrame(follow);
   };
-  nav.addEventListener('pointermove', ({ pointerType, clientX, clientY }) => {
-    if (pointerType !== 'mouse') return;
-    const box = nav.getBoundingClientRect();
+  let mouse = null;
+  const aim = () => {
+    const { clientX, clientY } = mouse, box = nav.getBoundingClientRect();
     goal.x = clientX - box.left;
     goal.y = box.height / 2 + (clientY - box.top - box.height / 2) * 0.35;
+    twin.className = 'bar-links' + (nav.classList.contains('named') ? ' named' : '');
+    twin.style.width = `${box.width}px`;
     if (!glass.classList.contains('on')) {
-      twin.className = 'bar-links' + (nav.classList.contains('named') ? ' named' : '');
-      twin.style.width = `${box.width}px`;
       Object.assign(spot, goal);
       glass.classList.add('on');
     }
     frame ||= requestAnimationFrame(follow);
+  };
+  nav.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    mouse = event;
+    aim();
   });
-  nav.addEventListener('pointerleave', () => glass.classList.remove('on'));
+  nav.addEventListener('pointerleave', () => {
+    mouse = null;
+    glass.classList.remove('on');
+  });
+  // The bar can change width under a mouse that isn't moving.
+  new ResizeObserver(() => mouse && aim()).observe(nav);
 }
