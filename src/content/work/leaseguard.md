@@ -4,7 +4,9 @@ published: true
 slug: leaseguard
 title: "Helping Ontario tenants read a lease before they sign it"
 shortTitle: "LeaseGuard"
-summary: "Leases often include terms Ontario law doesn’t allow, and most tenants can’t tell which ones. I built a tool that flags them in plain English."
+summary: "I built a tool that flags the terms Ontario law doesn’t allow, in plain English."
+problem: "Leases often include terms Ontario law doesn’t allow, and most tenants can’t tell which ones."
+decision: "Score every clause with fixed rules instead of AI, and show the source for every flag."
 description: "How I scoped and built LeaseGuard, a tool that checks Ontario leases for terms the law doesn’t allow."
 role: "Research, product and build"
 team: "Just me"

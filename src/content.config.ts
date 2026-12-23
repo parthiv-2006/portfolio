@@ -11,6 +11,8 @@ const work = defineCollection({
       title: z.string(),
       shortTitle: z.string(),
       summary: z.string(),
+      problem: z.string(),
+      decision: z.string(),
       description: z.string().max(160),
       role: z.string(),
       team: z.string(),
