@@ -1,0 +1,56 @@
+---
+// LeaseGuard's 45 labelled test clauses, stacked by the score its scorer returned.
+// Radios do the picking, so it works without JavaScript and is a single tab stop.
+import clauses from '../data/clauses.json';
+
+const first = 2;
+const heights = new Map<number, number>();
+const bricks = clauses
+  .toSorted((a, b) => a.score - b.score || a.id - b.id)
+  .map((clause) => {
+    const row = heights.get(clause.score) ?? 0;
+    heights.set(clause.score, row + 1);
+    // Before sorting, every clause sits in a mixed wall ten across.
+    const spot = (clause.id * 19) % 45;
+    const [before, after] = clause.mark ? clause.text.split(clause.mark) : [clause.text, ''];
+    return {
+      ...clause,
+      before,
+      after,
+      row,
+      style: `--c:${clause.score};--r:${10 - row};--x:${(spot % 10) + 1 - clause.score};--y:${row - Math.floor(spot / 10)};--o:${spot}`,
+    };
+  })
+  // Top to bottom in each column, so the arrow keys move the way they point.
+  .toSorted((a, b) => a.score - b.score || b.row - a.row);
+---
+
+<div class="chart fig">
+  <fieldset>
+    <legend class="sr">Pick a clause to read it</legend>
+    <ul class="bricks">
+      {
+        bricks.map(({ id, name, text, score, problem, before, mark, after, note, style }) => (
+          <li style={style} class:list={{ long: text.length > 150 }}>
+            <input type="radio" name="clause" id={`pick-${id}`} value={id} checked={id === first} aria-describedby={`clause-${id}`} />
+            <label class:list={['brick', { bad: problem }]} for={`pick-${id}`}>
+              <span>{name}<span class="sr">, scored {score}</span></span>
+            </label>
+            <div class="read" id={`clause-${id}`}>
+              <p class="score"><b>{score}</b> {problem ? 'Flagged' : 'Not flagged'}</p>
+              <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
+              <p>{note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </fieldset>
+  <ol class="axis" aria-hidden="true">
+    {Array.from({ length: 10 }, (_, i) => <li>{i + 1}</li>)}
+  </ol>
+  <div class="sides">
+    <p><b>22 fair clauses</b> scored 1 to 4</p>
+    <p><b>23 problem clauses</b> scored 5 to 10</p>
+  </div>
+</div>

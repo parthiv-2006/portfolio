@@ -1,0 +1,25 @@
+---
+// Two real test clauses that look alike and score differently.
+import clauses from '../data/clauses.json';
+
+interface Props {
+  ids: [number, number];
+}
+
+const pair = Astro.props.ids.map((id) => clauses.find((clause) => clause.id === id)!);
+---
+
+<div class="pair">
+  {
+    pair.map(({ text, mark, score, problem, note }) => {
+      const [before, after] = mark ? text.split(mark) : [text, ''];
+      return (
+        <div>
+          <p class="score"><b>{score}</b> {problem ? 'Flagged' : 'Not flagged'}</p>
+          <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
+          <p>{note}</p>
+        </div>
+      );
+    })
+  }
+</div>
