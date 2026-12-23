@@ -26,11 +26,14 @@ const place = (problem: boolean, centre: number) => {
     const far = 0.5 * Math.sqrt((spot + 0.5) / 45);
     const [before, after] = clause.mark ? clause.text.split(clause.mark) : [clause.text, ''];
     const x = spots[i].x + centre;
+    const start = fly
+      ? `--rx:${(0.5 + far * Math.cos(spot * 2.4)).toFixed(3)};--ry:${(0.5 + far * Math.sin(spot * 2.4)).toFixed(3)};--rs:${(0.62 + ((spot * 7) % 10) * 0.065).toFixed(2)}`
+      : `--fx:${(-4.8 + spot * 0.218).toFixed(2)};--fy:${(((clause.id * 31) % 17) / 3.4 - 2.4).toFixed(2)}`;
     return {
       ...clause,
       before,
       after,
-      style: `--x:${x.toFixed(2)};--y:${spots[i].y.toFixed(2)};--fx:${(-4.8 + spot * 0.218).toFixed(2)};--fy:${(((clause.id * 31) % 17) / 3.4 - 2.4).toFixed(2)};--o:${spot};--rx:${(0.5 + far * Math.cos(spot * 2.4)).toFixed(3)};--ry:${(0.5 + far * Math.sin(spot * 2.4)).toFixed(3)};--rs:${(0.62 + ((spot * 7) % 10) * 0.065).toFixed(2)}`,
+      style: `--x:${x.toFixed(2)};--y:${spots[i].y.toFixed(2)};--o:${spot};${start}`,
     };
   });
 };
@@ -67,14 +70,15 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
       (() => {
         const chart = document.querySelector('.fly');
         const hero = document.querySelector('.intro');
-        if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!hero || calm.matches) return;
         const clamp = (n) => Math.min(1, Math.max(0, n));
         // The radio buttons never move, so each one marks where its dot belongs.
         const dots = [...chart.querySelectorAll('.dot')].map((el) => {
           const read = (key) => Number(el.style.getPropertyValue(key));
           return { el, slot: el.previousElementSibling, order: read('--o'), rx: read('--rx') - 0.5, ry: read('--ry') - 0.5, size: read('--rs') };
         });
-        let end = 1, now = -1, used = false, pushed = false, frame = 0, box;
+        let end = 1, now = -1, used = false, pushed = false, frame = 0, wide = innerWidth, box;
 
         const middle = (el) => {
           const { left, top, width, height } = el.getBoundingClientRect();
@@ -89,16 +93,20 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
           };
           const photo = hero.querySelector('img').getBoundingClientRect();
           const right = hero.getBoundingClientRect().right - parseFloat(getComputedStyle(hero).paddingRight);
-          let left = photo.right + 24, top = photo.top, bottom = photo.bottom;
+          let left = photo.right + 24, top = photo.top, bottom = photo.bottom, thin = true;
           if (innerWidth >= 700) {
             const name = text('h1'), goal = text('.goal'), about = text('.goal + p');
-            left = Math.max(name.right, goal.right) + 40;
-            bottom = about.right < left ? hero.querySelector('.links').getBoundingClientRect().bottom : goal.bottom;
+            const beside = Math.max(name.right, goal.right) + 40;
+            if (right - beside > 200) {
+              left = beside;
+              bottom = about.right < left ? hero.querySelector('.links').getBoundingClientRect().bottom : goal.bottom;
+              thin = innerWidth < 800;
+            }
           }
           const dot = dots[0].el.offsetWidth;
           const size = Math.min(1, (Math.sqrt(((right - left) * (bottom - top)) / dots.length) * 0.74) / dot);
           const pad = dot * size * 1.2;
-          box = { x: (left + right) / 2 + scrollX, y: (top + bottom) / 2 + scrollY, w: right - left - pad, h: bottom - top - pad, size };
+          box = { x: (left + right) / 2 + scrollX, y: (top + bottom) / 2 + scrollY, w: right - left - pad, h: bottom - top - pad, size, thin };
           // Every dot is laid out from the same point, the middle of the chart.
           dots[0].el.style.translate = 'none';
           const [cx, cy] = middle(dots[0].el);
@@ -111,8 +119,8 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
           now = -1;
           wake();
         };
+        // Where the dots cross the text on their way down, they fade until they land.
         const draw = () => {
-          const thin = innerWidth < 800; // there the dots cross the text, so they fade until they land
           chart.classList.toggle('loose', now < 1);
           for (const { el, order, size, from, to } of dots) {
             const k = clamp((now - order * 0.009) / 0.6);
@@ -120,7 +128,7 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
             const done = now === 1;
             el.style.translate = done ? '' : `${from[0] + (to[0] - from[0]) * t}px ${from[1] + (to[1] - from[1]) * t}px`;
             el.style.scale = done ? '' : t + box.size * size * (1 - t);
-            el.style.opacity = done || !thin ? '' : 1 - 3.2 * t * (1 - t);
+            el.style.opacity = done || !box.thin ? '' : 1 - 3.2 * t * (1 - t);
             el.style.setProperty('--on', clamp((t - 0.7) / 0.3));
           }
         };
@@ -149,7 +157,18 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
         chart.classList.add('enter');
         document.fonts.ready.then(measure);
         addEventListener('load', measure);
-        addEventListener('resize', measure);
+        // A phone's address bar changes only the height, so that is ignored.
+        addEventListener('resize', () => {
+          if (innerWidth === wide) return;
+          wide = innerWidth;
+          measure();
+        });
+        calm.addEventListener('change', () => {
+          if (!calm.matches) return;
+          used = true;
+          now = -1;
+          wake();
+        });
         addEventListener('scroll', wake, { passive: true });
         hero.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && now < 0.02 && push(e.pageX, e.pageY));
         hero.addEventListener('pointerleave', () => pushed && push());
