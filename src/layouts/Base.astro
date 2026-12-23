@@ -58,7 +58,7 @@ const image = new URL(ogImage, Astro.site).href;
               target.classList.add('play');
               seen.unobserve(target);
             }
-          }, { threshold: 0.4 });
+          }, { threshold: 0.35, rootMargin: '0px 0px -12% 0px' });
           document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
         });
       }

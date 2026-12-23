@@ -62,6 +62,8 @@ body:not(:has(.hero)) .site-head :focus-visible{outline-color:#fff}
 .need{background:#fff;color:var(--ink);font-weight:600;border-radius:var(--r) var(--r) 0 0}
 .made{background:var(--navy);color:var(--on-navy-soft);font-size:1rem;border-radius:0 0 var(--r) var(--r)}
 .made{text-wrap:balance}
+.made i{float:right;font-style:normal;transition:transform .25s var(--ease)}
+.built a:hover i{transform:translateX(4px)}
 .made b{display:block;color:#fff;font-size:1.125rem}
 
 /* home: work */
@@ -90,7 +92,7 @@ body:not(:has(.hero)) .site-head :focus-visible{outline-color:#fff}
 .exp h3{font-size:1.125rem;line-height:1.55;letter-spacing:-.01em}
 .exp .role{font-weight:600}
 .exp .dates{text-align:right}
-.exp .role+p{font-size:1.0625rem}
+.exp .role+p{font-size:1.0625rem;text-wrap:balance}
 .skills{margin-top:var(--s3);max-width:78ch}
 
 .foot{padding-block:var(--s5)}
@@ -186,6 +188,9 @@ figcaption{color:var(--muted);font-size:1rem;margin-top:12px}
 /* motion: plays once, never moves layout, and is skipped for anyone who prefers less of it */
 @media screen and (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.28s;animation-timing-function:var(--ease)}
+  ::view-transition-old(*){animation:fade .1s linear reverse both}
+  ::view-transition-new(*){animation:fade .2s linear .1s both}
   .hello img{animation:pop .6s var(--ease) backwards}
   .built li{animation:settle .7s var(--ease) calc(.45s + var(--i)*.12s) backwards}
   .built li:nth-child(1){--i:0;--x:-46px;--y:26px;--turn:-7deg}
@@ -194,21 +199,22 @@ figcaption{color:var(--muted);font-size:1rem;margin-top:12px}
   .made{animation:unroll .5s var(--ease) calc(1.15s + var(--i)*.22s) backwards}
 
   .js .fig:not(.play) :is(.steps li,.steps li::after,.dots .on,.verdict){opacity:0}
-  .play .steps li{animation:slide .5s var(--ease) calc(.3s + var(--k)*.17s) backwards}
-  .play .steps li::after{animation:draw .2s linear calc(.5s + var(--k)*.17s) backwards}
-  .play .steps .key{animation:wipe .55s var(--ease) calc(.3s + var(--k)*.17s) backwards}
+  .play .steps li{animation:slide .5s var(--ease) calc(.1s + var(--k)*.11s) backwards}
+  .play .steps li::after{animation:draw .2s linear calc(.25s + var(--k)*.11s) backwards}
+  .play .steps .key{animation:wipe .55s var(--ease) calc(.1s + var(--k)*.11s) backwards}
   .steps li:nth-child(1){--k:0}.steps li:nth-child(2){--k:1}.steps li:nth-child(3){--k:2}.steps li:nth-child(4){--k:3}.steps li:nth-child(5){--k:4}
   .play .sheet .q{animation:nudge .5s ease-in-out .05s}
-  .play mark{animation:mark .7s var(--ease) .25s backwards}
-  .play .verdict{animation:slide .5s var(--ease) .8s backwards}
-  .play .dots .on{animation:pop .3s var(--ease) calc(1s + var(--n)*.05s) backwards}
+  .play mark{animation:mark .6s var(--ease) .1s backwards}
+  .play .verdict{animation:slide .45s var(--ease) .4s backwards}
+  .play .dots .on{animation:pop .3s var(--ease) calc(.55s + var(--n)*.05s) backwards}
 
   @supports (animation-timeline:view()){
     .cases .case{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
     :is(.exp li,.brief div,.shots figure){animation:rise linear both;animation-timeline:view();animation-range:cover 0% cover 14%}
-    body:has(.cs-body)::before{content:"";position:fixed;inset:0 0 auto;height:5px;background:var(--sun);transform-origin:0 0;z-index:5;animation:progress linear;animation-timeline:scroll()}
+    body:has(.cs-body)::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--sun);transform-origin:0 0;z-index:5;animation:progress linear;animation-timeline:scroll()}
   }
 }
+@keyframes fade{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 @keyframes settle{from{transform:translate(var(--x),var(--y)) rotate(var(--turn))}}
 @keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -237,6 +243,8 @@ figcaption{color:var(--muted);font-size:1rem;margin-top:12px}
 @media (max-width:560px){
   body{font-size:1.0625rem}
   .hello img{width:60px}
+  .built li:nth-child(n){--x:0px;--turn:-3deg}
+  .built li:nth-child(n+2):nth-child(-n+2){--turn:3deg}
   .hero .wrap{padding-top:var(--s1)}
   .hero h1{margin-top:var(--s2);font-size:2.7rem}
   .goal{font-size:1.125rem;margin-top:var(--s2)}
