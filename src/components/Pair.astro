@@ -15,9 +15,8 @@ const pair = Astro.props.ids.map((id) => clauses.find((clause) => clause.id === 
       const [before, after] = mark ? text.split(mark) : [text, ''];
       return (
         <div>
-          <p class="score"><b>{score}</b> {problem ? 'Flagged' : 'Not flagged'}</p>
           <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
-          <p>{note}</p>
+          <p><b>Risk {score} out of 10{problem ? ', flagged' : ', not flagged'}.</b> {note}</p>
         </div>
       );
     })

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Clauses from '../../components/Clauses.astro';
+import Pair from '../../components/Pair.astro';
 import Matching from '../../components/Matching.astro';
 import { getWork } from '../../data/work';
 
@@ -23,27 +24,40 @@ const { Content } = await render(entry);
 
 <Base title={`${data.shortTitle} | Parthiv Paul`} description={data.description} ogImage={data.ogImage}>
   <article>
-    <header class="wrap cs-head">
-      <h1>{data.title}</h1>
-      <div>
-        <p>{data.role}. {data.team}. {data.timeline}.</p>
-        {
-          data.liveUrl && (
+    {
+      data.figure === 'leaseguard' ? (
+        <header class="wrap cs-head">
+          <Clauses>
+            <h1>{data.title}</h1>
+            <p>{data.role}. {data.team}. {data.timeline}.</p>
             <p class="links">
-              <a href={data.liveUrl}>Try {data.shortTitle}</a>
-              {data.codeUrl && <a href={data.codeUrl}>See the code</a>}
+              <a class="button" href={data.liveUrl}>Try {data.shortTitle}</a>
+              <a href={data.codeUrl}>See the code</a>
             </p>
-          )
-        }
-      </div>
-    </header>
-    <div class="wrap cs-fig">{data.figure === 'leaseguard' ? <Clauses /> : <Matching />}</div>
+          </Clauses>
+        </header>
+      ) : (
+        <header class="wrap cs-head">
+          <h1>{data.title}</h1>
+          <p>{data.role}. {data.team}. {data.timeline}.</p>
+          <Matching />
+        </header>
+      )
+    }
     <div class="band">
       <dl class="wrap brief">
         <div><dt>The problem</dt><dd>{data.problem}</dd></div>
         <div><dt>What {data.team === 'Just me' ? 'I' : 'we'} decided</dt><dd>{data.decision}</dd></div>
         <div><dt>The result</dt><dd>{data.result}</dd></div>
       </dl>
+    {
+      data.figure === 'leaseguard' && (
+        <section class="wrap look">
+          <h2>Both of these give 24 hours’ notice</h2>
+          <Pair ids={[33, 34]} />
+        </section>
+      )
+    }
     <div class="wrap prose"><Content /></div>
     {
       data.images.map((image) => (

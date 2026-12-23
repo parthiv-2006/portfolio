@@ -1,56 +1,53 @@
 ---
-// LeaseGuard's 45 labelled test clauses, stacked by the score its scorer returned.
+// LeaseGuard's 45 labelled test clauses, one dot each, sorted into the fair ones and the problems.
 // Radios do the picking, so it works without JavaScript and is a single tab stop.
 import clauses from '../data/clauses.json';
 
 const first = 2;
-const heights = new Map<number, number>();
-const bricks = clauses
-  .toSorted((a, b) => a.score - b.score || a.id - b.id)
-  .map((clause) => {
-    const row = heights.get(clause.score) ?? 0;
-    heights.set(clause.score, row + 1);
-    // Before sorting, every clause sits in a mixed wall ten across.
+
+// Rows of four and five nest into a rounded honeycomb, and happen to add up to 22 and 23.
+const rows = { fair: [4, 5, 4, 5, 4], problem: [5, 4, 5, 4, 5] };
+const cluster = (counts: number[]) =>
+  counts.flatMap((count, row) => Array.from({ length: count }, (_, i) => ({ x: i - (count - 1) / 2, y: (row - 2) * 0.88 })));
+
+const place = (problem: boolean, centre: number) => {
+  const group = clauses.filter((clause) => clause.problem === problem).toSorted((a, b) => a.score - b.score);
+  const spots = cluster(problem ? rows.problem : rows.fair);
+  return group.map((clause, i) => {
+    // Before sorting, all 45 sit in one loose, mixed cloud.
     const spot = (clause.id * 19) % 45;
     const [before, after] = clause.mark ? clause.text.split(clause.mark) : [clause.text, ''];
+    const x = spots[i].x + centre;
     return {
       ...clause,
       before,
       after,
-      row,
-      style: `--c:${clause.score};--r:${10 - row};--x:${(spot % 10) + 1 - clause.score};--y:${row - Math.floor(spot / 10)};--o:${spot}`,
+      style: `--x:${x.toFixed(2)};--y:${spots[i].y.toFixed(2)};--fx:${(-4.8 + spot * 0.218).toFixed(2)};--fy:${(((clause.id * 31) % 17) / 3.4 - 2.4).toFixed(2)};--o:${spot}`,
     };
-  })
-  // Top to bottom in each column, so the arrow keys move the way they point.
-  .toSorted((a, b) => a.score - b.score || b.row - a.row);
+  });
+};
+
+const dots = [...place(false, -2.75), ...place(true, 2.75)];
 ---
 
 <div class="chart fig">
-  <fieldset>
-    <legend class="sr">Pick a clause to read it</legend>
-    <ul class="bricks">
-      {
-        bricks.map(({ id, name, text, score, problem, before, mark, after, note, style }) => (
-          <li style={style} class:list={{ long: text.length > 150 }}>
-            <input type="radio" name="clause" id={`pick-${id}`} value={id} checked={id === first} aria-describedby={`clause-${id}`} />
-            <label class:list={['brick', { bad: problem }]} for={`pick-${id}`}>
-              <span>{name}<span class="sr">, scored {score}</span></span>
-            </label>
-            <div class="read" id={`clause-${id}`}>
-              <p class="score"><b>{score}</b> {problem ? 'Flagged' : 'Not flagged'}</p>
-              <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
-              <p>{note}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </fieldset>
-  <ol class="axis" aria-hidden="true">
-    {Array.from({ length: 10 }, (_, i) => <li>{i + 1}</li>)}
-  </ol>
-  <div class="sides">
-    <p><b>22 fair clauses</b> scored 1 to 4</p>
-    <p><b>23 problem clauses</b> scored 5 to 10</p>
+  <div class="say"><slot /></div>
+  <div class="group" role="radiogroup" aria-label="Pick a clause to read it">
+    {
+      dots.map(({ id, name, score, problem, before, mark, after, note, style }) => (
+        <>
+          <input type="radio" name="clause" id={`pick-${id}`} value={id} checked={id === first} aria-describedby={`clause-${id}`} style={style} />
+          <label class:list={['dot', { bad: problem }]} for={`pick-${id}`} style={style}>
+            <span class="sr">{name}, scored {score}</span>
+          </label>
+          <div class="read" id={`clause-${id}`}>
+            <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
+            <p><b>Risk {score} out of 10.</b> {note}</p>
+          </div>
+        </>
+      ))
+    }
   </div>
+  <p class="pile">22 fair</p>
+  <p class="pile bad">23 problems</p>
 </div>

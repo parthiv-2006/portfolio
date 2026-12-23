@@ -5,36 +5,26 @@
   },
   "hero": {
     "goal": "I’m looking for a product or business analyst internship for Summer 2027.",
-    "about": "I study computer science at the University of Toronto. In fall 2026 I led a team of seven on a course project for Harvard Business School Foundry. I join Interac in January.",
+    "about": "Computer science at the University of Toronto. Joining Interac in January.",
     "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater."
   },
   "leaseguard": {
-    "heading": "I built a lease checker and tested its scoring on 45 clauses. It flagged all 23 problems and none of the 22 fair ones.",
-    "text": "LeaseGuard scores each clause in an Ontario lease from 1 to 10 for risk. I labelled the test clauses myself. Pick one to read it.",
-    "pair": {
-      "ids": [
-        33,
-        34
-      ],
-      "heading": "Both of these give 24 hours’ notice",
-      "text": "One gets flagged and the other doesn’t. The score comes from fixed rules, not AI, so I can explain why. It gives information, not legal advice."
-    }
+    "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
+    "text": "Each dot is a clause I labelled and tested. Pick one."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",
-    "role": "University of Toronto course project for an external client. Team Lead, September to December 2026.",
-    "text": [
-      "Staff were matching 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets. I interviewed the staff, mapped how a match was made, then wrote the product spec and user stories.",
-      "My team of seven built a platform that suggests mentors in order, and nothing goes out until someone on staff approves it. I put off reminder emails and rating edits, because both needed ratings to exist first.",
-      "The third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
-    ]
+    "text": "I led a team of seven on a UofT course project. Staff were matching founders with mentors in spreadsheets, so I interviewed them, wrote the spec, and we built a tool that suggests matches."
   },
   "angler": {
-    "text": "I built Angler on my own in 10 days. It helps decide which ad to make next.",
+    "role": "Solo project",
+    "dates": "Built in 10 days",
+    "text": "It helps decide which ad to make next.",
     "url": "https://www.angler.software"
   },
   "experience": {
     "heading": "Experience",
+    "text": "Pick a role to see what I did.",
     "items": [
       {
         "org": "Interac",
@@ -46,7 +36,7 @@
         "org": "Harvard Business School Foundry",
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning."
+        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
       },
       {
         "org": "Applied Optimal",
@@ -85,7 +75,7 @@
         "detail": "Dean’s List both years."
       }
     ],
-    "skills": "Requirements gathering, user stories, process mapping and backlog prioritization. Jira, Excel, SQL and Python."
+    "skills": "I use Jira, Excel, SQL and Python."
   },
   "contact": {
     "email": "parthiv.paul@mail.utoronto.ca",

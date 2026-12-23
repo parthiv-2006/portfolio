@@ -1,36 +1,34 @@
 ---
 // An illustration of how a match gets made. None of it is Foundry's data.
-const W = 720, H = 460, box = 74;
-const founders = 9, mentors = 12;
-const fy = (i: number) => 14 + (i * (H - 28 - 24)) / (founders - 1);
-const my = (i: number) => 6 + (i * (H - 12 - 24)) / (mentors - 1);
-// For each founder: the mentors suggested, best first, and which one staff approved.
+const W = 720, H = 420, edge = 22;
+const founders = 6, mentors = 8;
+const fy = (i: number) => 52 + (i * (H - 104)) / (founders - 1);
+const my = (i: number) => edge + (i * (H - edge * 2)) / (mentors - 1);
+// For each founder: the mentors suggested, and which one staff approved.
 const picks: [number[], number][] = [
-  [[1, 3, 0], 1], [[0, 4, 2], 0], [[4, 2, 6], 4], [[3, 5, 8], 5], [[2, 7, 4], 2],
-  [[8, 6, 10], 8], [[7, 9, 5], 9], [[11, 8, 6], 11], [[10, 9, 7], 10],
+  [[1, 2, 0], 1], [[0, 3], 0], [[4, 2, 5], 4], [[3, 5, 2], 2], [[7, 6, 4], 7], [[6, 5, 7], 6],
 ];
 const approved = new Set(picks.map(([, m]) => m));
-const line = (f: number, m: number) => {
-  const a = fy(f) + 12, b = my(m) + 12;
-  return `M${box} ${a}C${W * 0.42} ${a} ${W * 0.58} ${b} ${W - box} ${b}`;
-};
+const line = (f: number, m: number) =>
+  `M${edge} ${fy(f)}C${W * 0.45} ${fy(f)} ${W * 0.55} ${my(m)} ${W - edge} ${my(m)}`;
+// A zero-length line with a round cap stays a true circle however the drawing stretches.
+const dot = (x: number, y: number) => `M${x} ${y}h.01`;
 ---
 
 <figure class="match fig">
   <div class="ends" aria-hidden="true"><span>Founders</span><span>Mentors</span></div>
-  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Nine founders on the left, twelve mentors on the right. Each founder has three suggested mentors, and one line is marked as the match staff approved.">
-    <g class="maybe">
-      {picks.map(([ms], f) => <g>{ms.map((m) => <path d={line(f, m)} />)}</g>)}
-    </g>
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Six founders on the left and eight mentors on the right. Each founder has a few suggested mentors, and one line is marked as the match staff approved.">
+    <g class="maybe">{picks.map(([ms], f) => ms.map((m) => <path d={line(f, m)} />))}</g>
     <g class="yes">{picks.map(([, m], f) => <path d={line(f, m)} />)}</g>
-    <g>{picks.map((_, f) => <rect x="1" y={fy(f)} width={box} height="24" />)}</g>
-    <g>
+    <g class="node">
+      {picks.map((_, f) => <path d={dot(edge, fy(f))} />)}
       {Array.from({ length: mentors }, (_, m) => (
-        <rect class:list={{ free: !approved.has(m) }} x={W - box - 1} y={my(m)} width={box} height="24" />
+        <>
+          <path d={dot(W - edge, my(m))} />
+          {!approved.has(m) && <path class="free" d={dot(W - edge, my(m))} />}
+        </>
       ))}
     </g>
   </svg>
-  <figcaption>
-    Thin lines are mentors the rules suggest. The blue line is the match staff approve. This is an illustration, not Foundry’s data.
-  </figcaption>
+  <figcaption>Thin lines are suggestions. Blue is the match staff approve. An illustration, not Foundry’s data.</figcaption>
 </figure>

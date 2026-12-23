@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Clauses from '../components/Clauses.astro';
 import Matching from '../components/Matching.astro';
-import Pair from '../components/Pair.astro';
 import home from '../data/home.json';
 import { getWork } from '../data/work';
 import photo from '../assets/parthiv.webp';
@@ -24,43 +23,28 @@ const schema = {
 
 <Base title={seo.title} description={seo.description} schema={schema} home>
   <section class="intro wrap">
-    <div>
-      <h1>Parthiv Paul</h1>
-      <p class="goal">{hero.goal}</p>
-    </div>
-    <div class="about">
-      <Image src={photo} alt={hero.photoAlt} widths={[176, 264]} sizes="88px" width={264} loading="eager" />
-      <div>
-        <p>{hero.about}</p>
-        <p class="links">
-          <a href={contact.resume}>Resume (PDF)</a>
-          <a href={`mailto:${contact.email}`}>Email</a>
-          <a href={contact.linkedin}>LinkedIn</a>
-        </p>
-      </div>
-    </div>
+    <Image src={photo} alt={hero.photoAlt} widths={[240, 360]} sizes="120px" width={360} loading="eager" />
+    <h1>Parthiv Paul</h1>
+    <p class="goal">{hero.goal}</p>
+    <p>{hero.about}</p>
+    <p class="links">
+      <a class="button" href={contact.resume}>See my resume</a>
+      <a href={`mailto:${contact.email}`}>Email me</a>
+    </p>
   </section>
 
   <div id="projects">
     {
       lease && (
         <section class="wrap tested">
-          <div class="finding">
+          <Clauses>
             <h2>{leaseguard.heading}</h2>
             <p>{leaseguard.text}</p>
-          </div>
-          <Clauses />
-          <div class="close">
-            <div>
-              <h3>{leaseguard.pair.heading}</h3>
-              <p>{leaseguard.pair.text}</p>
-              <p class="links">
-                <a href="/work/leaseguard">How I built LeaseGuard</a>
-                <a href={lease.liveUrl}>Try it</a>
-              </p>
-            </div>
-            <Pair ids={leaseguard.pair.ids as [number, number]} />
-          </div>
+            <p class="links">
+              <a href="/work/leaseguard">How I built LeaseGuard</a>
+              <a href={lease.liveUrl}>Try it</a>
+            </p>
+          </Clauses>
         </section>
       )
     }
@@ -70,8 +54,7 @@ const schema = {
           <div class="wrap matching">
             <div>
               <h2>{foundry.heading}</h2>
-              <p class="role">{foundry.role}</p>
-              {foundry.text.map((text) => <p>{text}</p>)}
+              <p>{foundry.text}</p>
               <p class="links"><a href="/work/foundry">How we built it</a></p>
             </div>
             <Matching />
@@ -83,21 +66,25 @@ const schema = {
 
   <section id="experience" class="band"><div class="wrap exp">
     <h2>{experience.heading}</h2>
-    <ol>
+    <p>{experience.text}</p>
+    <ul>
       {
         experience.items.map(({ org, role, dates, detail }) => (
           <li>
-            <h3>{org}</h3>
-            <p class="role">{role}</p>
-            <p class="detail">{detail}</p>
-            <p class="dates">{dates}</p>
+            <details>
+              <summary><h3>{org}</h3> <span>{role}</span> <span class="dates">{dates}</span></summary>
+              <p>{detail}</p>
+            </details>
           </li>
         ))
       }
-    </ol>
-    <div class="extra">
-      <p>{experience.skills}</p>
-      <p>{angler.text} <a href={angler.url}>Open Angler</a></p>
-    </div>
+      <li>
+        <details>
+          <summary><h3>Angler</h3> <span>{angler.role}</span> <span class="dates">{angler.dates}</span></summary>
+          <p>{angler.text} <a href={angler.url}>Open Angler</a></p>
+        </details>
+      </li>
+    </ul>
+    <p>{experience.skills}</p>
   </div></section>
 </Base>
