@@ -9,7 +9,7 @@ description: "How I led a seven-person team building a platform to replace the s
 role: "Team Lead"
 team: "7 people, University of Toronto course project for an external client"
 timeline: "September to December 2026"
-result: "Third release shipped on time with everything planned. Nominated by course staff as a top team for UofT's CS Project Showcase."
+result: "Third release shipped on time with everything planned. Nominated by course staff as a top team for UofT’s CS Project Showcase."
 figure: "foundry"
 figureCaption: "How a match gets made, before and after."
 ogImage: "/og/foundry.jpg"
@@ -29,11 +29,17 @@ Good matching also depended on judgment. Staff knew things about people that no 
 
 ## What we decided
 
-**Rules rank the mentors and staff approve every match.** The platform puts mentors in order using clear rules and adds a short reason for each suggestion. Nothing goes out until a person on staff approves it. AI writes the short reason. It doesn't choose the mentor.
+### Rules rank the mentors and staff approve every match
 
-**Ratings are private and go both ways.** Founders and mentors each rate a session, and the other person doesn't see it. That makes it easier to be honest, and it gives staff a signal about how sessions are going.
+The platform puts mentors in order using clear rules and adds a short reason for each suggestion. Nothing goes out until a person on staff approves it. AI writes the short reason. It doesn’t choose the mentor.
 
-**Ratings came before everything built on top of them.** Editing a rating, reminder emails and per-mentor averages were all reasonable requests. None of them mattered until ratings existed, so I scheduled them for a later release.
+### Ratings are private and go both ways
+
+Founders and mentors each rate a session, and the other person doesn’t see it. That makes it easier to be honest, and it gives staff a signal about how sessions are going.
+
+### Ratings came before everything built on top of them
+
+Editing a rating, reminder emails and per-mentor averages were all reasonable requests. None of them mattered until ratings existed, so I scheduled them for a later release.
 
 ## How I ran it
 
@@ -43,10 +49,10 @@ For the third release, no task started until it had an owner and acceptance crit
 
 ## What happened
 
-The third release shipped on time with everything we had planned. Course staff nominated us as a top team for the University of Toronto's CS Project Showcase.
+The third release shipped on time with everything we had planned. Course staff nominated us as a top team for the University of Toronto’s CS Project Showcase.
 
 We handed the platform over to Foundry at the end of the course.
 
-## What I'd measure next
+## What I’d measure next
 
-I'd want to know how long a match takes from request to approval, and how often staff override the top suggestion. If they override it a lot, the rules are missing something staff know, and that's where I'd go back and ask questions.
+I’d want to know how long a match takes from request to approval, and how often staff override the top suggestion. If they override it a lot, the rules are missing something staff know, and that’s where I’d go back and ask questions.

@@ -4,8 +4,8 @@ published: true
 slug: leaseguard
 title: "Helping Ontario tenants read a lease before they sign it"
 shortTitle: "LeaseGuard"
-summary: "Leases often include terms Ontario law doesn't allow, and most tenants can't tell which ones. I built a tool that flags them in plain English."
-description: "How I scoped and built LeaseGuard, a tool that checks Ontario leases for terms the law doesn't allow."
+summary: "Leases often include terms Ontario law doesn’t allow, and most tenants can’t tell which ones. I built a tool that flags them in plain English."
+description: "How I scoped and built LeaseGuard, a tool that checks Ontario leases for terms the law doesn’t allow."
 role: "Research, product and build"
 team: "Just me"
 timeline: "2026"
@@ -34,20 +34,28 @@ I read through the Residential Tenancies Act and the complaints tenants raise mo
 
 ## What I decided
 
-**Start with 17 types of violation.** I picked the ones I could tie to a specific rule and left the rest out. A short list that's right is more useful to a tenant than a long one they can't trust.
+### Start with 17 types of violation
 
-**Score with fixed rules instead of AI.** AI helps read the document and explain it. The risk score comes from fixed rules, so the same lease gets the same answer every time and I can explain why.
+I picked the ones I could tie to a specific rule and left the rest out. A short list that’s right is more useful to a tenant than a long one they can’t trust.
 
-**Show the source for every flag.** Each one points back to the rule it came from, so tenants don't have to take the tool's word for it.
+### Score with fixed rules instead of AI
 
-**Treat a lease as private.** People agree before they upload anything, and they can delete their data.
+AI helps read the document and explain it. The risk score comes from fixed rules, so the same lease gets the same answer every time and I can explain why.
+
+### Show the source for every flag
+
+Each one points back to the rule it came from, so tenants don’t have to take the tool’s word for it.
+
+### Treat a lease as private
+
+People agree before they upload anything, and they can delete their data.
 
 ## What happened
 
 LeaseGuard is live. It returns a full report in under 90 seconds: an overall score, red flags, missing protections and points to negotiate. I tested the scoring on 45 labelled cases covering all 17 types, with no false positives.
 
-It gives information and isn't legal advice, and the site says so.
+It gives information and isn’t legal advice, and the site says so.
 
-## What I'd measure next
+## What I’d measure next
 
-My tests show that the rules work on cases I labelled myself. They don't show whether tenants understand the report or act on it. I'd watch a few people use it on their own leases before adding an eighteenth rule.
+My tests show that the rules work on cases I labelled myself. They don’t show whether tenants understand the report or act on it. I’d watch a few people use it on their own leases before adding an eighteenth rule.

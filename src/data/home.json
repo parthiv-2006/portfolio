@@ -5,7 +5,7 @@
   },
   "hero": {
     "statement": "I work out what people need from software, then get it built.",
-    "intro": "I'm Parthiv, a computer science student at the University of Toronto. This fall I led a team of seven on a UofT partner project for Harvard Business School Foundry, building a platform to replace the spreadsheets staff used to match founders with mentors.",
+    "intro": "I’m Parthiv, a computer science student at the University of Toronto. This fall I led a team of seven on a UofT partner project for Harvard Business School Foundry, building a platform to replace the spreadsheets staff used to match founders with mentors.",
     "facts": [
       {
         "label": "Looking for",
@@ -25,7 +25,7 @@
       {
         "label": "Studying",
         "value": "Computer science, University of Toronto",
-        "note": "Dean's List both years, graduating 2028"
+        "note": "Dean’s List both years, graduating 2028"
       }
     ]
   },
@@ -47,7 +47,7 @@
       },
       {
         "title": "Decide what comes first",
-        "text": "I write down what's in, what waits and why. Then I turn it into work a team can pick up.",
+        "text": "I write down what’s in, what waits and why. Then I turn it into work a team can pick up.",
         "skills": [
           "Product specs",
           "User stories",
@@ -67,7 +67,7 @@
       },
       {
         "title": "Build it when that helps",
-        "text": "I can write the code myself, so I know what's hard, what's quick and when AI is the wrong tool.",
+        "text": "I can write the code myself, so I know what’s hard, what’s quick and when AI is the wrong tool.",
         "skills": [
           "Python",
           "LLM APIs",
@@ -87,7 +87,7 @@
             "org": "Interac",
             "role": "Incoming Business Systems & AI Intern",
             "dates": "Jan to Apr 2027",
-            "detail": "I'll work with business systems analysts, product partners and developers to improve how API specifications get reviewed, including testing an AI proof of concept that people check."
+            "detail": "I’ll work with business systems analysts, product partners and developers to improve how API specifications get reviewed, including testing an AI proof of concept that people check."
           },
           {
             "org": "Harvard Business School Foundry",
@@ -100,7 +100,7 @@
             "org": "Applied Optimal",
             "role": "Full-Stack Developer, Contract",
             "dates": "Jul to Sep 2026",
-            "detail": "Led several client meetings, turned a non-technical client's pricing rules into requirements, and walked them through acceptance testing before launch."
+            "detail": "Led several client meetings, turned a non-technical client’s pricing rules into requirements, and walked them through acceptance testing before launch."
           },
           {
             "org": "Velox Systems",
@@ -148,7 +148,7 @@
   "about": {
     "heading": "About",
     "paragraphs": [
-      "I study computer science at the University of Toronto, where I made the Dean's List in both years I've completed. I can build software, but the part I like most comes before that: talking to the people who'll use it and working out which problem is worth solving.",
+      "I study computer science at the University of Toronto, where I made the Dean’s List in both years I’ve completed. I can build software, but the part I like most comes before that: talking to the people who’ll use it and working out which problem is worth solving.",
       "Away from work I travel whenever I can, hike, play guitar, and read more than I probably should."
     ],
     "photo": "parthiv.webp",
