@@ -4,7 +4,7 @@ published: true
 slug: foundry
 title: "Replacing the spreadsheets behind founder and mentor matching"
 shortTitle: "Harvard Business School Foundry"
-summary: "I led a team of seven. Our platform ranks the mentors, and staff approve every match."
+summary: "Our platform ranks the mentors, and staff approve every match."
 problem: "Staff matched 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets."
 decision: "Rules rank the mentors. A person on staff approves every match."
 description: "How I led a seven-person team building a platform to replace the spreadsheets Harvard Business School Foundry used for matching."

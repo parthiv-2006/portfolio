@@ -14,19 +14,19 @@
         {
           "need": "Which mentor fits this founder?",
           "name": "Harvard Business School Foundry",
-          "text": "Matching software where staff make the final call",
+          "text": "Led a team of seven, third release shipped on time",
           "caseStudy": "foundry"
         },
         {
           "need": "Can a landlord put this in a lease?",
           "name": "LeaseGuard",
-          "text": "Flags lease terms Ontario law doesn’t allow",
+          "text": "Checks a lease in under 90 seconds",
           "caseStudy": "leaseguard"
         },
         {
           "need": "Which ad should we make next?",
           "name": "Angler",
-          "text": "Suggests ads from what keeps running for competitors",
+          "text": "Built solo in 10 days",
           "url": "https://www.angler.software"
         }
       ]
@@ -88,7 +88,7 @@
         "detail": "Dean’s List both years."
       }
     ],
-    "skills": "Requirements gathering, process mapping, user stories, backlog prioritization, acceptance testing, SQL, Excel, Python, Jira"
+    "skills": "Requirements gathering, process mapping, user stories, backlog prioritization, SQL, Excel, Jira, Python"
   },
   "contact": {
     "heading": "Hiring for Summer 2027, or want to talk through a project?",
