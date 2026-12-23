@@ -6,55 +6,132 @@
   "hero": {
     "statement": "I work out what people need from software, then get it built.",
     "intro": "I'm Parthiv, a computer science student at the University of Toronto. This fall I led a team of seven on a UofT partner project for Harvard Business School Foundry, building a platform to replace the spreadsheets staff used to match founders with mentors.",
-    "now": "In January I join Interac as a Business Systems & AI Intern. I'm looking for product and business analyst internships for Summer 2027."
+    "facts": [
+      {
+        "label": "Looking for",
+        "value": "Product or business analyst internship",
+        "note": "Summer 2027"
+      },
+      {
+        "label": "Next",
+        "value": "Business Systems & AI Intern, Interac",
+        "note": "January to April 2027"
+      },
+      {
+        "label": "Just finished",
+        "value": "Team Lead, UofT project for Harvard Business School Foundry",
+        "note": "September to December 2026"
+      },
+      {
+        "label": "Studying",
+        "value": "Computer science, University of Toronto",
+        "note": "Dean's List both years, graduating 2028"
+      }
+    ]
   },
   "work": {
     "heading": "Selected work"
   },
+  "approach": {
+    "heading": "How I work",
+    "steps": [
+      {
+        "title": "Find the real problem",
+        "text": "I start with the people doing the work and map what happens today, step by step, before I suggest anything.",
+        "skills": [
+          "Requirements gathering",
+          "Process mapping",
+          "SQL",
+          "Excel"
+        ]
+      },
+      {
+        "title": "Decide what comes first",
+        "text": "I write down what's in, what waits and why. Then I turn it into work a team can pick up.",
+        "skills": [
+          "Product specs",
+          "User stories",
+          "Acceptance criteria",
+          "Backlog prioritization"
+        ]
+      },
+      {
+        "title": "Get it shipped",
+        "text": "Every task has an owner and a clear finish line, and the client tests it before it launches.",
+        "skills": [
+          "Sprint planning",
+          "User acceptance testing",
+          "Stakeholder management",
+          "Jira"
+        ]
+      },
+      {
+        "title": "Build it when that helps",
+        "text": "I can write the code myself, so I know what's hard, what's quick and when AI is the wrong tool.",
+        "skills": [
+          "Python",
+          "LLM APIs",
+          "AI agents",
+          "Evaluating AI output"
+        ]
+      }
+    ]
+  },
   "experience": {
     "heading": "Experience",
-    "items": [
+    "groups": [
       {
-        "org": "Interac",
-        "role": "Incoming Business Systems & AI Intern",
-        "dates": "Jan to Apr 2027",
-        "detail": "I'll work with business systems analysts, product partners and developers to improve how API specifications get reviewed, including testing an AI proof of concept that people check."
+        "name": "Work and client projects",
+        "items": [
+          {
+            "org": "Interac",
+            "role": "Incoming Business Systems & AI Intern",
+            "dates": "Jan to Apr 2027",
+            "detail": "I'll work with business systems analysts, product partners and developers to improve how API specifications get reviewed, including testing an AI proof of concept that people check."
+          },
+          {
+            "org": "Harvard Business School Foundry",
+            "role": "Team Lead",
+            "dates": "Sep to Dec 2026",
+            "detail": "Ran the weekly client meetings, the backlog and release planning for a UofT partner project.",
+            "caseStudy": "foundry"
+          },
+          {
+            "org": "Applied Optimal",
+            "role": "Full-Stack Developer, Contract",
+            "dates": "Jul to Sep 2026",
+            "detail": "Led several client meetings, turned a non-technical client's pricing rules into requirements, and walked them through acceptance testing before launch."
+          },
+          {
+            "org": "Velox Systems",
+            "role": "Software Engineer",
+            "dates": "Jul to Sep 2026",
+            "detail": "Worked directly with the operations supervisor as the only developer on the project."
+          },
+          {
+            "org": "GenLedge",
+            "role": "Software Developer, Contract",
+            "dates": "Mar to May 2026",
+            "detail": "Built the connection that lets AI accounting agents look up live Stripe payment data, and turned payment events into ledger entries automatically."
+          }
+        ]
       },
       {
-        "org": "Harvard Business School Foundry",
-        "role": "Team Lead",
-        "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning for a UofT partner project.",
-        "caseStudy": "foundry"
-      },
-      {
-        "org": "Applied Optimal",
-        "role": "Full-Stack Developer, Contract",
-        "dates": "Jul to Sep 2026",
-        "detail": "Led several client meetings, turned a non-technical client's pricing rules into requirements, and walked them through acceptance testing before launch."
-      },
-      {
-        "org": "Velox Systems",
-        "role": "Software Engineer",
-        "dates": "Jul to Sep 2026",
-        "detail": "Worked directly with the operations supervisor as the only developer on the project."
-      },
-      {
-        "org": "GenLedge",
-        "role": "Software Developer, Contract",
-        "dates": "Mar to May 2026",
-        "detail": "Built the connection that lets AI accounting agents look up live Stripe payment data, and turned payment events into ledger entries automatically."
-      },
-      {
-        "org": "Google Developer Groups, UofT",
-        "role": "Technology Executive",
-        "dates": "Aug 2026 to present",
-        "detail": "Co-hired two associates from 88 applicants and manage their work."
-      },
-      {
-        "org": "UofT Blueprint",
-        "role": "Senior Developer",
-        "dates": "Aug 2026 to present"
+        "name": "On campus",
+        "items": [
+          {
+            "org": "UofT Blueprint",
+            "role": "Senior Developer",
+            "dates": "Aug 2026 to present",
+            "detail": "Building a box score tracker for Canada Basketball, a non-profit, with a student team. I built the form for recording game events and the CSV downloads for camp, player and game data."
+          },
+          {
+            "org": "Google Developer Groups, UofT",
+            "role": "Technology Executive",
+            "dates": "Aug 2026 to present",
+            "detail": "Co-hired two associates from 88 applicants and manage their work."
+          }
+        ]
       }
     ]
   },
