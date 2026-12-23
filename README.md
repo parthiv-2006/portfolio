@@ -1,14 +1,34 @@
-<div align="center">
+# parthivpaul.me
 
-# Parthiv Paul — Portfolio
+My portfolio: who I am, two case studies and my experience. Live at [parthivpaul.me](https://www.parthivpaul.me).
 
-My portfolio site. Built with React, Vite, and Tailwind CSS.
+It is a static [Astro](https://astro.build) site with plain CSS, hosted on Vercel. Every page works without JavaScript. The only script is Vercel Web Analytics.
 
-[![Live](https://img.shields.io/badge/Live-parthivpaul.me-E2A04E?style=flat-square)](https://www.parthivpaul.me/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion)
-[![License: MIT](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
+## Run it
 
-</div>
+You need Node 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev      # local site with live reload
+npm run build    # writes the finished site to dist/
+npm run preview  # serves dist/ locally
+```
+
+`npm run preview` ignores `vercel.json`, so test redirects on a Vercel preview link.
+
+## Change the content
+
+| What | Where |
+|---|---|
+| Home page text | `src/data/home.json` |
+| Case studies | `src/content/work/*.md` |
+| Before and after figures | `src/components/figures/` |
+| Colours, type and spacing | `src/styles/global.css` |
+| Resume | `public/parthiv-paul-resume.pdf` |
+
+Set `published: false` in a case study to remove its page, its home page row, its sitemap entry and every link to it.
+
+## Deploy
+
+`main` deploys to the live site. Push a branch to get a preview link first.
