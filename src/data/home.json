@@ -9,7 +9,7 @@
     "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater."
   },
   "leaseguard": {
-    "heading": "I built a lease checker and tested it on 45 clauses. It flagged all 23 problems and none of the 22 fair ones.",
+    "heading": "I built a lease checker and tested its scoring on 45 clauses. It flagged all 23 problems and none of the 22 fair ones.",
     "text": "LeaseGuard scores each clause in an Ontario lease from 1 to 10 for risk. I labelled the test clauses myself. Pick one to read it.",
     "pair": {
       "ids": [
@@ -24,7 +24,7 @@
     "heading": "Harvard Business School Foundry",
     "role": "University of Toronto course project for an external client. Team Lead, September to December 2026.",
     "text": [
-      "Staff were matching 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets. I interviewed them, mapped how a match was made, then wrote the product spec and user stories.",
+      "Staff were matching 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets. I interviewed the staff, mapped how a match was made, then wrote the product spec and user stories.",
       "My team of seven built a platform that suggests mentors in order, and nothing goes out until someone on staff approves it. I put off reminder emails and rating edits, because both needed ratings to exist first.",
       "The third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
     ]
