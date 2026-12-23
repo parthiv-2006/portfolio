@@ -218,6 +218,13 @@ const measureRoles = (W) => {
     const bar = at(job.bar), row = at(job.el);
     Object.assign(job, { x: bar.x, w: bar.w, y: bar.y + bar.h / 2, top: row.y, low: row.y + row.h, rise: bar.h > 20 ? 7 : 4.5, wave: bar.w / Math.max(1, Math.round(bar.w / (bar.h > 20 ? 44 : 30))) });
   }
+  // The glass never covers the dates or a description someone has opened.
+  const words = document.createRange();
+  geo.clear = 0;
+  for (const el of $$('.dates,[open]>p', roles)) {
+    words.selectNodeContents(el);
+    geo.clear = Math.max(geo.clear, words.getBoundingClientRect().right + 16);
+  }
   let time = 0;
   for (const job of jobs) {
     job.from = time;
@@ -335,8 +342,8 @@ const resting = () => {
   const job = mouse?.job ?? chosen;
   // On a small screen there's no room for the glass, so the dot waits at the end of the line.
   if (!geo.wide) return { x: job.x + job.w - ROLL, y: crest(job, job.x + job.w - ROLL), r: ROLL };
-  const { x, w, y, h } = geo.roles;
-  return { x: clamp(job.x + job.w / 2, x, x + w - geo.rr * 0.8), y: clamp(job.y, y + geo.rr * 0.7, y + h - geo.rr * 0.7), r: geo.rr, py: job.y };
+  const { x, w, y, h } = geo.roles, far = x + w - geo.rr * 0.8;
+  return { x: clamp(job.x + job.w / 2, Math.min(geo.clear + geo.rr, far), far), y: clamp(job.y, y + geo.rr * 0.7, y + h - geo.rr * 0.7), r: geo.rr, py: job.y };
 };
 
 // ---- where the dot should be
@@ -359,6 +366,16 @@ const over = (c) => {
   const x = clamp(c.x, geo.R + 10, W - geo.R - 10), y = clamp(c.y, w.top, w.low);
   return { x, y, r: geo.R, px: c.x - x, py: c.y - y };
 };
+// Someone using the arrow keys needs to see the line they're on, so the glass sits beside it.
+const beside = (c) => {
+  const w = geo.lines, half = c.el.offsetWidth / 2 + geo.R + 14, side = c.x > w.x + w.w / 2 ? -1 : 1;
+  let x = c.x + half * side, y = clamp(c.y, w.top, w.low);
+  if (x < geo.R + 10 || x > document.documentElement.clientWidth - geo.R - 10) {
+    x = over(c).x;
+    y = c.y + (geo.R + 24) * (c.y > w.y + w.h / 2 ? -1 : 1);
+  }
+  return { x, y, r: geo.R, px: c.x - x, py: c.y - y };
+};
 const target = () => {
   if (mode === 'end') return geo.end;
   if (mode === 'sheet') return joining();
@@ -370,10 +387,13 @@ const target = () => {
       const eye = [spot.x + spot.px, spot.y + spot.py], c = nearest(...eye);
       return { ...spot, y, px: spot.px + (c.x - eye[0]) * 0.92, py: spot.py + spot.y - y + (c.y - eye[1]) * 0.92 };
     }
-    if (!mouse) return over(picked());
+    if (!mouse) {
+      const c = picked();
+      return c.input.matches(':focus-visible') ? beside(c) : over(c);
+    }
     // The words lean towards the middle of the lens, so there is always one clause to read.
-    const spot = { ...mouse, r: geo.R }, c = nearest(spot.x, spot.y);
-    return { ...spot, px: (c.x - spot.x) * 0.92, py: (c.y - spot.y) * 0.92 };
+    const c = nearest(mouse.x, mouse.y), x = clamp(mouse.x, geo.R + 10, document.documentElement.clientWidth - geo.R - 10);
+    return { x, y: mouse.y, r: geo.R, px: mouse.x + (c.x - mouse.x) * 0.92 - x, py: (c.y - mouse.y) * 0.92 };
   }
   if (mode === 'hero' && geo.home) {
     if (mouse?.name) return { x: mouse.x, y: mouse.y, r: geo.home.r * 0.55, z: geo.home.z };
@@ -453,7 +473,11 @@ const paint = (squash = 0) => {
   disc.style.visibility = 'visible';
   disc.style.transform = `translate(${L.x}px,${L.y}px) rotate(${turn}rad) scale(${s * (1 + long + squash)},${s * (1 - long * 0.45 - squash)})`;
   lens.style.visibility = inner < 2 ? 'hidden' : 'visible';
-  if (inner < 2) return;
+  if (inner < 2) {
+    // Left where it was, it could make a narrower window scroll sideways.
+    lens.style.transform = '';
+    return;
+  }
   const k = inner / VIEW, x = L.x + L.px, y = L.y + L.py;
   // While it closes, it still shows the place it is leaving.
   if (!flight || flight.t > 0.5) show(mode === 'lines' ? print : mode === 'roles' ? notes : world);
@@ -597,6 +621,7 @@ addEventListener('pointermove', ({ pointerType, pageX: x, pageY: y }) => {
 lines?.addEventListener('change', () => {
   setRead(1);
   mouse = null;
+  picked().el.scrollIntoView({ block: 'nearest' });
   wake();
 });
 
@@ -604,6 +629,7 @@ for (const job of jobs)
   job.el.addEventListener('toggle', () => {
     if (job.el.open) chosen = job;
     mouse = null;
+    if (geo.end) measureRoles(document.documentElement.clientWidth);
     wake();
   });
 
@@ -633,7 +659,8 @@ const start = () => {
   }
   wake();
 };
-Promise.all([document.fonts.load('700 40px Figtree'), document.fonts.load('400 12px Literata')]).then(() => document.fonts.ready).then(start);
+// It starts with the backup fonts if these can't be fetched.
+Promise.allSettled([document.fonts.load('700 40px Figtree'), document.fonts.load('400 12px Literata')]).then(start);
 
 let wide = innerWidth;
 const redo = () => {
