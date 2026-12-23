@@ -137,7 +137,7 @@ main:has(.missing){flex:1}
 @media screen and (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-group(*){animation-duration:.2s}
-  .fig .brick{animation:sort 1s var(--ease) calc(.5s + var(--o)*14ms) backwards}
+  .fig .bricks :is(input,label){animation:sort 1s var(--ease) calc(.5s + var(--o)*14ms) backwards}
   .fig .brick.bad::before{animation:show .3s linear calc(1.35s + var(--o)*14ms) backwards}
   .fig :is(.read,.sides){animation:show .35s linear 2.1s backwards}
   .fig .yes{animation:wipe 1.2s var(--ease) .5s backwards}
@@ -191,5 +191,7 @@ main:has(.missing){flex:1}
   .exp :is(.role,.detail,.dates){grid-area:auto;text-align:left}
   .exp .dates{order:1}.exp .detail{order:2;margin-top:4px}
 }
+/* very large browser text on a phone */
+@media (max-width:17em){.chart,.chart:not(:has(.long :checked)){--pad:36rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.brick,.brick::before,.lease mark,.match rect{print-color-adjust:exact;-webkit-print-color-adjust:exact}.site-head nav,.foot,.nextcase{display:none}}
