@@ -23,11 +23,12 @@ npm run preview  # serves dist/ locally
 |---|---|
 | Home page text | `src/data/home.json` |
 | Case studies | `src/content/work/*.md` |
-| Before and after figures | `src/components/figures/` |
+| The 45 test clauses in the chart | `src/data/clauses.json` |
+| Chart, clause pair and Foundry drawing | `src/components/` |
 | Colours, type, spacing and motion | `src/styles/global.css` |
 | Resume | `public/parthiv-paul-resume.pdf` |
 
-Set `published: false` in a case study to remove its page, its home page row, its sitemap entry and every link to it.
+Set `published: false` in a case study to remove its page, its home page section, its sitemap entry and every link to it.
 
 ## Deploy
 
