@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Clauses from '../../components/Clauses.astro';
 import Pair from '../../components/Pair.astro';
+import Steps from '../../components/Steps.astro';
 import Matching from '../../components/Matching.astro';
 import { getWork } from '../../data/work';
 
@@ -55,6 +56,14 @@ const { Content } = await render(entry);
         <section class="wrap look">
           <h2>Both of these give 24 hours’ notice</h2>
           <Pair ids={[33, 34]} />
+        </section>
+      )
+    }
+    {
+      data.figure === 'foundry' && (
+        <section class="wrap look">
+          <h2>Nothing goes out until staff approve it</h2>
+          <Steps />
         </section>
       )
     }

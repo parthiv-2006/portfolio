@@ -8,7 +8,6 @@ const my = (i: number) => edge + (i * (H - edge * 2)) / (mentors - 1);
 const picks: [number[], number][] = [
   [[1, 2, 0], 1], [[0, 3], 0], [[4, 2, 5], 4], [[3, 5, 2], 2], [[7, 6, 4], 7], [[6, 5, 7], 6],
 ];
-const approved = new Set(picks.map(([, m]) => m));
 const line = (f: number, m: number) =>
   `M${edge} ${fy(f)}C${W * 0.45} ${fy(f)} ${W * 0.55} ${my(m)} ${W - edge} ${my(m)}`;
 // A zero-length line with a round cap stays a true circle however the drawing stretches.
@@ -19,15 +18,16 @@ const dot = (x: number, y: number) => `M${x} ${y}h.01`;
   <div class="ends" aria-hidden="true"><span>Founders</span><span>Mentors</span></div>
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Six founders on the left and eight mentors on the right. Each founder has a few suggested mentors, and one line is marked as the match staff approved.">
     <g class="maybe">{picks.map(([ms], f) => ms.map((m) => <path d={line(f, m)} />))}</g>
-    <g class="yes">{picks.map(([, m], f) => <path d={line(f, m)} />)}</g>
+    <g class="yes">{picks.map(([, m], f) => <path style={`--i:${f}`} d={line(f, m)} />)}</g>
     <g class="node">
       {picks.map((_, f) => <path d={dot(edge, fy(f))} />)}
       {Array.from({ length: mentors }, (_, m) => (
         <>
-          <path class:list={{ rim: !approved.has(m) }} d={dot(W - edge, my(m))} />
-          {!approved.has(m) && <path class="free" d={dot(W - edge, my(m))} />}
+          <path class="rim" d={dot(W - edge, my(m))} />
+          <path class="free" d={dot(W - edge, my(m))} />
         </>
       ))}
+      {picks.map(([, m], f) => <path class="hit" style={`--i:${f}`} d={dot(W - edge, my(m))} />)}
     </g>
   </svg>
   <figcaption>Thin lines are suggestions. Blue is the match staff approve. An illustration, not Foundry’s data.</figcaption>

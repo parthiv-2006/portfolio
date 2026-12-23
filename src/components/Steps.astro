@@ -1,0 +1,13 @@
+---
+// How a match gets approved. Thin line: still a suggestion. Blue line: staff said yes.
+const steps = [
+  'Rules put the mentors in order',
+  'AI writes a short reason for each one',
+  'Someone on staff approves the match',
+  'The match goes out',
+];
+---
+
+<ol class="steps fig">
+  {steps.map((step, i) => <li class:list={{ yes: i > 1 }} style={`--i:${i}`}><span aria-hidden="true"></span>{step}</li>)}
+</ol>
