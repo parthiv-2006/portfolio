@@ -39,10 +39,12 @@ const clauses = [
     why: 'This is the kind of deposit the law allows, so LeaseGuard leaves it alone.',
   },
 ];
+const { small = false } = Astro.props;
+const shown = small ? clauses.slice(0, 1) : clauses;
 ---
 
-<div class="fig lg" role="group" aria-label="Lease clauses, and what LeaseGuard says about each one">
-  <fieldset class="pick">
+<div class:list={['fig', 'lg', { small }]} role="group" aria-label="Lease clauses, and what LeaseGuard says about each one">
+  {!small && <fieldset class="pick">
     <legend>Pick a clause</legend>
     {
       clauses.map(({ label }, i) => (
@@ -52,10 +54,10 @@ const clauses = [
         </label>
       ))
     }
-  </fieldset>
+  </fieldset>}
   <div class="pairs">
     {
-      clauses.map(({ before, mark, after, score, verdict, why }) => (
+      shown.map(({ before, mark, after, score, verdict, why }) => (
         <div class:list={['pair', { ok: !mark }]}>
           <div class="side before">
             <p class="cap">What the lease says</p>
@@ -71,11 +73,11 @@ const clauses = [
               <p class="verdict">{verdict}</p>
               <p class="meter">
                 <span class="dots" aria-hidden="true">
-                  {Array.from({ length: 10 }, (_, n) => <i class:list={{ on: n < score }} />)}
+                  {Array.from({ length: 10 }, (_, n) => <i class:list={{ on: n < score }} style={`--n:${n}`} />)}
                 </span>
                 Risk {score} out of 10
               </p>
-              <p>{why}</p>
+              {!small && <p>{why}</p>}
             </div>
           </div>
         </div>

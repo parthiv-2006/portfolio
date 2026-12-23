@@ -1,25 +1,41 @@
-<div class="fig" role="group" aria-label="How a match gets made, before and after">
+---
+const { small = false } = Astro.props;
+const rows = [
+  ['Founder 12', 'Mentor 31', 'Yes'],
+  ['Founder 13', 'Who fits?', ''],
+  ['Founder 14', 'Mentor 07', 'Not sure'],
+  ['Founder 15', 'Who fits?', ''],
+];
+const unclear = ['Who fits?', 'Not sure'];
+const cols = small ? 2 : 3;
+---
+
+<div class:list={['fig', 'match', { small }]} role="group" aria-label="How a match gets made, before and after">
   <div class="side before">
     <p class="cap">Before</p>
     <div class="fill">
       <table class="sheet">
-        <tr><th scope="col">Founder</th><th scope="col">Mentor</th><th scope="col">Met?</th></tr>
-        <tr><td>Founder 12</td><td>Mentor 31</td><td>Yes</td></tr>
-        <tr><td>Founder 13</td><td class="q">Who fits?</td><td></td></tr>
-        <tr><td>Founder 14</td><td>Mentor 07</td><td class="q">Not sure</td></tr>
-        <tr><td>Founder 15</td><td class="q">Who fits?</td><td></td></tr>
+        <tr>{['Founder', 'Mentor', 'Met?'].slice(0, cols).map((name) => <th scope="col">{name}</th>)}</tr>
+        {
+          rows.map((row) => (
+            <tr>
+              {row.slice(0, cols).map((cell) => (
+                <td class:list={{ q: unclear.includes(cell) }}>{cell}</td>
+              ))}
+            </tr>
+          ))
+        }
       </table>
     </div>
-    <small>Staff matched 30 to 60 founders with 40 to 80 mentors by hand.</small>
   </div>
   <div class="side after">
     <p class="cap">After</p>
     <ol class="steps">
-      <li>A founder needs a mentor</li>
-      <li>Rules rank the mentors who fit</li>
+      {!small && <li>A founder needs a mentor</li>}
+      <li>Rules rank the mentors</li>
       <li class="key">Staff approve the match</li>
       <li>They meet</li>
-      <li>Each one rates it privately</li>
+      {!small && <li>Each one rates it privately</li>}
     </ol>
   </div>
 </div>

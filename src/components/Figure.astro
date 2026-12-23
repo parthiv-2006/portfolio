@@ -5,10 +5,13 @@ import LeaseGuard from './figures/LeaseGuard.astro';
 
 interface Props {
   name: CollectionEntry<'work'>['data']['figure'];
+  /** The short version used on the home page. */
+  small?: boolean;
 }
 
+const { name, small = false } = Astro.props;
 const figures = { foundry: Foundry, leaseguard: LeaseGuard };
-const Figure = figures[Astro.props.name];
+const Figure = figures[name];
 ---
 
-<Figure />
+<Figure small={small} />

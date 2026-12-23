@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { id, data } = Astro.props.entry;
+---
+
+<article class="case">
+  <div class="case-text">
+    <p class="org">{data.shortTitle}</p>
+    <h3><a href={`/work/${id}`}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    <p class="res">{data.result}</p>
+  </div>
+  <div class="case-fig" style={`view-transition-name:fig-${id}`}><Figure name={data.figure} small /></div>
+  <p class="more" aria-hidden="true">Read the case study <span>→</span></p>
+</article>

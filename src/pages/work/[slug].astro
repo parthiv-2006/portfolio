@@ -19,7 +19,6 @@ const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const facts = [
-  ['Result', data.result],
   ['Team', data.team],
   ['Role', data.role],
   ['When', data.timeline],
@@ -32,7 +31,6 @@ const facts = [
       <div class="wrap">
         <p class="org">{data.shortTitle}</p>
         <h1>{data.title}</h1>
-        <p class="sum">{data.summary}</p>
         {
           data.liveUrl && (
             <div class="links">
@@ -48,6 +46,11 @@ const facts = [
       <div style={`view-transition-name:fig-${entry.id}`}><Figure name={data.figure} /></div>
       <figcaption>{data.figureCaption}</figcaption>
     </figure>
+    <dl class="brief">
+      <div><dt>The problem</dt><dd>{data.problem}</dd></div>
+      <div><dt>What {data.team === 'Just me' ? 'I' : 'we'} decided</dt><dd>{data.decision}</dd></div>
+      <div><dt>The result</dt><dd>{data.result}</dd></div>
+    </dl>
     <div class="cs-body">
       <dl class="facts">
         {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}

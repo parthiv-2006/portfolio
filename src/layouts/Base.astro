@@ -10,10 +10,11 @@ interface Props {
   description: string;
   ogImage?: string;
   noindex?: boolean;
+  theme?: string;
   schema?: Record<string, unknown>;
 }
 
-const { title, description, ogImage = '/og/home.jpg', noindex = false, schema } = Astro.props;
+const { title, description, ogImage = '/og/home.jpg', noindex = false, theme = '#15264A', schema } = Astro.props;
 const { contact } = home;
 
 // The build writes work/foundry.html, but the public address has no extension.
@@ -29,7 +30,7 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0E4F37" />
+    <meta name="theme-color" content={theme} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -46,6 +47,22 @@ const image = new URL(ogImage, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>
+      // Lets figures play once when they scroll into view. Without it they are simply shown finished.
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+        addEventListener('DOMContentLoaded', () => {
+          const seen = new IntersectionObserver((entries) => {
+            for (const { isIntersecting, target } of entries) {
+              if (!isIntersecting) continue;
+              target.classList.add('play');
+              seen.unobserve(target);
+            }
+          }, { threshold: 0.4 });
+          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
+        });
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +72,6 @@ const image = new URL(ogImage, Astro.site).href;
         <nav aria-label="Main">
           <a href="/#work">Work</a>
           <a href="/#experience">Experience</a>
-          <a class="hide-s" href="/#about">About</a>
           <a href={contact.resume}>Resume</a>
         </nav>
       </div>
@@ -65,11 +81,12 @@ const image = new URL(ogImage, Astro.site).href;
       <div class="wrap">
         <h2>{contact.heading}</h2>
         <div class="links">
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a class="button" href={`mailto:${contact.email}`}>Email me</a>
           <a href={contact.linkedin}>LinkedIn</a>
           <a href={contact.github}>GitHub</a>
           <a href={contact.resume}>Resume</a>
         </div>
+        <p>{contact.aside}</p>
       </div>
     </footer>
     <Analytics />
