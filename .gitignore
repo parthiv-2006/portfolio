@@ -9,3 +9,6 @@ handoff/
 .claude/
 .omc/
 .playwright-mcp/
+
+# Local screenshots in the repo root
+/*.png

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "project", "value": "leaseguard" }], "destination": "/work/leaseguard", "permanent": false },
+    { "source": "/parthiv_paul_swe.pdf", "destination": "/parthiv-paul-resume.pdf", "permanent": false }
+  ]
+}
