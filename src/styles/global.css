@@ -37,7 +37,7 @@ a:hover{text-decoration-thickness:3px}
 .site-head nav a:hover{text-decoration:underline}
 
 /* opening: who, what, and one thing to press */
-.intro{position:relative;z-index:1;padding-block:clamp(16px,4vh,48px) clamp(64px,12vh,120px)}
+.intro{position:relative;z-index:1;padding-block:clamp(16px,4svh,48px) clamp(64px,12svh,120px)}
 .intro img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 22%}
 .intro h1{font-size:clamp(3.4rem,10.6vw,9.25rem);line-height:.98;letter-spacing:-.045em;margin:22px 0 0 -.045em}
 .goal{font-size:clamp(1.4rem,2.7vw,2.1rem);line-height:1.22;letter-spacing:-.015em;margin-top:18px;max-width:22em;text-wrap:balance}
@@ -78,7 +78,6 @@ input:hover+.dot{transform:scale(1.12)}
 .matching{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,6vw,67px);align-items:center;padding-block:clamp(64px,9vw,120px)}
 .matching h2+p{margin-top:18px}
 .matching .links{margin-top:18px}
-.match{view-transition-name:match}
 .match svg{width:100%;height:380px;overflow:visible}
 .match .ends{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}
 .match path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -142,7 +141,7 @@ main:has(.missing){flex:1}
 .missing h1{font-size:clamp(2.3rem,5.6vw,4.4rem)}
 .missing p{margin-top:16px}
 
-/* motion: sorting is the only thing that moves. It plays once and shows the finished state without it. */
+/* motion: figures play once when they come into view, and nothing loops. Without motion, everything shows finished. */
 @media screen and (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-group(*){animation-duration:.2s}
@@ -158,7 +157,9 @@ main:has(.missing){flex:1}
   .steps li+li::before{animation:draw .5s var(--ease) calc(var(--i)*.65s - .2s) backwards}
   :root{interpolate-size:allow-keywords}
   .exp details::details-content{block-size:0;overflow:clip;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
-  .exp [open]::details-content{block-size:auto}
+  .exp [open]::details-content{block-size:auto;overflow-clip-margin:8px}
+  .fly :is(.read,.pile){transition:opacity .3s}
+  .loose :is(.read,.pile){opacity:0}
   ::view-transition-group(match){animation-duration:.5s;animation-timing-function:var(--ease)}
   .js .fig:not(.play) *,.js .fig:not(.play) ::before{animation-play-state:paused!important}
 }
@@ -174,12 +175,13 @@ main:has(.missing){flex:1}
   .say{padding-top:0}
 }
 @media (max-width:56.25em){
+  .match{view-transition-name:match} /* the drawing keeps its shape between pages only on narrow screens */
   .matching{grid-template-columns:minmax(0,1fr)}
   .match svg{height:300px}
   .node path{stroke-width:28}.node .free{stroke-width:24}
-  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
   .steps li{min-height:76px;padding:6px 0 0 56px}
-  .steps li+li::before,.steps .yes:last-child::before{top:-40px;left:17px;right:auto;width:1.5px;height:40px;transform-origin:50% 0}
+  .steps li+li::before,.steps .yes:last-child::before{top:auto;bottom:100%;left:17px;right:auto;width:1.5px;height:calc(100% - 36px);transform-origin:50% 0}
   .steps .yes:last-child::before{left:15.5px;width:5px}
   .brief>div,.pair{grid-template-columns:minmax(0,1fr)}
   .prose>*{margin-left:0;width:100%}
@@ -201,12 +203,15 @@ main:has(.missing){flex:1}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (forced-colors:active){
   .dot.bad::before{forced-color-adjust:none}
+  .steps li+li::before{background:CanvasText}
+  .steps .yes span,.steps .yes:last-child::before{background:Highlight}
   :checked+.dot{outline:3px solid Highlight;outline-offset:2px}
   :focus-visible+.dot{outline-width:6px}
 }
 @media print{
   .fly .dot{translate:calc(var(--x)*var(--u)) calc(var(--y)*var(--u) - 1.2rem)!important;scale:none!important;opacity:1!important}
   .fly .dot::before{opacity:1!important}
+  .loose :checked+.dot{box-shadow:0 0 0 2px var(--sky),0 0 0 5px var(--ink)!important}
   .links .button{background:none;color:inherit;padding-inline:0;text-decoration:underline}
   .exp details::details-content{content-visibility:visible;block-size:auto}
   .exp details summary::after{content:none!important}
