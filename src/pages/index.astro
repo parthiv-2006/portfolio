@@ -45,7 +45,7 @@ const schema = {
                 <a href={caseStudy ? `/work/${caseStudy}` : url}>
                   <span class="need">{need}</span>
                   <span class="made">
-                    <b>{name}</b> {text}
+                    <b>{name} <i aria-hidden="true">{url ? '↗' : '→'}</i></b> {text}
                   </span>
                 </a>
               </li>

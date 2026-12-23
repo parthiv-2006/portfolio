@@ -8,6 +8,7 @@ const rows = [
 ];
 const unclear = ['Who fits?', 'Not sure'];
 const cols = small ? 2 : 3;
+const shown = small ? rows.slice(0, 3) : rows;
 ---
 
 <div class:list={['fig', 'match', { small }]} role="group" aria-label="How a match gets made, before and after">
@@ -17,7 +18,7 @@ const cols = small ? 2 : 3;
       <table class="sheet">
         <tr>{['Founder', 'Mentor', 'Met?'].slice(0, cols).map((name) => <th scope="col">{name}</th>)}</tr>
         {
-          rows.map((row) => (
+          shown.map((row) => (
             <tr>
               {row.slice(0, cols).map((cell) => (
                 <td class:list={{ q: unclear.includes(cell) }}>{cell}</td>
