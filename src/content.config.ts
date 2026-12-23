@@ -22,7 +22,7 @@ const work = defineCollection({
       liveUrl: z.string().url().optional(),
       codeUrl: z.string().url().optional(),
       images: z
-        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .array(z.object({ src: image(), phone: image().optional(), alt: z.string(), caption: z.string() }))
         .default([]),
     }),
 });

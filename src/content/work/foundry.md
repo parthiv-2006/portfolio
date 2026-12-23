@@ -17,9 +17,7 @@ ogImage: "/og/foundry.jpg"
 
 ## How matching worked before
 
-Harvard Business School Foundry connects startup founders with mentors, and its staff were matching 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets.
-
-They were running three kinds of meetings at once: office hours, recurring program matches and one-off requests. All of that was slow, and it was hard to see who had already met whom or whether a session had gone well.
+Staff were running three kinds of meetings at once: office hours, recurring program matches and one-off requests. All of that was slow, and it was hard to see who had already met whom or whether a session had gone well.
 
 ## Talking to the staff
 
