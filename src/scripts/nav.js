@@ -40,7 +40,7 @@ const mark = () => {
 };
 const settle = () => {
   dot.classList.toggle('on', !!current);
-  if (current) dot.style.transform = `translateX(${current.offsetLeft + current.offsetWidth / 2}px)`;
+  if (current) dot.style.transform = `translate(${current.offsetLeft + current.offsetWidth / 2}px,${current.offsetTop + current.offsetHeight - nav.offsetHeight}px)`;
 };
 let waiting = false;
 addEventListener('scroll', () => {

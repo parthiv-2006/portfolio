@@ -11,7 +11,8 @@
   --page:1120px; --gutter:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px}
+#main,#projects,#experience,#contact{scroll-margin-top:-84px}
 body{margin:0;overflow-wrap:anywhere;background:var(--sky);color:var(--ink);font:400 1.125rem/1.5 var(--sans)}
 img,svg{max-width:100%;height:auto;display:block}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
@@ -24,7 +25,7 @@ a:hover{text-decoration-thickness:3px}
 .wrap{max-width:calc(var(--page) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px}
-.skip:focus{left:16px;top:16px;background:var(--paper);padding:12px 16px;z-index:9}
+.skip:focus{left:16px;top:16px;background:var(--paper);padding:12px 16px;z-index:21}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .links a{font-weight:600;padding-block:8px}
 .links .button{background:var(--ink);color:#fff;text-decoration:none;padding:15px 28px;border-radius:99px}
@@ -33,8 +34,8 @@ a:hover{text-decoration-thickness:3px}
 
 /* a bar that floats above the page and stays with you */
 .site-head{height:84px}
-.dock{position:fixed;z-index:20;top:14px;left:0;right:0;width:max-content;margin-inline:auto}
-.bar-links{position:relative;display:flex;padding:0 12px;border-radius:99px;background:var(--ink);color:#fff;white-space:nowrap}
+.dock{position:fixed;z-index:20;top:14px;left:0;right:0;width:max-content;max-width:100%;margin-inline:auto}
+.bar-links{position:relative;display:flex;flex-wrap:wrap;justify-content:center;padding:0 12px;border-radius:28px;background:var(--ink);color:#fff;white-space:nowrap}
 .bar-links a{padding:14px clamp(8px,1.4vw,16px) 15px;font-size:1.0625rem;font-weight:500;line-height:1.4;text-decoration:none}
 .bar-links a:focus-visible{outline-color:#fff;outline-offset:-5px;border-radius:99px}
 .bar-links .name{font-weight:700;letter-spacing:-.015em}
@@ -67,11 +68,11 @@ a:hover{text-decoration-thickness:3px}
 .top .links{margin-top:10px}
 
 /* the 45 clauses, one line of scrawl each, as long as the clause it stands for */
-.small-print{padding-block:clamp(56px,8vw,104px) clamp(48px,6vw,80px);container-type:inline-size}
+.small-print{padding-block:clamp(72px,8vw,104px) clamp(48px,6vw,80px);container-type:inline-size}
 .lines{position:relative;display:flex;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);column-gap:var(--gap);--gap:26px;--tall:40px;--k:.112cqw}
 .lines::after{content:"";flex:400 0 0px}
 .lines input{position:absolute;opacity:0;pointer-events:none}
-.line{position:relative;flex:var(--n) 1 calc(var(--n)*var(--k));height:var(--tall);cursor:pointer}
+.line{scroll-margin-block:40px 220px;position:relative;flex:var(--n) 1 calc(var(--n)*var(--k));height:var(--tall);cursor:pointer}
 .line::after{content:"";position:absolute;inset:calc(50% - 6px) 0;background:var(--scrawl) round 0 0/18px 12px}
 .line::before{content:"";position:absolute;inset:6px -11px;border-radius:99px}
 .line.bad::before{background:var(--soft)}
@@ -268,6 +269,7 @@ main:has(.missing){flex:1}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (forced-colors:active){
   .line,.note,.who{forced-color-adjust:none;background-color:#fff}
+  .i::after,.disc{forced-color-adjust:none;background:CanvasText!important}
   .steps li+li::before{background:CanvasText}
   .steps .yes span,.steps .yes:last-child::before{background:Highlight}
   :checked+.line{outline:3px solid Highlight;outline-offset:2px}
