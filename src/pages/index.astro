@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Lease from '../components/Lease.astro';
 import Matching from '../components/Matching.astro';
+import Roles from '../components/Roles.astro';
 import home from '../data/home.json';
 import { getWork } from '../data/work';
 import photo from '../assets/parthiv.webp';
@@ -66,27 +67,11 @@ const schema = {
     }
   </div>
 
-  <section id="experience" class="band"><div class="wrap exp">
+  <section id="experience" class="exp"><div class="wrap">
     <h2>{experience.heading}</h2>
     <p>{experience.text}</p>
-    <ul>
-      {
-        experience.items.map(({ org, role, dates, detail }) => (
-          <li>
-            <details open={org === foundry.heading}>
-              <summary><h3>{org}</h3> <span>{role}</span> <span class="dates">{dates}</span></summary>
-              <p>{detail}</p>
-            </details>
-          </li>
-        ))
-      }
-      <li>
-        <details>
-          <summary><h3>Angler</h3> <span>{angler.role}</span> <span class="dates">{angler.dates}</span></summary>
-          <p>{angler.text} <a href={angler.url}>Open Angler</a></p>
-        </details>
-      </li>
-    </ul>
+    <Roles />
+    <p>I also built <a href={angler.url}>Angler</a> by myself in 10 days. {angler.text}</p>
     <p>{experience.skills}</p>
   </div></section>
 </Base>

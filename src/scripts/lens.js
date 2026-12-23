@@ -1,5 +1,5 @@
 // One dot does everything. It jumps off the i in the name, opens into a lens, reads the lease,
-// joins founders to mentors, and ends up as the dot in the email address.
+// joins founders to mentors, draws the timeline, and ends up as the dot in the email address.
 // Without this script the page simply shows everything finished.
 
 const $ = (selector, el = document) => el.querySelector(selector);
@@ -18,11 +18,11 @@ const make = (className, parent) => {
 
 const body = document.body;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const letter = $('.i'), hero = $('.intro'), lines = $('.lines'), sheet = $('.sheet'), stop = $('.stop');
+const letter = $('.i'), hero = $('.intro'), lines = $('.lines'), sheet = $('.sheet'), roles = $('.roles'), stop = $('.stop');
 const SMALL = 13; // the dot's radius while it travels
 const VIEW = 200; // the lens is drawn at this radius and scaled to size
 
-body.classList.add('live');
+body.dataset.lens = '';
 
 // ---- the dot, the lens, and what can be seen through it
 const disc = make('disc', body);
@@ -69,6 +69,29 @@ const clauses = lines
 const heroWords = heroTwin && lines ? heroTwin.appendChild(short($('#clause-1 .lease'))) : null;
 heroWords?.classList.add('hidden-print');
 
+const notes = make('glass-notes', lens); // one thing worth knowing about each role
+const jobs = roles
+  ? $$('details', roles).map((el) => {
+      const note = document.createElement('p');
+      note.textContent = el.dataset.glass;
+      notes.append(note);
+      note.style.top = `${notes.children.length * 420 - 420}px`;
+      return { el, bar: $('.bar', el), track: $('.track', el) };
+    })
+  : [];
+if (roles) {
+  // Today moves on between builds.
+  const day = new Date(), months = (day.getFullYear() - 2026) * 12 + day.getMonth() - 2 + day.getDate() / 31, now = clamp(months / 14);
+  roles.style.setProperty('--now', now);
+  roles.classList.toggle('late', now > 0.8);
+  for (const { bar } of jobs) if (Number(bar.dataset.from) < now) bar.classList.remove('next');
+}
+const show = (layer) => {
+  if (L.layer === layer) return;
+  L.layer = layer;
+  for (const el of [world, print, notes]) el.hidden = el !== layer;
+};
+
 // ---- measuring
 const geo = {};
 const at = (el) => {
@@ -92,20 +115,21 @@ const pin = (twin, el) => {
 };
 
 const measureHero = (W) => {
-  const nav = at($('nav')), name = textBox($('h1', hero)), photo = at($('img', hero)), goal = textBox($('.goal', hero));
+  const head = at($('.site-head')), name = textBox($('h1', hero)), photo = at($('img', hero)), goal = textBox($('.goal', hero));
   const about = textBox($('.goal + p', hero)), links = at($('.links', hero));
   const wide = W >= 700;
   const left = wide ? Math.max(name.x + name.w, goal.x + goal.w) + 28 : photo.x + photo.w + 18;
   const right = W - (wide ? 28 : 8);
   // It never covers the lines beside it.
   const low = about.x + about.w + 8 > left ? about.y - 10 : links.y + links.h + 24;
-  const high = nav.y + nav.h;
+  const high = head.y + head.h - 8;
   const r = wide ? Math.min((right - left) / 2, (low - high) / 2, 225) : Math.min((right - left) / 2, 101);
   geo.home =
     r < 64
       ? null
       : { x: wide ? (left + Math.min(right, left + r * 2.4)) / 2 : left + r, y: wide ? (high + low) / 2 : photo.y + photo.h / 2 - 5, r, z: 2.4 };
-  geo.quiet = { right: Math.max(goal.x + goal.w, links.x + links.w * 0.4), top: goal.y - 12, high, end: at(hero).y + at(hero).h };
+  geo.name = { ...name, y: name.y + name.h * 0.12, h: name.h * 0.76 };
+  geo.heroEnd = at(hero).y + at(hero).h;
   pin(heroTwin, hero);
   if (!geo.home) return;
   const inner = (r - ring(r)) / geo.home.z, from = at(hero);
@@ -120,7 +144,6 @@ const measureLines = (W) => {
   w.top = w.y + R - 14;
   w.low = w.y + w.h - R + 10;
   geo.k = (R - ring(R)) / VIEW;
-  geo.turns = clamp(Math.round(w.h / (R * 1.5)), 3, 5);
   // Sideways and down the page the words sit further apart than the lines do, so one clause fills the lens.
   geo.zx = 2.3;
   geo.zy = (VIEW * geo.k * 1.25) / clauses[0].el.offsetHeight;
@@ -129,6 +152,17 @@ const measureLines = (W) => {
     c.words.style.left = `${(c.x * geo.zx) / geo.k}px`;
     c.words.style.top = `${(c.y * geo.zy) / geo.k}px`;
   }
+  // It stops to read a handful of problems on the way down, from side to side, and ends on the one already picked.
+  geo.stops = [];
+  for (let i = 0; i < 5; i++) {
+    const y = w.y + (w.h * (i + 0.5)) / 6, x = w.x + w.w * (i % 2 ? 0.76 : 0.2);
+    geo.stops.push(
+      clauses
+        .filter((c) => c.bad && c !== picked() && !geo.stops.includes(c))
+        .reduce((a, b) => (Math.hypot((b.x - x) * 0.5, b.y - y) < Math.hypot((a.x - x) * 0.5, a.y - y) ? b : a)),
+    );
+  }
+  geo.stops.push(picked());
   for (const c of clauses) {
     let near = 1e9;
     for (let i = 0; i <= 240; i++) {
@@ -176,23 +210,47 @@ const measureSheet = (W) => {
   drawMatches();
 };
 
+const measureRoles = (W) => {
+  geo.roles = at(roles);
+  geo.wide = W >= 900;
+  geo.rr = clamp(W * 0.1, 104, 146);
+  for (const job of jobs) {
+    const bar = at(job.bar), row = at(job.el);
+    Object.assign(job, { x: bar.x, w: bar.w, y: bar.y + bar.h / 2, top: row.y, low: row.y + row.h, rise: bar.h > 20 ? 7 : 4.5, wave: bar.w / Math.max(1, Math.round(bar.w / (bar.h > 20 ? 44 : 30))) });
+  }
+  let time = 0;
+  for (const job of jobs) {
+    job.from = time;
+    job.time = 0.14 + job.w / 1500;
+    time += job.time + 0.16;
+  }
+  geo.ride = time - 0.16;
+  drawRoles();
+};
+
+const measureEnd = () => {
+  const e = at(stop), end = parseFloat(getComputedStyle(stop).fontSize);
+  geo.end = { x: e.x + e.w / 2, y: e.y + e.h * (0.95 / 1.2) - end * 0.066, r: end * 0.08 };
+};
+
 const measure = () => {
   const W = document.documentElement.clientWidth;
   // Where the dot belongs, from the shapes of Figtree's own i and full stop.
   const i = at(letter.firstElementChild), size = parseFloat(getComputedStyle(letter).fontSize);
   geo.start = { x: i.x + i.w / 2, y: i.y + size * 0.293, r: size * 0.076 };
-  const e = at(stop), end = parseFloat(getComputedStyle(stop).fontSize);
-  geo.end = { x: e.x + e.w / 2, y: e.y + e.h * (0.95 / 1.2) - end * 0.066, r: end * 0.08 };
+  measureEnd();
   world.style.width = `${W}px`;
   if (hero) measureHero(W);
   if (lines) measureLines(W);
   if (sheet) measureSheet(W);
+  if (roles) measureRoles(W);
 };
 
-// ---- reading the lease: a weave down the lines
+// ---- reading the lease: across, stop, read, and on to the next
 const readingPath = (p) => {
-  const w = geo.lines, reach = w.w / 2 - geo.R * 0.9;
-  return { x: w.x + w.w / 2 - reach * Math.cos(Math.PI * geo.turns * p), y: mix(w.top, w.low, p), r: geo.R };
+  const i = Math.min(geo.stops.length - 1, Math.floor(p * geo.stops.length)), t = inOut(clamp((p * geo.stops.length - i) / 0.42));
+  const from = over(geo.stops[Math.max(0, i - 1)]), to = over(geo.stops[i]);
+  return { x: mix(from.x, to.x, t), y: mix(from.y, to.y, t), px: mix(from.px, to.px, t), py: mix(from.py, to.py, t), r: geo.R };
 };
 let read = 0;
 const setRead = (value) => {
@@ -203,7 +261,7 @@ const picked = () => clauses.find((c) => c.input.checked);
 const nearest = (x, y) => clauses.reduce((a, b) => (Math.hypot((b.x - x) * 0.6, b.y - y) < Math.hypot((a.x - x) * 0.6, a.y - y) ? b : a));
 
 // ---- joining founders to mentors: across to a mentor, down a row, back to a founder
-const CROSS = 0.56, HOP = 0.17, TOTAL = CROSS * 6 + HOP * 5;
+const CROSS = 0.44, HOP = 0.12, TOTAL = CROSS * 6 + HOP * 5;
 let drawn = 0;
 const bezier = (a, b, t) => {
   const q = (b[0] - a[0]) * 0.45, u = 1 - t, k = [u ** 3, 3 * u * u * t, 3 * u * t * t, t ** 3];
@@ -253,6 +311,34 @@ const joining = () => {
   return { x, y: top, py: y - top, r: geo.fr, z: 2.1 };
 };
 
+// ---- drawing the timeline: the dot rolls along the top of each wave, then hops back to the start of the next
+let ridden = 0;
+const ROLL = 10;
+const crest = (job, x) => job.y - job.rise * Math.cos((2 * Math.PI * (x - job.x)) / job.wave) - ROLL - job.rise * 0.46;
+const drawRoles = () => {
+  for (const job of jobs) {
+    const v = clamp((ridden - job.from) / job.time);
+    job.bar.style.clipPath = v < 0.999 ? `inset(-4px ${(1 - v) * 100}% -4px -4px)` : '';
+  }
+};
+const riding = () => {
+  const i = jobs.findLastIndex((job) => ridden >= job.from), job = jobs[i], t = (ridden - job.from) / job.time;
+  if (t <= 1 || !jobs[i + 1]) {
+    const x = job.x + job.w * clamp(t);
+    return { x, y: crest(job, x), r: ROLL };
+  }
+  const next = jobs[i + 1], hop = clamp((ridden - job.from - job.time) / 0.16), x = job.x + job.w;
+  return { x: mix(x, next.x, hop), y: mix(crest(job, x), crest(next, next.x), hop) - Math.sin(hop * Math.PI) * 22, r: ROLL };
+};
+let chosen = jobs.find(({ el }) => el.open) ?? jobs[0];
+const resting = () => {
+  const job = mouse?.job ?? chosen;
+  // On a small screen there's no room for the glass, so the dot waits at the end of the line.
+  if (!geo.wide) return { x: job.x + job.w - ROLL, y: crest(job, job.x + job.w - ROLL), r: ROLL };
+  const { x, w, y, h } = geo.roles;
+  return { x: clamp(job.x + job.w / 2, x, x + w - geo.rr * 0.8), y: clamp(job.y, y + geo.rr * 0.7, y + h - geo.rr * 0.7), r: geo.rr, py: job.y };
+};
+
 // ---- where the dot should be
 const L = { x: 0, y: 0, r: 10, z: 2, px: 0, py: 0 };
 let mode = 'rest', flight = null, mouse = null, last = 0, frame = 0, speed = [0, 0], colour = '';
@@ -262,7 +348,8 @@ const choose = () => {
   // On a tall screen the lease is already in view, but the name still comes first.
   if (hero && geo.home && y < 40) return 'hero';
   if (geo.end.y - y < H * 0.92) return 'end';
-  if (sheet && geo.sheet.y - y < H * 0.62) return 'sheet';
+  if (roles && geo.roles.y - y < H * 0.7) return 'roles';
+  if (sheet && geo.sheet.y - y < H * 0.72) return 'sheet';
   if (lines && geo.lines.y - y < H * 0.78) return 'lines';
   return hero && geo.home ? 'hero' : 'rest';
 };
@@ -275,20 +362,37 @@ const over = (c) => {
 const target = () => {
   if (mode === 'end') return geo.end;
   if (mode === 'sheet') return joining();
+  if (mode === 'roles') return ridden < geo.ride ? riding() : resting();
   if (mode === 'lines') {
-    if (read >= 1 && !mouse) return over(picked());
+    if (read < 1) {
+      // While it reads, it stays on the screen.
+      const spot = readingPath(read), y = clamp(spot.y, scrollY + geo.R + 78, Math.max(geo.lines.low, spot.y));
+      const eye = [spot.x + spot.px, spot.y + spot.py], c = nearest(...eye);
+      return { ...spot, y, px: spot.px + (c.x - eye[0]) * 0.92, py: spot.py + spot.y - y + (c.y - eye[1]) * 0.92 };
+    }
+    if (!mouse) return over(picked());
     // The words lean towards the middle of the lens, so there is always one clause to read.
-    const spot = read < 1 ? readingPath(read) : { ...mouse, r: geo.R }, c = nearest(spot.x, spot.y);
+    const spot = { ...mouse, r: geo.R }, c = nearest(spot.x, spot.y);
     return { ...spot, px: (c.x - spot.x) * 0.92, py: (c.y - spot.y) * 0.92 };
   }
-  if (mode === 'hero' && geo.home) return mouse ? { ...mouse, r: geo.home.r * 0.62, z: geo.home.z } : geo.home;
+  if (mode === 'hero' && geo.home) {
+    if (mouse?.name) return { x: mouse.x, y: mouse.y, r: geo.home.r * 0.55, z: geo.home.z };
+    // It leans a little towards the mouse, and the words stay where they are.
+    const lean = mouse ? [clamp((mouse.x - geo.home.x) / 50, -12, 12), clamp((mouse.y - geo.home.y) / 50, -12, 12)] : [0, 0];
+    return { ...geo.home, x: geo.home.x + lean[0], y: geo.home.y + lean[1], px: -lean[0], py: -lean[1] };
+  }
   return geo.start;
 };
 
 const finish = (next) => {
   // Whatever was left half done is finished before leaving.
-  if (lines && (next === 'sheet' || next === 'end')) setRead(1);
-  if (sheet && (mode === 'sheet' || mode === 'end')) {
+  const order = ['rest', 'hero', 'lines', 'sheet', 'roles', 'end'], done = Math.max(order.indexOf(next), order.indexOf(mode));
+  if (lines && done > 2) setRead(1);
+  if (roles && (mode === 'roles' || done > 4)) {
+    ridden = geo.ride;
+    drawRoles();
+  }
+  if (sheet && (mode === 'sheet' || done > 3)) {
     drawn = TOTAL;
     drawMatches();
   }
@@ -299,11 +403,11 @@ const go = (next) => {
   if (mode === 'end') body.classList.add('waiting');
   if (first) letter.classList.add('gone');
   const hidden = L.y < top - L.r || L.y > bottom + L.r;
-  const from = { x: L.x, y: clamp(L.y, top, bottom), r: hidden ? SMALL : L.r, z: L.z };
+  const dark = mode === 'roles', from = { x: L.x, y: clamp(L.y, top, bottom), r: hidden ? SMALL : L.r, z: L.z };
   L.px = L.py = 0;
   mode = next;
   mouse = null;
-  flight = { from, first, t: first ? -0.5 : 0, time: next === 'end' || first ? 1.15 : 0.95 };
+  flight = { from, first, dark, t: first ? -0.5 : 0, time: next === 'end' || first ? 1.15 : 0.95 };
   disc.style.opacity = '';
   wake();
 };
@@ -331,6 +435,11 @@ const fly = (to) => {
   L.y = mix(from.y, to.y, e) - Math.sin(Math.PI * e) * Math.min(150, far * 0.24);
   const small = first ? mix(from.r, SMALL + 4, clamp(t / 0.4)) : mix(from.r, SMALL, inOut(clamp(t / 0.3)));
   const open = clamp((t - 0.56) / 0.44);
+  // It stays a dot when that is all it needs to be.
+  if (to.r < 24) {
+    L.r = mix(mix(from.r, SMALL, inOut(clamp(t / 0.3))), to.r, open);
+    return 0;
+  }
   L.r = open > 0 ? mix(small, to.r, overshoot(open)) : small;
   if (t > 0.5) Object.assign(L, { z: to.z ?? L.z, px: to.px ?? 0, py: to.py ?? 0 });
   return 0;
@@ -347,14 +456,16 @@ const paint = (squash = 0) => {
   if (inner < 2) return;
   const k = inner / VIEW, x = L.x + L.px, y = L.y + L.py;
   // While it closes, it still shows the place it is leaving.
-  const words = flight && flight.t < 0.5 ? L.words : mode === 'lines';
-  if (words !== L.words) {
-    L.words = words;
-    print.hidden = !words;
-    world.hidden = words;
-  }
+  if (!flight || flight.t > 0.5) show(mode === 'lines' ? print : mode === 'roles' ? notes : world);
   lens.style.transform = `translate(${L.x}px,${L.y}px) scale(${k})`;
-  if (!words) {
+  if (L.layer === notes) {
+    // The notes sit one above the other and slide past as the glass moves between rows.
+    const row = L.py, i = clamp(jobs.findLastIndex((job) => job.y <= row), 0, jobs.length - 1), next = jobs[i + 1];
+    const f = next ? i + clamp((row - jobs[i].y) / (next.y - jobs[i].y)) : i;
+    notes.style.transform = `translateY(${VIEW - f * 420}px)`;
+    return;
+  }
+  if (L.layer === world) {
     const q = L.z / k;
     world.style.transform = `translate(${VIEW - q * x}px,${VIEW - q * y}px) scale(${q})`;
     return;
@@ -368,7 +479,9 @@ const paint = (squash = 0) => {
 };
 const tint = () => {
   const c = mode === 'lines' && read >= 1 && (mouse ? nearest(mouse.x, mouse.y) : picked());
-  const next = flight ? 'ink' : mode === 'sheet' ? 'match' : (mode === 'hero' && !mouse) || (c && c.bad) ? 'flag' : 'ink';
+  // On the dark section the dot is white and the glass has a sky blue rim.
+  const light = flight ? (mode === 'roles') === flight.t > 0.4 && (mode === 'roles' || flight.dark) : mode === 'roles';
+  const next = light ? (flight || !geo.wide || ridden < geo.ride ? 'paper' : 'sky') : flight ? 'ink' : mode === 'sheet' ? 'match' : (mode === 'hero' && !mouse?.name) || (c && c.bad) ? 'flag' : 'ink';
   if (next !== colour) disc.style.backgroundColor = `var(--${(colour = next)})`;
 };
 const settle = () => {
@@ -411,6 +524,17 @@ const step = (now) => {
       drawn = Math.min(TOTAL, drawn + dt);
       drawMatches();
     }
+    if (mode === 'roles' && ridden < geo.ride) {
+      moving = true;
+      // On a small screen it never draws a row that hasn't been scrolled to yet.
+      const seen = geo.wide ? jobs.at(-1) : jobs.findLast((job) => job.y < scrollY + innerHeight * 0.96);
+      const goal = seen ? seen.from + seen.time : 0;
+      if (goal > ridden) {
+        ridden = Math.min(goal, ridden + dt);
+        drawRoles();
+        busy = true;
+      }
+    }
     const to = { px: 0, py: 0, ...target() }, ease = 1 - Math.exp(-dt * (moving ? 26 : 9));
     let left = 0;
     for (const key in to) {
@@ -429,13 +553,15 @@ const step = (now) => {
 const place = () => {
   const next = choose();
   if (next === 'rest') return;
-  mode = next === 'lines' || (next === 'sheet' && lines) || (next === 'end' && lines) ? 'lines' : next === 'end' && sheet ? 'sheet' : next;
+  mode = next === 'sheet' && lines ? 'lines' : next === 'end' && roles ? 'roles' : next;
   if (mode === 'end') return;
+  if (mode === 'roles' && !geo.wide) return;
   Object.assign(L, { px: 0, py: 0 }, target());
   tint();
   paint();
 };
 const wake = () => {
+  if (!geo.end) return;
   if (calm) return place();
   if (frame) return;
   if (performance.now() - last > 100) last = performance.now() - 16;
@@ -443,13 +569,29 @@ const wake = () => {
 };
 
 // ---- the visitor
+let dwell = 0;
 addEventListener('pointermove', ({ pointerType, pageX: x, pageY: y }) => {
   if (pointerType !== 'mouse' || flight || calm) return;
-  let on = false;
-  if (mode === 'hero') on = y > geo.quiet.high && y < geo.quiet.end && !(y > geo.quiet.top && x < geo.quiet.right);
-  else if (mode === 'lines' && read >= 1) on = y > geo.lines.y - 10 && y < geo.lines.y + geo.lines.h + 10 && x > geo.lines.x && x < geo.lines.x + geo.lines.w;
+  let on = false, name = false;
+  clearTimeout(dwell);
+  if (mode === 'hero') {
+    const n = geo.name;
+    on = y < geo.heroEnd;
+    name = x > n.x && x < n.x + n.w && y > n.y && y < n.y + n.h;
+  } else if (mode === 'lines') on = y > geo.lines.y - 10 && y < geo.lines.y + geo.lines.h + 10 && x > geo.lines.x && x < geo.lines.x + geo.lines.w;
+  else if (mode === 'roles' && geo.wide && ridden >= geo.ride) {
+    const job = x > geo.roles.x && x < geo.roles.x + geo.roles.w && jobs.find(({ top, low }) => y > top && y < low);
+    if (job === (mouse?.job ?? false)) return;
+    mouse = job ? { job } : null;
+    return wake();
+  }
   if (!on && !mouse) return;
-  mouse = on ? { x, y } : null;
+  mouse = on ? { x, y, name } : null;
+  if (on && mode === 'lines') {
+    setRead(1);
+    // Staying on a line for a moment picks it, so the words below match the glass.
+    dwell = setTimeout(() => (nearest(x, y).input.checked = true), 160);
+  }
   wake();
 });
 lines?.addEventListener('change', () => {
@@ -458,7 +600,18 @@ lines?.addEventListener('change', () => {
   wake();
 });
 
+for (const job of jobs)
+  job.el.addEventListener('toggle', () => {
+    if (job.el.open) chosen = job;
+    mouse = null;
+    wake();
+  });
+
 const start = () => {
+  L.layer = null;
+  // Wide screens have the glass, so the list starts closed and stays short.
+  if (innerWidth >= 900) for (const { el } of jobs) el.open = false;
+  show(world);
   measure();
   Object.assign(L, geo.start);
   if (calm) {
@@ -466,6 +619,10 @@ const start = () => {
     drawn = TOTAL;
     if (sheet) drawMatches();
     if (lines) setRead(1);
+    if (roles) {
+      ridden = geo.ride;
+      drawRoles();
+    }
     return place();
   }
   body.classList.add('waiting');
@@ -480,6 +637,7 @@ Promise.all([document.fonts.load('700 40px Figtree'), document.fonts.load('400 1
 
 let wide = innerWidth;
 const redo = () => {
+  if (!geo.end) return;
   measure();
   if (!flight && mode !== 'rest' && !calm) Object.assign(L, { px: 0, py: 0 }, target());
   if (mode === 'rest') Object.assign(L, geo.start);
@@ -491,5 +649,16 @@ addEventListener('resize', () => {
   wide = innerWidth;
   redo();
 });
-new ResizeObserver(() => !frame && geo.end && redo()).observe($('main'));
-addEventListener('scroll', wake, { passive: true });
+// Opening a role moves only what is below it, so the glass can glide instead of jumping.
+new ResizeObserver(() => {
+  if (!geo.end) return;
+  if (!roles || Math.abs(at(roles).y - geo.roles.y) > 1) return redo();
+  measureRoles(document.documentElement.clientWidth);
+  measureEnd();
+  wake();
+}).observe($('main'));
+addEventListener('scroll', () => {
+  // Scrolling away lets go of the name.
+  if (mode === 'hero') mouse = null;
+  wake();
+}, { passive: true });

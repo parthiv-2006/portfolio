@@ -10,15 +10,13 @@
   },
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
-    "text": "Each line is a clause I labelled myself to test its scoring. Pick one."
+    "text": "Each line is a clause I labelled myself to test its scoring. Pick any line to read it."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",
     "text": "I led a team of seven on a UofT course project. Staff were matching founders with mentors in spreadsheets, so I interviewed them, wrote the spec, and we built a tool that suggests matches."
   },
   "angler": {
-    "role": "Solo project",
-    "dates": "Built in 10 days",
     "text": "It helps decide which ad to make next.",
     "url": "https://www.angler.software"
   },
@@ -30,49 +28,73 @@
         "org": "Interac",
         "role": "Incoming Business Systems & AI Intern",
         "dates": "Jan to Apr 2027",
-        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept."
+        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept.",
+        "start": "2027-01",
+        "end": "2027-04",
+        "glass": "Testing an AI proof of concept"
       },
       {
         "org": "Harvard Business School Foundry",
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
-      },
-      {
-        "org": "Applied Optimal",
-        "role": "Full-Stack Developer, Contract",
-        "dates": "Jul to Sep 2026",
-        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
-      },
-      {
-        "org": "Velox Systems",
-        "role": "Software Engineer",
-        "dates": "Jul to Sep 2026",
-        "detail": "Worked directly with the operations supervisor as the only developer on the project."
-      },
-      {
-        "org": "GenLedge",
-        "role": "Software Developer, Contract",
-        "dates": "Mar to May 2026",
-        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data."
+        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase.",
+        "start": "2026-09",
+        "end": "2026-12",
+        "glass": "Third release shipped on time"
       },
       {
         "org": "UofT Blueprint",
         "role": "Senior Developer",
         "dates": "Aug 2026 to present",
-        "detail": "On a student team building a box score tracker for Canada Basketball."
+        "detail": "On a student team building a box score tracker for Canada Basketball.",
+        "start": "2026-08",
+        "end": "",
+        "glass": "A box score tracker for Canada Basketball"
       },
       {
         "org": "Google Developer Groups, UofT",
         "role": "Technology Executive",
         "dates": "Aug 2026 to present",
-        "detail": "Co-hired two associates from 88 applicants and manage their work."
+        "detail": "Co-hired two associates from 88 applicants and manage their work.",
+        "start": "2026-08",
+        "end": "",
+        "glass": "Two co-hires from 88 applicants"
+      },
+      {
+        "org": "Applied Optimal",
+        "role": "Full-Stack Developer, Contract",
+        "dates": "Jul to Sep 2026",
+        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing.",
+        "start": "2026-07",
+        "end": "2026-09",
+        "glass": "Turned pricing rules into requirements"
+      },
+      {
+        "org": "Velox Systems",
+        "role": "Software Engineer",
+        "dates": "Jul to Sep 2026",
+        "detail": "Worked directly with the operations supervisor as the only developer on the project.",
+        "start": "2026-07",
+        "end": "2026-09",
+        "glass": "The only developer on the project"
+      },
+      {
+        "org": "GenLedge",
+        "role": "Software Developer, Contract",
+        "dates": "Mar to May 2026",
+        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data.",
+        "start": "2026-03",
+        "end": "2026-05",
+        "glass": "Live Stripe data for AI accounting agents"
       },
       {
         "org": "University of Toronto",
         "role": "Computer science",
         "dates": "Graduating 2028",
-        "detail": "Dean’s List both years."
+        "detail": "Dean’s List both years.",
+        "start": "",
+        "end": "",
+        "glass": "Dean’s List both years"
       }
     ],
     "skills": "I use Jira, Excel, SQL and Python."
