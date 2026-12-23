@@ -24,7 +24,7 @@ const dot = (x: number, y: number) => `M${x} ${y}h.01`;
       {picks.map((_, f) => <path d={dot(edge, fy(f))} />)}
       {Array.from({ length: mentors }, (_, m) => (
         <>
-          <path d={dot(W - edge, my(m))} />
+          <path class:list={{ rim: !approved.has(m) }} d={dot(W - edge, my(m))} />
           {!approved.has(m) && <path class="free" d={dot(W - edge, my(m))} />}
         </>
       ))}

@@ -10,13 +10,12 @@ interface Props {
   description: string;
   ogImage?: string;
   noindex?: boolean;
-  theme?: string;
   schema?: Record<string, unknown>;
   /** The home page carries the name in its heading, so the bar leaves it out. */
   home?: boolean;
 }
 
-const { title, description, ogImage = '/og/home.jpg', noindex = false, theme = '#A9D0EE', schema, home: isHome = false } = Astro.props;
+const { title, description, ogImage = '/og/home.jpg', noindex = false, schema, home: isHome = false } = Astro.props;
 const { contact } = home;
 
 // The build writes work/foundry.html, but the public address has no extension.
@@ -32,7 +31,7 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={theme} />
+    <meta name="theme-color" content="#A9D0EE" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,18 +49,18 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
-      // Lets figures play once when they scroll into view. Without it they are simply shown finished.
+      // Lets figures play once when they scroll into view. The chart waits for the labels under its dots. Without it they are simply shown finished.
       if ('IntersectionObserver' in window) {
         document.documentElement.classList.add('js');
         addEventListener('DOMContentLoaded', () => {
           const seen = new IntersectionObserver((entries) => {
             for (const { isIntersecting, target } of entries) {
               if (!isIntersecting) continue;
-              target.classList.add('play');
+              target.closest('.fig').classList.add('play');
               seen.unobserve(target);
             }
           }, { rootMargin: '0px 0px -30% 0px' });
-          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
+          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig.querySelector('.pile') ?? fig));
         });
       }
     </script>

@@ -38,7 +38,7 @@ const dots = [...place(false, -2.75), ...place(true, 2.75)];
         <>
           <input type="radio" name="clause" id={`pick-${id}`} value={id} checked={id === first} aria-describedby={`clause-${id}`} style={style} />
           <label class:list={['dot', { bad: problem }]} for={`pick-${id}`} style={style}>
-            <span class="sr">{name}, scored {score}</span>
+            <span class="sr">{name}, {problem ? 'problem' : 'fair'}, scored {score}</span>
           </label>
           <div class="read" id={`clause-${id}`}>
             <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
