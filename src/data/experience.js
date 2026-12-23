@@ -12,9 +12,9 @@ export const experience = [
         date: 'Jul 2026 – Sep 2026',
         location: 'Toronto, ON',
         description:
-            "Sole developer on the rebuild of a landscaping contractor's production workspace — migrated a live safety-compliance app onto a FastAPI/Postgres backend and cut authentication over from Supabase to Zitadel OIDC, all behind a zero-error type and lint gate. Also shipped a route-planning module that turns a 4,756-tree municipal registry into truck-days in driving order and syncs offline crew completions back to the office, retiring a 95-file legacy planner.",
-        stack: ['FastAPI', 'PostgreSQL', 'Zitadel OIDC', 'TypeScript'],
-        skills: ['FastAPI', 'PostgreSQL', 'Zitadel', 'TypeScript', 'OAuth 2.0 / OIDC', 'Supabase'],
+            'Worked directly with the operations supervisor as the only developer on the project.',
+        stack: ['FastAPI', 'PostgreSQL', 'TypeScript'],
+        skills: ['FastAPI', 'PostgreSQL', 'TypeScript'],
         type: 'experience',
         section: 'work',
     },

@@ -85,7 +85,7 @@ export default function About() {
                             I'm a <span className="text-accent">CS Specialist at the University of Toronto</span>. I care more about the problem than the tools, so I end up working on whatever it calls for.
                         </motion.p>
                         <motion.p variants={storyLine} className="text-text-muted text-base leading-relaxed mb-5">
-                            Most recently, I was a <span className="text-accent font-medium">software engineer at Velox Systems</span>, rebuilding a contractor's production workspace on FastAPI and Postgres. Before that I shipped a Stripe subscription system at Applied Optimal, a Stripe MCP server at GenLedge, and RAG pipelines at Outamation.
+                            Most recently, I was a <span className="text-accent font-medium">software engineer at Velox Systems</span>, working directly with the operations supervisor. Before that I shipped a Stripe subscription system at Applied Optimal, a Stripe MCP server at GenLedge, and RAG pipelines at Outamation.
                         </motion.p>
                         <motion.p variants={storyLine} className="text-text-muted text-base leading-relaxed mb-5">
                             Looking for software engineering internships for{' '}
