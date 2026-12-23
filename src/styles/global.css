@@ -96,7 +96,7 @@ figcaption{color:var(--muted);font-size:.95rem;margin-top:12px}
 .nextcase a{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:inline-block;margin-top:6px}
 
 /* 404: keeps the footer at the bottom of a short page */
-.missing{min-height:calc(100vh - 430px)}
+.missing{min-height:calc(100vh - 484px)}
 
 /* figures: the site's signature element. Clay is the problem state, green is the new state. */
 .fig{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface);container-type:inline-size}
