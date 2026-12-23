@@ -52,6 +52,8 @@ const image = new URL(ogImage, Astro.site).href;
       // Lets figures play once when they scroll into view. The chart waits for the labels under its dots. Without it they are simply shown finished.
       if ('IntersectionObserver' in window) {
         document.documentElement.classList.add('js');
+        // Using a figure early plays it straight away.
+        for (const type of ['focusin', 'change']) addEventListener(type, ({ target }) => target.closest('.fig')?.classList.add('play'));
         addEventListener('DOMContentLoaded', () => {
           const seen = new IntersectionObserver((entries) => {
             for (const { isIntersecting, target } of entries) {
