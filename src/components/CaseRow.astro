@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Figure from './Figure.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { id, data } = Astro.props.entry;
+const href = `/work/${id}`;
+---
+
+<article class="case">
+  <div><Figure name={data.figure} /></div>
+  <div>
+    <p class="org">{data.shortTitle}</p>
+    <h3><a href={href}>{data.title}</a></h3>
+    <p class="sum">{data.summary}</p>
+    <p class="res">{data.result}</p>
+    <a class="more" href={href} aria-label={`Read the case study: ${data.shortTitle}`}>Read the case study</a>
+  </div>
+</article>

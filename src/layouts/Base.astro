@@ -1,0 +1,74 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import '../styles/global.css';
+import sans from '../fonts/instrument-sans-latin-wght-normal.woff2?url';
+import serif from '../fonts/instrument-serif-latin-400-normal.woff2?url';
+import home from '../data/home.json';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, ogImage = '/og/home.jpg', noindex = false, schema } = Astro.props;
+const { contact } = home;
+
+// The build writes work/foundry.html, but the public address has no extension.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(ogImage, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F5F5F0" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Parthiv Paul" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap site-head">
+      <a class="name" href="/">Parthiv Paul</a>
+      <nav aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/#experience">Experience</a>
+        <a class="hide-s" href="/#about">About</a>
+        <a href={contact.resume}>Resume</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <h2>{contact.heading}</h2>
+        <div class="links">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a href={contact.linkedin}>LinkedIn</a>
+          <a href={contact.github}>GitHub</a>
+          <a href={contact.resume}>Resume</a>
+        </div>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Foundry from './figures/Foundry.astro';
+import LeaseGuard from './figures/LeaseGuard.astro';
+
+interface Props {
+  name: CollectionEntry<'work'>['data']['figure'];
+}
+
+const figures = { foundry: Foundry, leaseguard: LeaseGuard };
+const Figure = figures[Astro.props.name];
+---
+
+<Figure />
