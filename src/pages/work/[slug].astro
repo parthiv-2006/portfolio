@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Clauses from '../../components/Clauses.astro';
+import Lease from '../../components/Lease.astro';
 import Pair from '../../components/Pair.astro';
 import Steps from '../../components/Steps.astro';
 import Matching from '../../components/Matching.astro';
@@ -28,14 +28,16 @@ const { Content } = await render(entry);
     {
       data.figure === 'leaseguard' ? (
         <header class="wrap cs-head">
-          <Clauses>
+          <Lease>
             <h1>{data.title}</h1>
-            <p>{data.role}. {data.team}. {data.timeline}.</p>
-            <p class="links">
-              <a class="button" href={data.liveUrl}>Try {data.shortTitle}</a>
-              <a href={data.codeUrl}>See the code</a>
-            </p>
-          </Clauses>
+            <div>
+              <p>{data.role}. {data.team}. {data.timeline}.</p>
+              <p class="links">
+                <a class="button" href={data.liveUrl}>Try {data.shortTitle}</a>
+                <a href={data.codeUrl}>See the code</a>
+              </p>
+            </div>
+          </Lease>
         </header>
       ) : (
         <header class="wrap cs-head">

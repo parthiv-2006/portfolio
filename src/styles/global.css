@@ -6,6 +6,7 @@
   --flag:#FF6A45; --mark:#FFC9B8; --match:#1F4FD8;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --lease:"Literata",Georgia,"Times New Roman",serif; /* only for words quoted from a lease */
+  --scrawl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M-4.5 6Q0 0 4.5 6T13.5 6T22.5 6' fill='none' stroke='%233E4753' stroke-width='2.4'/%3E%3C/svg%3E");
   --ease:cubic-bezier(.3,.8,.25,1);
   --page:1120px; --gutter:clamp(20px,5vw,72px);
 }
@@ -37,59 +38,80 @@ a:hover{text-decoration-thickness:3px}
 .site-head nav a:hover{text-decoration:underline}
 
 /* opening: who, what, and one thing to press */
-.intro{position:relative;z-index:1;padding-block:clamp(16px,4svh,48px) clamp(64px,12svh,120px)}
+.intro{position:relative;padding-block:clamp(16px,4svh,48px) clamp(88px,15svh,150px)}
 .intro img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 22%}
 .intro h1{font-size:clamp(3.4rem,10.6vw,9.25rem);line-height:.98;letter-spacing:-.045em;margin:22px 0 0 -.045em}
 .goal{font-size:clamp(1.4rem,2.7vw,2.1rem);line-height:1.22;letter-spacing:-.015em;margin-top:18px;max-width:22em;text-wrap:balance}
 .goal+p{margin-top:12px}
 .intro .links{margin-top:28px}
 
-/* the 45 clauses: every dot is placed from the middle of its area, in units of one dot */
-.tested{padding-block:clamp(16px,4vw,48px) clamp(16px,3.6vw,40px);container-type:inline-size}
-.tested h2,.matching h2,.exp h2{font-size:clamp(1.9rem,4.1vw,3.1rem);letter-spacing:-.032em;line-height:1.06}
-.chart{--u:4.8cqw;display:grid;grid-template:"say dots" auto "say read" 1fr/minmax(0,5fr) minmax(0,6fr);gap:20px clamp(32px,6cqw,80px)}
-.group{display:contents}
-.say{grid-area:say;padding-top:calc(var(--u)*.6)}
-.say>:nth-child(2){margin-top:16px}
-.say .links{margin-top:22px}
-.chart::before{content:"";grid-area:dots;height:calc(var(--u)*4.5 + 2.4rem)}
-.chart>.group>:is(input,label){grid-area:dots;place-self:center;width:calc(var(--u)*.86);height:calc(var(--u)*.86);margin:0;translate:calc(var(--x)*var(--u)) calc(var(--y)*var(--u) - 1.2rem)}
-.chart input{z-index:2;opacity:0;cursor:pointer}
-.dot{position:relative;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
-.dot.bad::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--flag)}
-input:hover+.dot{transform:scale(1.12)}
-:checked+.dot{box-shadow:0 0 0 2px var(--sky),0 0 0 5px var(--ink);z-index:1}
-:focus-visible+.dot{box-shadow:0 0 0 2px var(--sky),0 0 0 6px var(--match)}
-.pile{grid-area:dots;place-self:end center;font-size:min(1em,8cqw);translate:calc(var(--u)*-2.75);font-weight:700}
-.pile.bad{translate:calc(var(--u)*2.75)}
-.read{grid-area:read;visibility:hidden}
-:checked+.dot+.read{visibility:visible}
+/* a heading, a sentence and the picture they explain */
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px clamp(32px,6vw,90px);align-items:start}
+.top>div{padding-top:.4em}
+.top h2,.exp h2{font-size:clamp(1.9rem,4.1vw,3.4rem);letter-spacing:-.034em;line-height:1.05}
+.top .links{margin-top:10px}
+
+/* the 45 clauses, one line of scrawl each, as long as the clause it stands for */
+.small-print{padding-block:clamp(56px,8vw,104px) clamp(48px,6vw,80px);container-type:inline-size}
+.lines{position:relative;display:flex;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);column-gap:var(--gap);--gap:26px;--tall:40px;--k:.112cqw}
+.lines::after{content:"";flex:400 0 0px}
+.lines input{position:absolute;opacity:0;pointer-events:none}
+.line{position:relative;flex:var(--n) 1 calc(var(--n)*var(--k));height:var(--tall);cursor:pointer}
+.line::after{content:"";position:absolute;inset:calc(50% - 6px) 0;background:var(--scrawl) round 0 0/18px 12px}
+.line::before{content:"";position:absolute;inset:6px -11px;border-radius:99px}
+.line.bad::before{background:var(--flag)}
+.line:hover::after{translate:0 -2px}
+:checked+.line::before{box-shadow:0 0 0 2.5px var(--ink)}
+:focus-visible+.line::before{box-shadow:0 0 0 2px var(--paper),0 0 0 5px var(--match)}
+.read{display:none;order:1;flex:0 0 100%;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:12px clamp(32px,6cqw,90px);min-height:7.5em;margin-top:26px}
+:checked+.line+.read{display:grid}
 .lease{font:400 clamp(1.1875rem,1.8vw,1.4375rem)/1.42 var(--lease)}
-.lease+p{margin-top:12px}
+.pair .lease+p{margin-top:12px}
 .lease mark{color:inherit;background:linear-gradient(var(--flag),var(--flag)) no-repeat 0 100%/100% .14em,linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.02em .1em;margin-inline:-.1em}
 
-/* home page: the script in Clauses.astro moves the dots from beside the name into the chart */
-.say{position:relative;z-index:1}
-.fly .dot.bad::before{opacity:var(--on,1)}
-.loose .dot{will-change:translate,scale}
-.loose :checked+.dot:not(:focus-visible+*){box-shadow:none}
+/* the lens. A dot is the same thing with the middle closed. */
+.i{position:relative}
+.i::after{content:"";position:absolute;left:50%;top:.293em;width:.152em;height:.152em;margin:-.076em;border-radius:50%;background:currentColor;transform:scale(0)}
+.gone>span{clip-path:inset(.42em -1em -1em)}
+.back::after{transform:none}
+.waiting .stop{color:transparent}
+.disc,.lens{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;visibility:hidden}
+.disc{z-index:5;width:100px;height:100px;margin:-50px;background:var(--ink);transition:background-color .3s}
+.lens{z-index:6;width:400px;height:400px;margin:-200px;overflow:hidden;background:var(--paper)}
+.world,.print{position:absolute;left:0;top:0;transform-origin:0 0}
+.world>*{position:absolute;margin:0;max-width:none}
+.lens mark{color:inherit;background:linear-gradient(var(--flag),var(--flag)) no-repeat 0 0/100% 100%;padding:.04em .16em;margin-inline:-.16em;border-radius:.25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lens p{text-align:center;text-wrap:balance}
+.print p,.hidden-print{position:absolute;translate:-50% -50%;font:400 27px/1.36 var(--lease)}
+.print p{width:322px}
 
-/* founders and mentors */
-.matching{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,6vw,67px);align-items:center;padding-block:clamp(64px,9vw,120px)}
-.matching h2+p{margin-top:18px}
-.matching .links{margin-top:18px}
-.match svg{width:100%;height:380px;overflow:visible}
-.match .ends{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}
-.match path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.maybe path{stroke:var(--ink);stroke-width:1.25;opacity:.35}
-.yes path{stroke:var(--match);stroke-width:5}
-.node path{stroke:var(--match);stroke-width:36}
-.node .rim{stroke:var(--muted)}
-.node .free{stroke:var(--paper);stroke-width:32}
-figcaption{margin-top:18px;font-size:1rem;color:var(--muted)}
+/* founders and mentors, kept in a spreadsheet */
+.matching{padding-block:clamp(64px,8vw,112px) clamp(56px,7vw,96px)}
+.match{margin-top:clamp(32px,4vw,56px)}
+.sheet{--who:clamp(30px,2.9vw,42px);position:relative}
+.heads,.row{display:grid;grid-template-columns:minmax(0,1fr) var(--who) minmax(0,1.3fr) var(--who) minmax(0,1fr);column-gap:clamp(10px,1.6vw,22px);align-items:center}
+.heads{font-weight:700;height:2.4rem;align-items:start}
+.heads span{grid-column:1/3;text-align:right}.heads span+span{grid-column:4/6;text-align:left}
+.row{height:clamp(54px,5.2vw,74px);border-top:1.5px solid rgb(20 24 31/.18)}
+.row:nth-child(7){border-bottom:1.5px solid rgb(20 24 31/.18)}
+.note{height:12px;width:var(--w);background:var(--scrawl) round 0 0/18px 12px;opacity:.5}
+.note:first-child{justify-self:end}
+.who{position:relative;z-index:1;width:var(--who);height:var(--who);border-radius:50%;background:var(--match);border:2px solid var(--match);color:#fff}
+.who.m{grid-column:4}
+.who svg{width:100%;height:100%;opacity:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.world .who svg{opacity:1}
+.who:not(.on) .smile,.on .wait{display:none}
+.live .who:not(.on){background:var(--paper);border-color:var(--ink);color:var(--ink)}
+.drawn,.joined{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--match);stroke-width:7;stroke-linecap:round}
+.drawn .yes{stroke-dasharray:1 1}
+.drawn .maybe{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1 5}
+.joined{--in:calc((100% - 2*var(--who) - 4*clamp(10px,1.6vw,22px))/3.3 + var(--who)/2 + clamp(10px,1.6vw,22px));inset:2.4rem var(--in) 0;width:calc(100% - 2*var(--in));height:calc(100% - 2.4rem)}
+.joined path{vector-effect:non-scaling-stroke}
+.live .joined{display:none}
+figcaption{margin-top:18px;font-size:1rem;color:#2F3843}
 
 /* experience: one line each, more if you ask */
-.exp{padding-bottom:clamp(64px,9vw,112px)}
+.exp{padding-block:clamp(56px,8vw,104px) clamp(64px,9vw,112px)}
 .exp h2+p{margin-top:10px;color:var(--muted)}
 .exp ul{margin-top:22px;border-top:1px solid var(--line)}
 .exp li{border-bottom:1px solid var(--line)}
@@ -103,15 +125,16 @@ figcaption{margin-top:18px;font-size:1rem;color:var(--muted)}
 .exp ul+p{margin-top:20px;color:var(--muted)}
 .exp details>p{padding-bottom:20px;max-width:40em}
 
-.foot{padding-block:clamp(48px,7vw,80px)}
-.foot h2{font-size:clamp(1.35rem,4.6vw,2.9rem);letter-spacing:-.03em}
+.foot{padding-block:clamp(88px,12vw,160px) clamp(48px,7vw,80px)}
+.foot h2{font-size:clamp(1.35rem,5.2vw,4.6rem);letter-spacing:-.035em}
+.foot h2 a{text-decoration-thickness:.045em;text-underline-offset:.16em}
 .foot .links{margin-block:14px 16px}
 
 /* case studies */
-.cs-head{padding-block:clamp(16px,4vw,48px) 56px;container-type:inline-size}
+.cs-head{padding-block:clamp(16px,4vw,48px) 56px}
+.cs-head .small-print{padding-block:0}
 .cs-head h1{font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.03;letter-spacing:-.036em;max-width:15em}
-.cs-head h1+p{margin-top:16px}
-.cs-head .match{margin-top:36px}
+.cs-head>h1+p{margin-top:16px}
 .brief{padding-block:48px 24px}
 .brief>div{display:grid;grid-template-columns:min(25%,260px) minmax(0,34em);padding-block:12px}
 .brief dt{font-weight:700;line-height:1.75}
@@ -145,40 +168,30 @@ main:has(.missing){flex:1}
 @media screen and (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-group(*){animation-duration:.2s}
-  .dot{transition:transform .35s var(--ease)}
-  .fig input,.fig .dot{animation:sort 1.3s var(--ease) calc(.4s + var(--o)*16ms) backwards}
-  .fig .dot.bad::before{animation:show .35s linear calc(1.2s + var(--o)*16ms) backwards}
-  .fig :is(.read,.pile){animation:show .4s linear 2.2s backwards}
-  .enter .dot{animation:grow .6s cubic-bezier(.3,1.5,.5,1) calc(var(--o)*18ms) backwards}
-  .fig .maybe{animation:wipe .9s var(--ease) .2s backwards}
-  .fig .yes path{animation:wipe .6s var(--ease) calc(.9s + var(--i)*.3s) backwards}
-  .fig .hit{animation:land .35s cubic-bezier(.3,1.7,.5,1) calc(1.3s + var(--i)*.3s) backwards}
+  .live .line.bad::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+  .live .line.bad.on::before{transform:none}
+  .line::after{transition:translate .2s var(--ease)}
+  .who{transition:background-color .25s,border-color .25s}
+  .i::after{transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+  .lens .hidden-print mark{background-size:0 100%;transition:background-size .7s var(--ease)}
+  .lens .on mark{background-size:100% 100%}
   .steps span{animation:grow .45s cubic-bezier(.3,1.6,.5,1) calc(.2s + var(--i)*.65s) backwards}
   .steps li+li::before{animation:draw .5s var(--ease) calc(var(--i)*.65s - .2s) backwards}
   :root{interpolate-size:allow-keywords}
   .exp details::details-content{block-size:0;overflow:clip;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
   .exp [open]::details-content{block-size:auto;overflow-clip-margin:8px}
-  .fly :is(.read,.pile){transition:opacity .3s}
-  .loose :is(.read,.pile){opacity:0}
-  ::view-transition-group(match){animation-duration:.5s;animation-timing-function:var(--ease)}
   .js .fig:not(.play) *,.js .fig:not(.play) ::before{animation-play-state:paused!important}
 }
-@keyframes sort{from{translate:calc(var(--fx)*var(--u)) calc(var(--fy)*var(--u) - 1.2rem)}}
 @keyframes grow{from{transform:scale(0)}}
-@keyframes land{from{stroke-width:0}}
 @keyframes draw{from{transform:scaleX(0)}}
-@keyframes show{from{opacity:0}}
-@keyframes wipe{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0)}}
 
 @media (max-width:50em){
-  .chart{--u:9.4cqw;grid-template:"say" "dots" "read"/minmax(0,1fr);gap:28px}
-  .say{padding-top:0}
+  .lines{--gap:20px;--tall:27px;--k:.17cqw}
+  .line::before{inset:2px -8px}
+  .top,.read{grid-template-columns:minmax(0,1fr)}
+  .read{min-height:13em}
 }
 @media (max-width:56.25em){
-  .match{view-transition-name:match} /* the drawing keeps its shape between pages only on narrow screens */
-  .matching{grid-template-columns:minmax(0,1fr)}
-  .match svg{height:300px}
-  .node path{stroke-width:28}.node .free{stroke-width:24}
   .steps{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
   .steps li{min-height:76px;padding:6px 0 0 56px}
   .steps li+li::before,.steps .yes:last-child::before{top:auto;bottom:100%;left:17px;right:auto;width:1.5px;height:calc(100% - 36px);transform-origin:50% 0}
@@ -193,7 +206,10 @@ main:has(.missing){flex:1}
   .site-head nav a{font-size:clamp(.9rem,4.2vw,1.0625rem)}
   .site-head nav:only-child{margin-left:0}
   .site-head:has(.name) nav a:nth-child(-n+3){display:none}
+  .intro{padding-block:46px 96px}
   .intro img{width:96px;height:96px}
+  .intro h1{margin-top:52px}
+  .foot h2{letter-spacing:-.03em}
   .exp summary{grid-template-columns:minmax(0,1fr) 24px;gap:0 16px}
   .exp summary>*{grid-column:1}
   .exp summary::after{grid-area:1/2}
@@ -202,18 +218,22 @@ main:has(.missing){flex:1}
 @media screen and (max-width:56.25em){@keyframes draw{from{transform:scaleY(0)}}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (forced-colors:active){
-  .dot.bad::before{forced-color-adjust:none}
+  .line,.note,.who{forced-color-adjust:none;background-color:#fff}
   .steps li+li::before{background:CanvasText}
   .steps .yes span,.steps .yes:last-child::before{background:Highlight}
-  :checked+.dot{outline:3px solid Highlight;outline-offset:2px}
-  :focus-visible+.dot{outline-width:6px}
+  :checked+.line{outline:3px solid Highlight;outline-offset:2px}
+  :focus-visible+.line{outline-width:6px}
 }
 @media print{
-  .fly .dot{translate:calc(var(--x)*var(--u)) calc(var(--y)*var(--u) - 1.2rem)!important;scale:none!important;opacity:1!important}
-  .fly .dot::before{opacity:1!important}
-  .loose :checked+.dot{box-shadow:0 0 0 2px var(--sky),0 0 0 5px var(--ink)!important}
+  .disc,.lens{display:none!important}
+  .waiting .stop{color:inherit}
+  .gone>span{clip-path:none}
+  .line::before{transform:none!important}
+  .drawn{display:none}
+  .live .joined{display:block}
+  .live .who:not(.on){background:var(--match);border-color:var(--match)}
   .links .button{background:none;color:inherit;padding-inline:0;text-decoration:underline}
   .exp details::details-content{content-visibility:visible;block-size:auto}
   .exp details summary::after{content:none!important}
-  .dot,.dot::before,.lease mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.site-head nav,.foot,.nextcase{display:none}
+  .line::before,.line::after,.who,.lease mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.site-head nav,.foot,.nextcase{display:none}
 }

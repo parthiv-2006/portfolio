@@ -1,34 +1,27 @@
 ---
-// An illustration of how a match gets made. None of it is Foundry's data.
-const W = 720, H = 420, edge = 22;
-const founders = 6, mentors = 8;
-const fy = (i: number) => 52 + (i * (H - 104)) / (founders - 1);
-const my = (i: number) => edge + (i * (H - edge * 2)) / (mentors - 1);
-// For each founder: the mentors suggested, and which one staff approved.
-const picks: [number[], number][] = [
-  [[1, 2, 0], 1], [[0, 3], 0], [[4, 2, 5], 4], [[3, 5, 2], 2], [[7, 6, 4], 7], [[6, 5, 7], 6],
-];
-const line = (f: number, m: number) =>
-  `M${edge} ${fy(f)}C${W * 0.45} ${fy(f)} ${W * 0.55} ${my(m)} ${W - edge} ${my(m)}`;
-// A zero-length line with a round cap stays a true circle however the drawing stretches.
-const dot = (x: number, y: number) => `M${x} ${y}h.01`;
+// An illustration of founders and mentors in a spreadsheet, joined up by the lens. None of it is Foundry's data.
+const mentorOf = [2, 0, 4, 1, 5, 3];
+// Nobody smiles until they have a match.
+const smiles = ['M13 25q7 6 14 0', 'M14 25q6 5 12 0', 'M13 24q7 9 14 0', 'M15 25q5 4 10 0', 'M14 25q8 5 12-1', 'M13 25q7 7 14 0'];
+const y = (row: number) => row * 10 + 5;
 ---
 
-<figure class="match fig">
-  <div class="ends" aria-hidden="true"><span>Founders</span><span>Mentors</span></div>
-  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Six founders on the left and eight mentors on the right. Each founder has a few suggested mentors, and one line is marked as the match staff approved.">
-    <g class="maybe">{picks.map(([ms], f) => ms.map((m) => <path d={line(f, m)} />))}</g>
-    <g class="yes">{picks.map(([, m], f) => <path style={`--i:${f}`} d={line(f, m)} />)}</g>
-    <g class="node">
-      {picks.map((_, f) => <path d={dot(edge, fy(f))} />)}
-      {Array.from({ length: mentors }, (_, m) => (
-        <>
-          <path class="rim" d={dot(W - edge, my(m))} />
-          <path class="free" d={dot(W - edge, my(m))} />
-        </>
-      ))}
-      {picks.map(([, m], f) => <path class="hit" style={`--i:${f}`} d={dot(W - edge, my(m))} />)}
-    </g>
-  </svg>
-  <figcaption>Thin lines are suggestions. Blue is the match staff approve. An illustration, not Foundry’s data.</figcaption>
+<figure class="match">
+  <div class="sheet" role="img" aria-label="A spreadsheet with six founders on the left and six mentors on the right. A blue line joins each founder to the mentor staff approved.">
+    <div class="heads"><span>Founders</span><span>Mentors</span></div>
+    {
+      mentorOf.map((_, row) => (
+        <div class="row">
+          <span class="note" style={`--w:${[78, 96, 64, 88, 70, 92][row]}%`} />
+          <span class="who f"><svg viewBox="0 0 40 40"><path d="M14 16v1.5M26 16v1.5" /><path class="wait" d="M15 26h10" /><path class="smile" d={smiles[row]} /></svg></span>
+          <span class="who m"><svg viewBox="0 0 40 40"><path d="M14 16v1.5M26 16v1.5" /><path class="wait" d="M15 26h10" /><path class="smile" d={smiles[(row + 3) % 6]} /></svg></span>
+          <span class="note" style={`--w:${[84, 66, 94, 72, 90, 62][row]}%`} />
+        </div>
+      ))
+    }
+    <svg class="joined" viewBox="0 0 100 60" preserveAspectRatio="none">
+      {mentorOf.map((mentor, founder) => <path d={`M0 ${y(founder)}C45 ${y(founder)} 55 ${y(mentor)} 100 ${y(mentor)}`} />)}
+    </svg>
+  </div>
+  <figcaption>Blue is the match staff approve. An illustration, not Foundry’s data.</figcaption>
 </figure>

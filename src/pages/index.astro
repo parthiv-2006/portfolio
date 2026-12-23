@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Clauses from '../components/Clauses.astro';
+import Lease from '../components/Lease.astro';
 import Matching from '../components/Matching.astro';
 import home from '../data/home.json';
 import { getWork } from '../data/work';
@@ -22,43 +22,45 @@ const schema = {
 ---
 
 <Base title={seo.title} description={seo.description} schema={schema} home>
-  <section class="intro wrap">
+  <section class="intro"><div class="wrap">
     <Image src={photo} alt={hero.photoAlt} widths={[240, 360]} sizes="120px" width={360} loading="eager" />
-    <h1>Parthiv Paul</h1>
+    <h1>Parth<span class="i"><span>i</span></span>v Paul</h1>
     <p class="goal">{hero.goal}</p>
     <p>{hero.about}</p>
     <p class="links">
       <a class="button" href={contact.resume}>See my resume</a>
       <a href={`mailto:${contact.email}`}>Email me</a>
     </p>
-  </section>
+  </div></section>
 
   <div id="projects">
     {
       lease && (
-        <section class="wrap tested">
-          <Clauses fly>
+        <section class="band"><div class="wrap">
+          <Lease>
             <h2>{leaseguard.heading}</h2>
-            <p>{leaseguard.text}</p>
-            <p class="links">
-              <a href="/work/leaseguard">How I built LeaseGuard</a>
-              <a href={lease.liveUrl}>Try it</a>
-            </p>
-          </Clauses>
-        </section>
+            <div>
+              <p>{leaseguard.text}</p>
+              <p class="links">
+                <a href="/work/leaseguard">How I built LeaseGuard</a>
+                <a href={lease.liveUrl}>Try it</a>
+              </p>
+            </div>
+          </Lease>
+        </div></section>
       )
     }
     {
       work.has('foundry') && (
-        <section class="band">
-          <div class="wrap matching">
+        <section class="wrap matching">
+          <div class="top">
+            <h2>{foundry.heading}</h2>
             <div>
-              <h2>{foundry.heading}</h2>
               <p>{foundry.text}</p>
               <p class="links"><a href="/work/foundry">How we built it</a></p>
             </div>
-            <Matching />
           </div>
+          <Matching />
         </section>
       )
     }

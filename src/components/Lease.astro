@@ -1,0 +1,34 @@
+---
+// LeaseGuard's 45 labelled test clauses, each drawn as a line of small print nobody reads.
+// The lens (src/scripts/lens.js) reads them. Radios do the picking, so it also works without JavaScript.
+import clauses from '../data/clauses.json';
+
+const first = 2;
+// Shuffled so problems turn up all over the page, the way they do in a real lease.
+const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45));
+// The lens comes to rest near the middle.
+lines.splice(26, 0, ...lines.splice(lines.findIndex(({ id }) => id === first), 1));
+---
+
+<div class="small-print">
+  <div class="top"><slot /></div>
+  <div class="lines" role="radiogroup" aria-label="Pick a clause to read it">
+    {
+      lines.map(({ id, name, score, problem, text, mark, note }) => {
+        const [before, after] = mark ? text.split(mark) : [text, ''];
+        return (
+          <>
+            <input type="radio" name="clause" id={`pick-${id}`} value={id} checked={id === first} aria-describedby={`clause-${id}`} />
+            <label class:list={['line', { bad: problem }]} for={`pick-${id}`} style={`--n:${text.length}`}>
+              <span class="sr">{name}, {problem ? 'problem' : 'fair'}, scored {score}</span>
+            </label>
+            <div class="read" id={`clause-${id}`}>
+              <p class="lease">{before}{mark && <mark>{mark}</mark>}{after}</p>
+              <p><b>Risk {score} out of 10.</b> {note}</p>
+            </div>
+          </>
+        );
+      })
+    }
+  </div>
+</div>

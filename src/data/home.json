@@ -10,7 +10,7 @@
   },
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
-    "text": "Each dot is a clause I labelled myself to test its scoring. Pick one."
+    "text": "Each line is a clause I labelled myself to test its scoring. Pick one."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",

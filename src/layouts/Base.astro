@@ -17,6 +17,9 @@ interface Props {
 
 const { title, description, ogImage = '/og/home.jpg', noindex = false, schema, home: isHome = false } = Astro.props;
 const { contact } = home;
+// The dot from the name ends up as this full stop.
+const [user, ...others] = contact.email.split('.');
+const rest = others.join('.');
 
 // The build writes work/foundry.html, but the public address has no extension.
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
@@ -49,20 +52,18 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
-      // Lets figures play once when they scroll into view. The chart waits for the labels under its dots. Without it they are simply shown finished.
+      // Lets figures play once when they scroll into view.  Without it they are simply shown finished.
       if ('IntersectionObserver' in window) {
         document.documentElement.classList.add('js');
-        // Using a figure early plays it straight away.
-        for (const type of ['focusin', 'change']) addEventListener(type, ({ target }) => target.closest('.fig')?.classList.add('play'));
         addEventListener('DOMContentLoaded', () => {
           const seen = new IntersectionObserver((entries) => {
             for (const { isIntersecting, target } of entries) {
               if (!isIntersecting) continue;
-              target.closest('.fig').classList.add('play');
+              target.classList.add('play');
               seen.unobserve(target);
             }
           }, { rootMargin: '0px 0px -30% 0px' });
-          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig.querySelector('.pile') ?? fig));
+          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
         });
       }
     </script>
@@ -71,7 +72,7 @@ const image = new URL(ogImage, Astro.site).href;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        {!isHome && <a class="name" href="/">Parthiv Paul</a>}
+        {!isHome && <a class="name" href="/">Parth<span class="i"><span>i</span></span>v Paul</a>}
         <nav aria-label="Main">
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
@@ -83,7 +84,7 @@ const image = new URL(ogImage, Astro.site).href;
     <main id="main"><slot /></main>
     <footer class="foot" id="contact">
       <div class="wrap">
-        <h2><a href={`mailto:${contact.email}`}>{contact.email}</a></h2>
+        <h2><a href={`mailto:${contact.email}`}>{user}<span class="stop">.</span>{rest}</a></h2>
         <p class="links">
           <a href={contact.resume}>Resume (PDF)</a>
           <a href={contact.linkedin}>LinkedIn</a>
@@ -92,6 +93,7 @@ const image = new URL(ogImage, Astro.site).href;
         <p>{contact.aside}</p>
       </div>
     </footer>
+    <script>import '../scripts/lens.js';</script>
     <Analytics />
   </body>
 </html>
