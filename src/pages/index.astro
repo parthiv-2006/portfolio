@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CaseRow from '../components/CaseRow.astro';
+import home from '../data/home.json';
+import { getWork } from '../data/work';
+import photo from '../assets/parthiv.webp';
+
+const { seo, hero, work, experience, more, about, contact } = home;
+const cases = await getWork();
+const published = new Set(cases.map((entry) => entry.id));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Parthiv Paul',
+  url: Astro.site?.href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Toronto' },
+  sameAs: [contact.linkedin, contact.github],
+};
+---
+
+<Base title={seo.title} description={seo.description} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{hero.statement}</h1>
+      <div class="cols">
+        <p>{hero.intro}</p>
+        <p>{hero.now}</p>
+      </div>
+      <div class="links">
+        <a class="button" href={contact.resume}>Resume</a>
+        <a href={`mailto:${contact.email}`}>Email me</a>
+        <a href={contact.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>{work.heading}</h2>
+      {cases.map((entry) => <CaseRow entry={entry} />)}
+    </div>
+  </section>
+
+  <section id="experience" class="exp">
+    <div class="wrap">
+      <h2>{experience.heading}</h2>
+      <ol>
+        {
+          experience.items.map(({ org, role, dates, detail, caseStudy }, i) => (
+            <li class:list={{ next: i === 0 }}>
+              <div>
+                <p class="org">
+                  {caseStudy && published.has(caseStudy) ? <a href={`/work/${caseStudy}`}>{org}</a> : org}
+                </p>
+                <p class="dates">{dates}</p>
+              </div>
+              <div>
+                <p class="role">{role}</p>
+                {detail && <p>{detail}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="small">
+    <div class="wrap">
+      <h2>{more.heading}</h2>
+      <ul>
+        {
+          more.items.map((item) => (
+            <li>
+              <h3><a href={item.url}>{item.name}</a></h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <div class="cols">
+          <Image src={photo} alt={about.photoAlt} widths={[300, 600]} sizes="300px" width={600} loading="lazy" />
+          <div>
+            <h2 class="section-title">{about.heading}</h2>
+            {about.paragraphs.map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

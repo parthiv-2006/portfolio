@@ -1,0 +1,85 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import { getWork } from '../../data/work';
+
+export const getStaticPaths = (async () => {
+  const work = await getWork();
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    // The last case study points back to the first. A lone one has no next.
+    props: { entry, next: work.length > 1 ? work[(i + 1) % work.length] : undefined },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const facts = [
+  ['Role', data.role],
+  ['Team', data.team],
+  ['When', data.timeline],
+  ['Result', data.result],
+];
+---
+
+<Base title={`${data.title} | Parthiv Paul`} description={data.description} ogImage={data.ogImage}>
+  <article class="wrap">
+    <header class="cs-head">
+      <p class="org">{data.shortTitle}</p>
+      <h1>{data.title}</h1>
+      <p class="sum">{data.summary}</p>
+    </header>
+    <figure>
+      <Figure name={data.figure} />
+      <figcaption>{data.figureCaption}</figcaption>
+    </figure>
+    <div class="cs-body">
+      <dl class="facts">
+        {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        {
+          (data.liveUrl || data.codeUrl) && (
+            <div>
+              <dt>Links</dt>
+              <dd>
+                {data.liveUrl && <a href={data.liveUrl}>Live site</a>}{data.liveUrl && data.codeUrl && ', '}{data.codeUrl && <a href={data.codeUrl}>code</a>}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <div>
+        <div class="prose"><Content /></div>
+        {
+          data.images.length > 0 && (
+            <div class="shots">
+              {data.images.map((image) => (
+                <figure>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    widths={[480, 800, 1200, 1440]}
+                    sizes="(max-width: 820px) 100vw, 780px"
+                    loading="lazy"
+                  />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+    {
+      next && (
+        <div class="nextcase">
+          <p>Next case study</p>
+          <a href={`/work/${next.id}`}>{next.data.title}</a>
+        </div>
+      )
+    }
+  </article>
+</Base>
