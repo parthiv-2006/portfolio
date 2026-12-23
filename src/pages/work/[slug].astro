@@ -27,14 +27,17 @@ const facts = [
 ---
 
 <Base title={`${data.title} | Parthiv Paul`} description={data.description} ogImage={data.ogImage}>
-  <article class="wrap">
+  <article>
     <header class="cs-head">
-      <p class="org">{data.shortTitle}</p>
-      <h1>{data.title}</h1>
-      <p class="sum">{data.summary}</p>
+      <div class="wrap">
+        <p class="org">{data.shortTitle}</p>
+        <h1>{data.title}</h1>
+        <p class="sum">{data.summary}</p>
+      </div>
     </header>
-    <figure>
-      <Figure name={data.figure} />
+    <div class="wrap">
+    <figure class="cs-fig">
+      <div style={`view-transition-name:fig-${entry.id}`}><Figure name={data.figure} /></div>
       <figcaption>{data.figureCaption}</figcaption>
     </figure>
     <div class="cs-body">
@@ -76,10 +79,11 @@ const facts = [
     {
       next && (
         <div class="nextcase">
-          <p>Next case study</p>
+          <p>Next case study: {next.data.shortTitle}</p>
           <a href={`/work/${next.id}`}>{next.data.title}</a>
         </div>
       )
     }
+    </div>
   </article>
 </Base>

@@ -11,12 +11,12 @@ const href = `/work/${id}`;
 ---
 
 <article class="case">
-  <div><Figure name={data.figure} /></div>
-  <div>
+  <div class="case-fig" style={`view-transition-name:fig-${id}`}><Figure name={data.figure} /></div>
+  <div class="case-text">
     <p class="org">{data.shortTitle}</p>
     <h3><a href={href}>{data.title}</a></h3>
     <p class="sum">{data.summary}</p>
-    <p class="res">{data.result}</p>
+    <p class="res"><b>Result</b> {data.result}</p>
     <a class="more" href={href} aria-label={`Read the case study: ${data.shortTitle}`}>Read the case study</a>
   </div>
 </article>
