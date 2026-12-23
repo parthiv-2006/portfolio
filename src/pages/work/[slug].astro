@@ -63,7 +63,7 @@ const { Content } = await render(entry);
         <figure class="wrap shot">
           <picture>
             {phone && <source media="(max-width: 56.25em)" srcset={(await getImage({ src: phone })).src} width={phone.width} height={phone.height} />}
-            <Image src={src} alt={alt} widths={[800, 1200, 1440]} sizes="860px" loading="lazy" />
+            <Image src={src} alt={alt} widths={[800, 1200, 1440]} sizes="1120px" loading="lazy" />
           </picture>
           <figcaption>{caption}</figcaption>
         </figure>

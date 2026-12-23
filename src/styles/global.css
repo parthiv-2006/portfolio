@@ -121,7 +121,6 @@ figcaption{margin-top:18px;font-size:1rem;color:var(--muted)}
 .prose p{margin-top:12px;line-height:1.6}
 .prose h3+p{margin-top:4px}
 .shot{padding-block:24px}
-.shot>*{margin-left:min(25%,260px);width:calc(100% - min(25%,260px))}
 .shot img{border-radius:12px;width:100%}
 .nextcase{padding-block:28px 72px;font-size:1.25rem;font-weight:600}
 body:has(.missing){min-height:100vh;display:flex;flex-direction:column}
@@ -154,8 +153,8 @@ main:has(.missing){flex:1}
   .match svg{height:300px}
   .node path{stroke-width:28}.node .free{stroke-width:24}
   .brief>div,.pair{grid-template-columns:minmax(0,1fr)}
-  .prose>*,.shot>*{margin-left:0;width:100%}
-  .shot img{max-width:320px}
+  .prose>*{margin-left:0;width:100%}
+  .shot img{max-width:299px}
 }
 @media (max-width:43.75em){
   .site-head .wrap{padding-block:8px}
