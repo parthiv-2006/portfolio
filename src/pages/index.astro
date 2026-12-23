@@ -71,7 +71,7 @@ const schema = {
       {
         experience.items.map(({ org, role, dates, detail }) => (
           <li>
-            <details>
+            <details open={org === foundry.heading}>
               <summary><h3>{org}</h3> <span>{role}</span> <span class="dates">{dates}</span></summary>
               <p>{detail}</p>
             </details>
