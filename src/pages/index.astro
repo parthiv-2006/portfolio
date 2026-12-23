@@ -96,13 +96,16 @@ const schema = {
                 <li class:list={{ next: g === 0 && i === 0 }}>
                   <div>
                     <p class="org">
-                      {caseStudy && published.has(caseStudy) ? <a href={`/work/${caseStudy}`}>{org}</a> : org}
+                      {org}
                     </p>
                     <p class="dates">{dates}</p>
                   </div>
                   <div>
                     <p class="role">{role}</p>
                     <p>{detail}</p>
+                    {caseStudy && published.has(caseStudy) && (
+                      <a class="more" href={`/work/${caseStudy}`} aria-label={`Read the case study: ${org}`}>Read the case study</a>
+                    )}
                   </div>
                 </li>
               ))}

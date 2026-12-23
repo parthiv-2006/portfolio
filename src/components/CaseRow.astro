@@ -11,7 +11,6 @@ const href = `/work/${id}`;
 ---
 
 <article class="case">
-  <div class="case-fig" style={`view-transition-name:fig-${id}`}><Figure name={data.figure} /></div>
   <div class="case-text">
     <p class="org">{data.shortTitle}</p>
     <h3><a href={href}>{data.title}</a></h3>
@@ -19,4 +18,5 @@ const href = `/work/${id}`;
     <p class="res"><b>Result</b> {data.result}</p>
     <a class="more" href={href} aria-label={`Read the case study: ${data.shortTitle}`}>Read the case study</a>
   </div>
+  <div class="case-fig" style={`view-transition-name:fig-${id}`}><Figure name={data.figure} /></div>
 </article>
