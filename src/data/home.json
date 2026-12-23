@@ -1,39 +1,37 @@
 {
   "seo": {
-    "title": "Parthiv Paul | Product and Business Systems",
-    "description": "Parthiv Paul is a computer science student at the University of Toronto and incoming Business Systems & AI Intern at Interac, looking for product and business analyst internships for Summer 2027."
+    "title": "Parthiv Paul, computer science student at the University of Toronto",
+    "description": "I’m a computer science student at the University of Toronto, starting at Interac in January. I’m looking for a product or business analyst internship for Summer 2027."
   },
   "hero": {
-    "intro": "I’m Parthiv. I study computer science at the University of Toronto and join Interac in January.",
-    "statement": "I work out what people need from software, then get it built.",
-    "goal": "Looking for a product or business analyst internship, Summer 2027.",
-    "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater.",
-    "built": {
-      "heading": "What people needed, and what got built",
-      "items": [
-        {
-          "need": "Which mentor fits this founder?",
-          "name": "Harvard Business School Foundry",
-          "text": "Led a team of seven, third release shipped on time",
-          "caseStudy": "foundry"
-        },
-        {
-          "need": "Can a landlord put this in a lease?",
-          "name": "LeaseGuard",
-          "text": "Checks a lease in under 90 seconds",
-          "caseStudy": "leaseguard"
-        },
-        {
-          "need": "Which ad should we make next?",
-          "name": "Angler",
-          "text": "Built solo in 10 days",
-          "url": "https://www.angler.software"
-        }
-      ]
+    "goal": "I’m looking for a product or business analyst internship for Summer 2027.",
+    "about": "I study computer science at the University of Toronto. In fall 2026 I led a team of seven on a course project for Harvard Business School Foundry. I join Interac in January.",
+    "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater."
+  },
+  "leaseguard": {
+    "heading": "I built a lease checker and tested it on 45 clauses. It flagged all 23 problems and none of the 22 fair ones.",
+    "text": "LeaseGuard scores each clause in an Ontario lease from 1 to 10 for risk. I labelled the test clauses myself. Pick one to read it.",
+    "pair": {
+      "ids": [
+        33,
+        34
+      ],
+      "heading": "Both of these give 24 hours’ notice",
+      "text": "One gets flagged and the other doesn’t. The score comes from fixed rules, not AI, so I can explain why. It gives information, not legal advice."
     }
   },
-  "work": {
-    "heading": "Two projects worth a minute"
+  "foundry": {
+    "heading": "Harvard Business School Foundry",
+    "role": "University of Toronto course project for an external client. Team Lead, September to December 2026.",
+    "text": [
+      "Staff were matching 30 to 60 founders with 40 to 80 mentors by hand, in spreadsheets. I interviewed them, mapped how a match was made, then wrote the product spec and user stories.",
+      "My team of seven built a platform that suggests mentors in order, and nothing goes out until someone on staff approves it. I put off reminder emails and rating edits, because both needed ratings to exist first.",
+      "The third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
+    ]
+  },
+  "angler": {
+    "text": "I built Angler on my own in 10 days. It helps decide which ad to make next.",
+    "url": "https://www.angler.software"
   },
   "experience": {
     "heading": "Experience",
@@ -46,16 +44,15 @@
       },
       {
         "org": "Harvard Business School Foundry",
-        "role": "Team Lead",
+        "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning.",
-        "caseStudy": "foundry"
+        "detail": "Ran the weekly client meetings, the backlog and release planning."
       },
       {
         "org": "Applied Optimal",
         "role": "Full-Stack Developer, Contract",
         "dates": "Jul to Sep 2026",
-        "detail": "Turned a non-technical client’s pricing rules into requirements and walked them through acceptance testing."
+        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
       },
       {
         "org": "Velox Systems",
@@ -67,13 +64,13 @@
         "org": "GenLedge",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "detail": "Built the connection that lets AI accounting agents look up live Stripe payment data."
+        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data."
       },
       {
         "org": "UofT Blueprint",
         "role": "Senior Developer",
         "dates": "Aug 2026 to present",
-        "detail": "Building a box score tracker for Canada Basketball, a non-profit, with a student team."
+        "detail": "On a student team building a box score tracker for Canada Basketball."
       },
       {
         "org": "Google Developer Groups, UofT",
@@ -88,14 +85,13 @@
         "detail": "Dean’s List both years."
       }
     ],
-    "skills": "Requirements gathering, process mapping, user stories, backlog prioritization, SQL, Excel, Jira, Python"
+    "skills": "Requirements gathering, user stories, process mapping and backlog prioritization. Jira, Excel, SQL and Python."
   },
   "contact": {
-    "heading": "Hiring for Summer 2027, or want to talk through a project?",
     "email": "parthiv.paul@mail.utoronto.ca",
     "linkedin": "https://www.linkedin.com/in/parthiv-paul",
     "github": "https://github.com/parthiv-2006",
     "resume": "/parthiv-paul-resume.pdf",
-    "aside": "Away from work I travel, hike, play guitar and read more than I probably should."
+    "aside": "I also travel, hike, play guitar and read."
   }
 }
