@@ -52,6 +52,9 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
+      // Hides what the lens is about to reveal. If the lens never turns up, everything is shown finished.
+      document.documentElement.classList.add('live');
+      addEventListener('load', () => document.body.dataset.lens ?? document.documentElement.classList.remove('live'));
       // Lets figures play once when they scroll into view.  Without it they are simply shown finished.
       if ('IntersectionObserver' in window) {
         document.documentElement.classList.add('js');
@@ -68,12 +71,18 @@ const image = new URL(ogImage, Astro.site).href;
       }
     </script>
   </head>
-  <body>
+  <body class:list={{ home: isHome }}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
-      <div class="wrap">
-        {!isHome && <a class="name" href="/">Parth<span class="i"><span>i</span></span>v Paul</a>}
-        <nav aria-label="Main">
+      <div class="dock">
+        <nav class="bar-links" aria-label="Main">
+          {
+            isHome ? (
+              <a class="name" href="#main"><span>Parthiv Paul</span></a>
+            ) : (
+              <a class="name" href="/"><span>Parth<span class="i"><span>i</span></span>v Paul</span></a>
+            )
+          }
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
           <a href="#contact">Contact</a>
@@ -93,7 +102,10 @@ const image = new URL(ogImage, Astro.site).href;
         <p>{contact.aside}</p>
       </div>
     </footer>
-    <script>import '../scripts/lens.js';</script>
+    <script>
+      import '../scripts/lens.js';
+      import '../scripts/nav.js';
+    </script>
     <Analytics />
   </body>
 </html>
