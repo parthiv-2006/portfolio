@@ -15,7 +15,7 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 - The one idea is sorting. One idea per screen: a picture and a sentence or two, with the rest on the project page. Round shapes, plenty of space. Don’t add cards, tags, icons, stat tiles or fade-ins on every section.
 - One solid button per screen at most (`.button`). Everything else is a plain link.
 - `src/data/clauses.json` holds LeaseGuard’s real test clauses and scores. Change them only if the real test set or scorer changes. The Foundry drawing is an illustration and has to say so.
-- Motion plays once, moves only transform, opacity or clip-path, and is off for reduced motion. Without it, everything shows finished.
+- Motion moves only transform, translate, scale, opacity, clip-path or a dot’s size, and is off for reduced motion. It plays once, except the home page dots, which follow the scroll until someone picks a clause. Nothing loops. Without motion or JavaScript, everything shows finished.
 - Keep the home page short. A recruiter should get it in 10 seconds.
 - Plain words, first person, no em dashes.
 - Check 390, 820 and 1440 wide before calling a visual change done.
