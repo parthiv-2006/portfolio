@@ -2,7 +2,7 @@
 
 My portfolio: who I am, two case studies and my experience. Live at [parthivpaul.me](https://www.parthivpaul.me).
 
-It is a static [Astro](https://astro.build) site with plain CSS, hosted on Vercel. Every page works without JavaScript. The only script is Vercel Web Analytics.
+It is a static [Astro](https://astro.build) site with plain CSS, hosted on Vercel. Every page works without JavaScript. The only scripts are Vercel Web Analytics and a few lines in `src/layouts/Base.astro` that play each figure once when it scrolls into view.
 
 ## Run it
 
@@ -24,7 +24,7 @@ npm run preview  # serves dist/ locally
 | Home page text | `src/data/home.json` |
 | Case studies | `src/content/work/*.md` |
 | Before and after figures | `src/components/figures/` |
-| Colours, type and spacing | `src/styles/global.css` |
+| Colours, type, spacing and motion | `src/styles/global.css` |
 | Resume | `public/parthiv-paul-resume.pdf` |
 
 Set `published: false` in a case study to remove its page, its home page row, its sitemap entry and every link to it.
