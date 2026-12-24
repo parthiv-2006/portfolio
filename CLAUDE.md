@@ -14,6 +14,7 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 - The one idea is a pop-up book with one thread through it, and a dot that walks the thread. The dot is the one on the i in the name. It dresses up as whoever is reading, and ends as the dot on the i in "hi".
 - Two routes: "I'm hiring" and "I'm just looking". Nobody has to pick, scrolling always works, and the resume and menu are always one tap away. `/?for=hiring` skips the opening and starts dressed for hiring. `/?plain` is the plain page.
 - `Words.astro` is a whole page by itself. It's what people get without JavaScript, with reduced motion, with `?plain`, and on a phone held sideways. Anything that only makes sense beside the book gets `book-only`.
+- White on `--red` has to stay above 4.5:1 for small text, so don't lighten the red. The same red is written out in `Paper.astro`, `Scene.astro`, `Base.astro`, `confetti.js`, `book.css` and `favicon.svg`.
 - Orange (`--orange`) only means "a problem in a lease". Literata (`--lease`) is only for words quoted from a lease.
 - `src/data/clauses.json` holds LeaseGuard’s real test clauses and scores. Change them only if the real test set or scorer changes. The Foundry drawings are illustrations and have to say so.
 - Cut paper look: flat colour, white edges, square corners. No rounded cards, tags, gradients or fade-ins. No animation libraries or UI kits.
@@ -24,7 +25,9 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 ## Things browsers do
 - Chrome skips part of the tilted paper behind anything fully solid, so whatever sits over the book is 99% solid.
 - Firefox only hides the back of a face that has its own transform, and draws the open cover over the pages, so the cover is hidden once a page stands in front of it.
+- Pages a route doesn't use are taken out of the document, not hidden. Hidden ones upset Firefox's layering and keep their buttons in the tab order.
+- The book remembers its own place for reload and Back (`place` in sessionStorage). Printing swaps to the plain page.
 - Write transforms straight to elements in `book.js`. Setting them through variables on `.book` restyles all of it every frame.
 - Fingers: across the thread or strings plucks them, up and down always scrolls (`touch-action: pan-y`).
 
-Check 390, 820 and 1440 wide, both routes, Firefox and Safari, and the plain page before calling a visual change done.
+Check 360, 390, 820 and 1440 wide, a short phone (375x553), both routes, Firefox and Safari, and the plain page before calling a visual change done.
