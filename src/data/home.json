@@ -14,87 +14,64 @@
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",
-    "text": "I led a team of seven on a UofT course project. Staff were matching founders with mentors in spreadsheets, so I interviewed them, wrote the spec, and we built a tool that suggests matches."
+    "text": "I led a team of seven on a UofT course project. Staff were matching founders with mentors in spreadsheets, so I interviewed them, wrote the spec, and we built a tool that suggests matches.",
+    "note": "The drawing is an illustration, not the real tool."
   },
   "angler": {
     "text": "It helps decide which ad to make next.",
-    "url": "https://www.angler.software"
+    "url": "https://www.angler.software",
+    "lead": "by myself in 10 days."
   },
   "experience": {
     "heading": "Experience",
-    "text": "Pick one to see more.",
     "items": [
       {
         "org": "Interac",
         "role": "Incoming Business Systems & AI Intern",
         "dates": "Jan to Apr 2027",
-        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept.",
-        "start": "2027-01",
-        "end": "2027-04",
-        "glass": "Testing an AI proof of concept"
+        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept."
       },
       {
         "org": "Harvard Business School Foundry",
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase.",
-        "start": "2026-09",
-        "end": "2026-12",
-        "glass": "Third release shipped on time"
+        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
       },
       {
         "org": "UofT Blueprint",
         "role": "Senior Developer",
         "dates": "Aug 2026 to present",
-        "detail": "On a student team building a box score tracker for Canada Basketball.",
-        "start": "2026-08",
-        "end": "",
-        "glass": "A box score tracker for Canada Basketball"
+        "detail": "On a student team building a box score tracker for Canada Basketball."
       },
       {
         "org": "Google Developer Groups, UofT",
         "role": "Technology Executive",
         "dates": "Aug 2026 to present",
-        "detail": "Co-hired two associates from 88 applicants and manage their work.",
-        "start": "2026-08",
-        "end": "",
-        "glass": "Two co-hires from 88 applicants"
+        "detail": "Co-hired two associates from 88 applicants and manage their work."
       },
       {
         "org": "Applied Optimal",
         "role": "Full-Stack Developer, Contract",
         "dates": "Jul to Sep 2026",
-        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing.",
-        "start": "2026-07",
-        "end": "2026-09",
-        "glass": "Turned pricing rules into requirements"
+        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
       },
       {
         "org": "Velox Systems",
         "role": "Software Engineer",
         "dates": "Jul to Sep 2026",
-        "detail": "Worked directly with the operations supervisor as the only developer on the project.",
-        "start": "2026-07",
-        "end": "2026-09",
-        "glass": "The only developer on the project"
+        "detail": "Worked directly with the operations supervisor as the only developer on the project."
       },
       {
         "org": "GenLedge",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data.",
-        "start": "2026-03",
-        "end": "2026-05",
-        "glass": "Live Stripe data for AI accounting agents"
+        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data."
       },
       {
         "org": "University of Toronto",
         "role": "Computer science",
         "dates": "Graduating 2028",
-        "detail": "Dean’s List both years.",
-        "start": "",
-        "end": "",
-        "glass": "Dean’s List both years"
+        "detail": "Dean’s List both years."
       }
     ],
     "skills": "I use Jira, Excel, SQL and Python."
@@ -105,5 +82,53 @@
     "github": "https://github.com/parthiv-2006",
     "resume": "/parthiv-paul-resume.pdf",
     "aside": "I also travel, hike, play guitar and read."
-  }
+  },
+  "needs": {
+    "heading": "What do you need?",
+    "items": [
+      {
+        "need": "Talks to users",
+        "proof": "I interviewed Foundry staff and mapped how a match was made from start to finish. Then I wrote the spec around how they already worked.",
+        "href": "/work/foundry",
+        "link": "More on Foundry"
+      },
+      {
+        "need": "Writes requirements",
+        "proof": "At Applied Optimal, I wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
+      },
+      {
+        "need": "Decides what waits",
+        "proof": "On Foundry, editing a rating and reminder emails were both reasonable requests. They needed ratings to exist first, so I scheduled them for a later release.",
+        "href": "/work/foundry",
+        "link": "More on Foundry"
+      },
+      {
+        "need": "Runs the team",
+        "proof": "I led a team of seven on Foundry and ran the weekly client meetings, the backlog and release planning. Our third release shipped on time.",
+        "href": "/work/foundry",
+        "link": "More on Foundry"
+      },
+      {
+        "need": "Tests the work",
+        "proof": "I labelled 45 lease clauses myself to test LeaseGuard. It flagged all 23 problems and none of the 22 fair ones.",
+        "href": "/work/leaseguard",
+        "link": "More on LeaseGuard"
+      },
+      {
+        "need": "Can build it too",
+        "proof": "I built LeaseGuard by myself, and Angler by myself in 10 days. I use Jira, Excel, SQL and Python.",
+        "href": "https://www.angler.software",
+        "link": "See Angler"
+      }
+    ]
+  },
+  "summary": [
+    "Parthiv Paul, computer science at the University of Toronto, graduating 2028.",
+    "Looking for a product or business analyst internship for Summer 2027.",
+    "",
+    "- Incoming Business Systems & AI Intern at Interac, Jan to Apr 2027",
+    "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and releases",
+    "- Built LeaseGuard, a lease checker for Ontario tenants, alone",
+    "- Uses Jira, Excel, SQL and Python"
+  ]
 }
