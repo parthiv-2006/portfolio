@@ -4,7 +4,7 @@
 .say section{padding:clamp(48px,7vw,96px) var(--side)}
 .say section:nth-of-type(1){padding-top:clamp(24px,4vw,56px)}
 .flat-photo{float:right;width:min(34vw,300px);aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 14%;border-radius:50%;margin:0 0 20px 28px}
-h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spacing:-.05em;font-weight:800;margin-bottom:24px}
+h1{font-size:clamp(min(3rem,12.5vw),9vw,7.5rem);line-height:.9;letter-spacing:-.05em;font-weight:800;margin-bottom:24px}
 h2{font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:750;max-width:18em}
 h2+p{margin-top:16px;max-width:38em}
 .small{margin-top:8px}
@@ -316,7 +316,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 
 /* On a phone the button gets a row to itself, so the links after it stay together. */
 @media (max-width:35em){
-  .booked [data-spread=contact] .go .button{flex:1 0 50%;margin:0 25%}
+  .booked [data-spread=contact] .go .button{flex:1 0 auto;margin:0 22%}
 }
 
 /* A phone with the browser's own bars showing: less wall above the fold, so what's on it is smaller and lower. */
