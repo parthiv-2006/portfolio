@@ -30,10 +30,11 @@ const schema = {
     (() => {
       const root = document.documentElement, plain = new URLSearchParams(location.search).has('plain');
       if (plain) return root.classList.add('plain');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       // The book needs some height, so a phone on its side gets the plain page. Turning it back brings the book back.
       const low = matchMedia('(max-height: 479px)');
       low.addEventListener('change', () => location.reload());
-      if (low.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (low.matches) return;
       root.classList.add('booked');
       // The opening plays once a visit, and again on a reload. A link to a page of the book, or one made for recruiters, goes straight in.
       const how = performance.getEntriesByType('navigation')[0]?.type;
