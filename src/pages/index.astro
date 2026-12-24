@@ -1,16 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Lease from '../components/Lease.astro';
-import Matching from '../components/Matching.astro';
-import Roles from '../components/Roles.astro';
+import Home from '../components/Home.astro';
 import home from '../data/home.json';
-import { getWork } from '../data/work';
-import photo from '../assets/parthiv.webp';
 
-const { seo, hero, leaseguard, foundry, angler, experience, contact } = home;
-const work = new Map((await getWork()).map((entry) => [entry.id, entry.data]));
-const lease = work.get('leaseguard');
+const { seo, contact } = home;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -23,55 +16,5 @@ const schema = {
 ---
 
 <Base title={seo.title} description={seo.description} schema={schema} home>
-  <section class="intro"><div class="wrap">
-    <Image src={photo} alt={hero.photoAlt} widths={[240, 360]} sizes="120px" width={360} loading="eager" />
-    <h1>Parth<span class="i"><span>i</span></span>v Paul</h1>
-    <p class="goal">{hero.goal}</p>
-    <p>{hero.about}</p>
-    <p class="links">
-      <a class="button" href={contact.resume}>See my resume</a>
-      <a href={`mailto:${contact.email}`}>Email me</a>
-    </p>
-  </div></section>
-
-  <div id="projects">
-    {
-      lease && (
-        <section class="band"><div class="wrap">
-          <Lease>
-            <h2>{leaseguard.heading}</h2>
-            <div>
-              <p>{leaseguard.text}</p>
-              <p class="links">
-                <a href="/work/leaseguard">How I built LeaseGuard</a>
-                <a href={lease.liveUrl}>Try it</a>
-              </p>
-            </div>
-          </Lease>
-        </div></section>
-      )
-    }
-    {
-      work.has('foundry') && (
-        <section class="wrap matching">
-          <div class="top">
-            <h2>{foundry.heading}</h2>
-            <div>
-              <p>{foundry.text}</p>
-              <p class="links"><a href="/work/foundry">How we built it</a></p>
-            </div>
-          </div>
-          <Matching />
-        </section>
-      )
-    }
-  </div>
-
-  <section id="experience" class="exp"><div class="wrap">
-    <h2>{experience.heading}</h2>
-    <p>{experience.text}</p>
-    <Roles />
-    <p>I also built <a href={angler.url}>Angler</a> by myself in 10 days. {angler.text}</p>
-    <p>{experience.skills}</p>
-  </div></section>
+  <Home />
 </Base>
