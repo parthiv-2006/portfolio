@@ -298,6 +298,9 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .booked .say section>p.lead{font-size:1.1875rem}
   .booked .say .go{justify-content:center;margin-top:10px;gap:2px 16px}
   .booked .go a:not(.button){font-size:.9375rem}
+  /* The button gets a row to itself, so the links after it stay together. */
+  .booked [data-spread=contact] .go .button{flex:1 0 50%;margin:0 25%}
+  .booked .say [data-spread=contact] .go{column-gap:12px}
   .booked .roles h3{font-size:1.1875rem}
   .booked .chords{justify-content:center;margin-top:10px}
   .booked .card{margin:-12px -18px 0;justify-self:stretch;text-align:left}

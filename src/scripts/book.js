@@ -166,7 +166,7 @@ if (root.classList.contains('booked')) {
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up.
-    const to = { tilt: s.tilt[n], y: s.y[n] - (small && s.i && H < 740 ? 0.065 : 0), z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
+    const to = { tilt: s.tilt[n], y: s.y[n] - (small && s.i && H < 740 ? (cur ? 0.095 : 0.065) : 0), z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
     cam.now = mix(small ? 6 : 14, cam.tilt, o);
