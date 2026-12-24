@@ -253,7 +253,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .sticker{width:52em;right:5em;bottom:6em}
   .corner{width:16em;height:16em}
   .inside svg{width:66em;height:66em;bottom:10em}
-  .under p{font-size:8em}.under p.short{font-size:17em;padding-bottom:.12em}
+  .under p{font-size:8em}.under p.short{font-size:17em;padding-bottom:.28em}
   .under p.need-wall:not(.high){font-size:12.6em}
   .under p.high{bottom:3em}
   .under p.side{font-size:9.4em;bottom:.8em;left:.12em}.under p.right{left:auto;right:.12em}
