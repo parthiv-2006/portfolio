@@ -165,7 +165,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .lined i{position:absolute;left:0;right:0;bottom:calc(var(--d)*(.8 - var(--k)*.235));height:.45em;background:#B9C4EC}
 .lined i:nth-child(4){display:none}
 .said{left:6em;right:2em;height:12em;display:flex;align-items:flex-end;gap:2.6em}
-.said b{display:block;font-size:14.4em;line-height:.86;font-weight:800;letter-spacing:-.05em;padding-bottom:.17em;transform-origin:50% 100%;transform:scaleY(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.said b{display:block;font-size:13.2em;line-height:.86;font-weight:800;letter-spacing:-.05em;padding-bottom:.17em;transform-origin:50% 100%;transform:scaleY(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
 .said.odd b{color:var(--blue)}
 .said .up b,.said.up b{transform:none}
 .down .said b{color:transparent}
@@ -299,8 +299,6 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .booked .say section>p.lead{font-size:1.1875rem}
   .booked .say .go{justify-content:center;margin-top:10px;gap:2px 16px}
   .booked .go a:not(.button){font-size:.9375rem}
-  /* The button gets a row to itself, so the links after it stay together. */
-  .booked [data-spread=contact] .go .button{flex:1 0 50%;margin:0 25%}
   .booked .break{display:none}
   .booked .say [data-spread=contact] .go{column-gap:12px}
   .booked .roles h3{font-size:1.1875rem}
@@ -314,6 +312,11 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .pages a::after{left:25px;right:-9px}
   .card .again{display:none}
   .card .q{font-size:1.0938rem}
+}
+
+/* On a phone the button gets a row to itself, so the links after it stay together. */
+@media (max-width:35em){
+  .booked [data-spread=contact] .go .button{flex:1 0 50%;margin:0 25%}
 }
 
 /* A phone with the browser's own bars showing: less wall above the fold, so what's on it is smaller and lower. */
