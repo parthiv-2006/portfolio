@@ -86,6 +86,17 @@ if (roles) {
   roles.classList.toggle('late', now > 0.8);
   for (const { bar } of jobs) if (Number(bar.dataset.from) < now) bar.classList.remove('next');
 }
+// Small print around the name that only the glass can read. What it finds stays on the page.
+const finds = hero
+  ? $$(':scope > .finds .find', hero).map((el, i) => ({ el, twin: $$('.finds .find', heroTwin)[i], found: false }))
+  : [];
+let grab = null, held = null, demo = null, played = false;
+if (finds.length) {
+  grab = document.createElement('button');
+  grab.className = 'grab';
+  grab.setAttribute('aria-label', 'Magnifying glass. Drag it, or use the arrow keys, to look around the page.');
+  body.append(grab);
+}
 const show = (layer) => {
   if (L.layer === layer) return;
   L.layer = layer;
@@ -131,6 +142,7 @@ const measureHero = (W) => {
   geo.name = { ...name, y: name.y + name.h * 0.12, h: name.h * 0.76 };
   geo.heroEnd = at(hero).y + at(hero).h;
   pin(heroTwin, hero);
+  for (const f of finds) [f.x, f.y] = middle(f.el);
   if (!geo.home) return;
   const inner = (r - ring(r)) / geo.home.z, from = at(hero);
   heroWords.style.cssText = `left:${geo.home.x - from.x}px;top:${geo.home.y - from.y}px;width:${inner * 1.64}px;font-size:${inner * 0.138}px`;
@@ -396,6 +408,8 @@ const target = () => {
     return { x, y: mouse.y, r: geo.R, px: mouse.x + (c.x - mouse.x) * 0.92 - x, py: (c.y - mouse.y) * 0.92 };
   }
   if (mode === 'hero' && geo.home) {
+    if (held) return { x: held.x, y: held.y, r: geo.home.r * 0.72, z: geo.home.z * 0.9 };
+    if (demo) return { x: clamp(demo.x, geo.home.r * 0.72, document.documentElement.clientWidth - geo.home.r * 0.72), y: demo.y, r: geo.home.r * 0.72, z: geo.home.z * 0.9 };
     if (mouse?.name) return { x: mouse.x, y: mouse.y, r: geo.home.r * 0.55, z: geo.home.z };
     // It leans a little towards the mouse, and the words stay where they are.
     const lean = mouse ? [clamp((mouse.x - geo.home.x) / 50, -12, 12), clamp((mouse.y - geo.home.y) / 50, -12, 12)] : [0, 0];
@@ -426,7 +440,8 @@ const go = (next) => {
   const dark = mode === 'roles', from = { x: L.x, y: clamp(L.y, top, bottom), r: hidden ? SMALL : L.r, z: L.z };
   L.px = L.py = 0;
   mode = next;
-  mouse = null;
+  mouse = held = demo = null;
+  if (grab && next !== 'hero') grab.hidden = true;
   flight = { from, first, dark, t: first ? -0.5 : 0, time: next === 'end' || first ? 1.15 : 0.95 };
   disc.style.opacity = '';
   wake();
@@ -505,11 +520,24 @@ const tint = () => {
   const c = mode === 'lines' && read >= 1 && (mouse ? nearest(mouse.x, mouse.y) : picked());
   // On the dark section the dot is white and the glass has a sky blue rim.
   const light = flight ? (mode === 'roles') === flight.t > 0.4 && (mode === 'roles' || flight.dark) : mode === 'roles';
-  const next = light ? (flight || !geo.wide || ridden < geo.ride ? 'paper' : 'sky') : flight ? 'ink' : mode === 'sheet' ? 'match' : (mode === 'hero' && !mouse?.name) || (c && c.bad) ? 'flag' : 'ink';
+  const next = light ? (flight || !geo.wide || ridden < geo.ride ? 'paper' : 'sky') : flight ? 'ink' : mode === 'sheet' ? 'match' : (mode === 'hero' && !mouse?.name && !held && !demo) || (c && c.bad) ? 'flag' : 'ink';
   if (next !== colour) disc.style.backgroundColor = `var(--${(colour = next)})`;
 };
 const settle = () => {
-  if (mode === 'hero') heroWords?.classList.add('on');
+  if (mode === 'hero') {
+    heroWords?.classList.add('on');
+    if (grab) grab.hidden = false;
+    // Left alone, the glass reads one of them itself, so people who only watch see how it works.
+    if (finds.length && !played) setTimeout(() => {
+      if (mode !== 'hero' || mouse || held || played) return;
+      demo = finds.at(-1);
+      wake();
+      setTimeout(() => {
+        demo = null;
+        wake();
+      }, 2100);
+    }, 1500);
+  }
   if (mode === 'end') {
     body.classList.remove('waiting');
     disc.style.opacity = 0;
@@ -568,6 +596,7 @@ const step = (now) => {
     if (left > 0.4) busy = true;
     else Object.assign(L, to);
   }
+  if (mode === 'hero' && !flight && grab) look();
   speed = [(L.x - x) / dt, (L.y - y) / dt];
   tint();
   paint(squash);
@@ -584,6 +613,46 @@ const place = () => {
   tint();
   paint();
 };
+// What the glass is over, and the button that lets it be picked up.
+const look = () => {
+  const inner = L.r - ring(L.r);
+  grab.style.cssText = `width:${L.r * 2}px;height:${L.r * 2}px;transform:translate(${L.x - L.r}px,${L.y - L.r}px)`;
+  for (const f of finds)
+    if (!f.found && Math.hypot(f.x - L.x - L.px, f.y - L.y - L.py) < inner * 0.5) {
+      f.found = true;
+      f.el.classList.add('found');
+    }
+};
+if (grab) {
+  const carry = (x, y, touch) => {
+    held = { x: clamp(x, 40, document.documentElement.clientWidth - 40), y: clamp(y - (touch ? geo.home.r * 0.6 : 0), 40, geo.heroEnd) };
+    mouse = demo = null;
+    played = true;
+    wake();
+  };
+  grab.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    grab.focus({ preventScroll: true, focusVisible: false });
+    grab.setPointerCapture(e.pointerId);
+    carry(e.pageX, e.pageY, e.pointerType !== 'mouse');
+  });
+  grab.addEventListener('pointermove', (e) => grab.hasPointerCapture(e.pointerId) && carry(e.pageX, e.pageY, e.pointerType !== 'mouse'));
+  const drop = () => {
+    held = null;
+    wake();
+  };
+  // Let go of it and it swings back.
+  for (const type of ['lostpointercapture', 'blur']) grab.addEventListener(type, drop);
+  grab.addEventListener('keydown', (event) => {
+    const { key } = event;
+    const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key];
+    if (key === 'Escape') drop();
+    if (!way) return;
+    event.preventDefault();
+    const from = held ?? L;
+    carry(from.x + way[0] * 44, from.y + way[1] * 44);
+  });
+}
 const wake = () => {
   if (!geo.end) return;
   if (calm) return place();
@@ -595,7 +664,7 @@ const wake = () => {
 // ---- the visitor
 let dwell = 0;
 addEventListener('pointermove', ({ pointerType, pageX: x, pageY: y }) => {
-  if (pointerType !== 'mouse' || flight || calm) return;
+  if (pointerType !== 'mouse' || flight || calm || held) return;
   let on = false, name = false;
   clearTimeout(dwell);
   if (mode === 'hero') {
@@ -660,7 +729,7 @@ const start = () => {
   wake();
 };
 // It starts with the backup fonts if these can't be fetched.
-Promise.allSettled([document.fonts.load('700 40px Figtree'), document.fonts.load('400 12px Literata')]).then(start);
+Promise.allSettled([document.fonts.load('700 40px Figtree'), document.fonts.load('400 12px Literata'), window.arrival]).then(start);
 
 let wide = innerWidth;
 const redo = () => {
