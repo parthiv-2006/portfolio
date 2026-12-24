@@ -24,7 +24,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 
 /* ---- the book */
 /* Chrome leaves out part of the tilted paper behind anything fully solid, so whatever sits over the book is very slightly see-through. */
-.booked header{position:fixed;top:0;left:0;right:0;background:rgb(228 65 43/.99)}
+.booked header{position:fixed;top:0;left:0;right:0;background:rgb(212 53 32/.99)}
 .booked .scroller{height:1100svh}
 .booked .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .booked .scene{display:block;position:absolute;inset:0;perspective:1700px;perspective-origin:61% 22%;user-select:none;-webkit-user-select:none}
@@ -165,7 +165,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .lined i{position:absolute;left:0;right:0;bottom:calc(var(--d)*(.8 - var(--k)*.235));height:.45em;background:#B9C4EC}
 .lined i:nth-child(4){display:none}
 .said{left:6em;right:2em;height:12em;display:flex;align-items:flex-end;gap:2.6em}
-.said b{display:block;font-size:14.4em;line-height:.86;font-weight:800;letter-spacing:-.05em;transform-origin:50% 100%;transform:scaleY(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.said b{display:block;font-size:14.4em;line-height:.86;font-weight:800;letter-spacing:-.05em;padding-bottom:.17em;transform-origin:50% 100%;transform:scaleY(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
 .said.odd b{color:var(--blue)}
 .said .up b,.said.up b{transform:none}
 .down .said b{color:transparent}
@@ -214,10 +214,10 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 /* what the book is saying */
 .booked .say{position:absolute;z-index:5;left:clamp(20px,3vw,44px);bottom:clamp(64px,10svh,96px);width:min(25vw,21rem)}
 .booked .say section{padding:0}
-.booked .say section:not(.on),.booked .say :is(h1,h2),.booked .choose button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.booked .say section:not(.on),.booked .roles li:not(.on),.booked .say :is(h1,h2),.booked .choose button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .booked .choose{margin-top:14px;text-wrap:balance}
-.booked .roles li{display:none}
-.booked .roles li.on{display:block;margin:0}
+.booked .roles li{margin:0}
+.booked .say.tall{max-height:calc(100svh - 150px);overflow-y:auto}
 .booked .roles h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .booked .roles p{margin-top:8px}
 .booked .about,.booked h2+p{margin:0}
@@ -244,7 +244,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .pages [aria-current]::before{background:var(--white)}
 
 @media (max-width:64em){
-  .booked header{padding:14px 16px;gap:12px;font-size:.9688rem}
+  .booked header{padding:14px 16px;gap:clamp(8px,3vw,12px);font-size:clamp(.8125rem,4.1vw,.9688rem)}
   .wearing{width:36px;height:36px;margin:-8px 0 -8px -4px}
   .booked .me{display:none}
   .booked header nav{flex:1;justify-content:space-between}
@@ -292,7 +292,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .sheet-of b{font-size:4.1em}
   .layer.thing svg{width:11em;height:11em;left:-.5em;bottom:calc(var(--h) - 5.5em)}
   .thing::before{width:.6em}
-  .booked .say{left:0;right:0;bottom:0;width:auto;padding:12px 18px calc(max(8px,1.4svh) + 32px);background:rgb(228 65 43/.99);text-align:center}
+  .booked .say{left:0;right:0;bottom:0;width:auto;padding:12px 18px calc(max(8px,1.4svh) + 32px);background:rgb(212 53 32/.99);text-align:center}
   .booked .say .on{min-height:104px;display:grid;align-content:center;justify-items:center}
   .booked .say .lead{font-size:1.1875rem}
   .booked .say section>p,.booked .say .small,.booked .roles p{font-size:.9375rem;margin-top:5px}

@@ -10,6 +10,8 @@ import { getWork } from '../data/work';
 const { hero, leaseguard, foundry, angler, experience, needs, contact, summary } = home;
 const has = new Set((await getWork()).map(({ id }) => id));
 const live = (await getWork()).find(({ id }) => id === 'leaseguard')?.data.liveUrl;
+// A proof only links to a case study that's published.
+const shown = (href?: string) => href && (!href.startsWith('/work/') || has.has(href.split('/').pop()!));
 const problems = clauses.filter((c) => c.problem);
 const note = [...summary, '', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${contact.email}`, `LinkedIn: ${contact.linkedin}`, `Site: ${Astro.site}`].join('\n');
 ---
@@ -39,7 +41,7 @@ const note = [...summary, '', `Resume: ${new URL(contact.resume, Astro.site)}`, 
   <section id="needs" data-spread="needs" data-title="What do you need?">
     <h2>{needs.heading}</h2>
     <ul class="roles proofs">
-      {needs.items.map((n) => <li><h3>{n.need}</h3><p>{n.proof}</p>{n.href && <p><a href={n.href}>{n.link}</a></p>}</li>)}
+      {needs.items.map((n) => <li><h3>{n.need}</h3><p>{n.proof}</p>{shown(n.href) && <p><a href={n.href}>{n.link}</a></p>}</li>)}
     </ul>
   </section>
 
@@ -78,7 +80,7 @@ const note = [...summary, '', `Resume: ${new URL(contact.resume, Astro.site)}`, 
     <h2>I play guitar.</h2>
     <p class="lead">Pick a chord, or strum the strings yourself.</p>
     <p class="chords">{['G', 'D', 'Em', 'C'].map((c) => <button data-chord={c} aria-pressed="false">{c}</button>)}</p>
-    <p class="small"><button class="mute" aria-pressed="false">Mute it</button></p>
+    <p class="small"><button class="mute">Mute it</button></p>
   </section>
 
   <section data-spread="read" data-title="Reading" class="book-only">
