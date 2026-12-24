@@ -2,7 +2,7 @@
 @font-face{font-family:"Literata";src:url(../fonts/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
 :root{
-  --red:#E4412B;--pink:#F6BFCB;--blue:#1D3FC0;--white:#FFFDF8;--green:#0D5A4C;--ink:#15161C;
+  --red:#D43520;--pink:#F6BFCB;--blue:#1D3FC0;--white:#FFFDF8;--green:#0D5A4C;--ink:#15161C;
   --orange:#FF7A3D; /* only for a problem in a lease */
   --sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
   --lease:Literata,Georgia,"Times New Roman",serif; /* only for words quoted from a lease */
@@ -36,7 +36,7 @@ mark{background:var(--orange);color:var(--ink);padding:0 .1em;box-decoration-bre
 q,.q{font:400 1.1875rem/1.4 var(--lease);quotes:none}
 
 header{position:relative;z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
-header a{text-decoration:none}
+header a{text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
 header nav{display:flex;gap:clamp(12px,2vw,28px);margin-left:auto}
 
@@ -138,6 +138,10 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
   header .me{display:none}
   body:has(.stroll) header .me{display:block}
   body:has(.stroll) nav a:nth-child(4){display:none}
+}
+@media (max-width:23.4em){
+  header{font-size:.875rem;padding-inline:14px}
+  header nav{gap:clamp(5px,2.4vw,12px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
