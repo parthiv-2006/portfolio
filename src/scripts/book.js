@@ -37,7 +37,7 @@ const pick = (el, html) => {
   picked = el;
   el?.classList.add('on');
   says.pick.hidden = !el;
-  says.pick.innerHTML = html ?? '';
+  says.pick.innerHTML = html ? `<button class="shut-it">Close</button>${html}` : '';
   for (const n of [0, 1, 2]) says[n].hidden = !!el || page !== n;
 };
 
@@ -45,10 +45,11 @@ const step = (time) => {
   frame = 0;
   const dt = clamp((time - last) / 1000, 0.001, 0.033);
   last = time;
-  const room = scroller.offsetHeight - innerHeight, turn = clamp((scrollY / room - 0.12) / 0.7);
-  if (turn > 0) goal = 1;
+  const room = scroller.offsetHeight - innerHeight, turn = scrollY / room > 0.4 ? 1 : 0;
+  // Scrolling opens it too. A page is always fully one side or the other, never left standing half turned.
+  if (scrollY > 24) goal = 1;
   let busy = false;
-  for (const [key, to, stiff, loose] of [['open', drag ? drag.at : goal, drag ? 260 : 26, drag ? 28 : 7.4], ['turn', turn, 150, 22]]) {
+  for (const [key, to, stiff, loose] of [['open', drag ? drag.at : goal, drag ? 260 : 26, drag ? 28 : 7.4], ['turn', turn, 34, 10.5]]) {
     if (calm) now[key] = to;
     else {
       speed[key] += ((to - now[key]) * stiff - speed[key] * loose) * dt;
@@ -89,10 +90,16 @@ cover.addEventListener('pointermove', (e) => {
 for (const type of ['pointerup', 'pointercancel'])
   cover.addEventListener(type, () => {
     if (!drag) return;
-    if (!drag.moved || drag.at > 0.12) goal = 1;
+    if (!drag.moved || drag.at > 0.12 || type === 'pointercancel') goal = 1;
     drag = null;
     wake();
   });
+says.pick.addEventListener('click', (e) => {
+  if (!e.target.closest('.shut-it')) return;
+  const back = picked;
+  pick(null);
+  back?.focus({ preventScroll: true });
+});
 addEventListener('keydown', open, { once: true });
 addEventListener('scroll', wake, { passive: true });
 addEventListener('resize', wake);
@@ -116,6 +123,7 @@ for (const el of $$('button.ridge')) if (el.offsetLeft + el.lastElementChild.off
 
 const born = performance.now();
 draw();
+document.documentElement.classList.remove('closed');
 wake();
 // Left alone, it opens itself.
 if (!calm) setTimeout(() => drag || open(), 1500);

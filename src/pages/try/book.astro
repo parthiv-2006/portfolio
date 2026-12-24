@@ -44,6 +44,7 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
     <meta name="theme-color" content="#E4412B" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style is:inline set:html={`@font-face{font-family:Figtree;src:url(${sans}) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Literata;src:url(${serif}) format("woff2");font-weight:200 900;font-display:swap}`} />
+    <script is:inline>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('closed');</script>
   </head>
   <body>
     <header>
@@ -113,17 +114,18 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
             </div>
             <div data-say="1">
               <p><b>{hero.goal}</b></p>
-              <p class="small">Each ridge is something I’ve worked on, as wide as the time it took. Pick one.</p>
+              <p class="small">Each ridge is something I’ve worked on, as wide as the time it took. Interac is dashed because it starts in January. Pick one.</p>
               <p class="go"><a class="button" href={contact.resume}>See my resume</a> <button class="turn">Turn the page</button></p>
             </div>
             <div data-say="2" hidden>
-              <p><b>Every tab standing up is a problem clause. Pick one to read it.</b></p>
+              <p><b>Every tab is a problem clause, and I labelled them myself. Pick one to read it.</b></p>
               <p class="go"><a class="button" href="/work/leaseguard">How I built LeaseGuard</a></p>
             </div>
             <div data-say="pick" hidden></div>
           </div>
         </div>
       </div>
+      <noscript><section class="flat"><p><b>{leaseguard.heading}</b> {leaseguard.text.split('.')[0]}. <a href="/work/leaseguard">How I built LeaseGuard</a></p></section></noscript>
       <section class="flat">
         <p>This is a prototype, so the book stops here. The finished one would go on to Foundry, a page about me with your photos, and a back cover.</p>
         <p><a href="/try">Back to the three prototypes</a></p>
@@ -169,7 +171,7 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
   .under p{font-size:6.6em;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
   .inside{background:var(--pink);transform:rotateX(180deg)}
   .inside svg{position:absolute;left:50%;bottom:6em;width:46em;translate:-50%;fill:var(--red)}
-  .outside{background:var(--pink);padding:5em 6em;display:flex;flex-direction:column;justify-content:space-between;cursor:grab;touch-action:pan-y}
+  .outside{background:var(--pink);padding:5em 6em;display:flex;flex-direction:column;justify-content:space-between;cursor:grab;touch-action:none}
   .outside .big{font-size:17em;line-height:.84;font-weight:800;letter-spacing:-.055em;color:var(--red)}
   .outside p+p{font-size:3.6em;line-height:1.15;font-weight:600;letter-spacing:-.015em;max-width:17em;text-wrap:balance}
   .corner{position:absolute;right:0;bottom:0;width:13em;height:13em;background:linear-gradient(135deg,var(--white) 50%,var(--blue) 50.5%)}
@@ -212,11 +214,15 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
   .button{display:inline-block;background:var(--white);color:var(--ink);font-weight:650;text-decoration:none;padding:12px 22px}
   .turn{font-weight:650;text-decoration:underline;padding:10px 0;text-underline-offset:.2em}
   .say [data-say=pick]{background:var(--white);color:var(--ink);padding:16px 22px 18px;text-align:left}
+  .say .shut-it{float:right;margin:-6px -8px 0 12px;padding:6px 8px;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
   .say .q{font:400 1.1875rem/1.4 Literata,Georgia,serif}
   .say mark{background:var(--orange);color:inherit;padding:0 .1em}
   .say [hidden]{display:none}
   .flat{background:var(--white);padding:clamp(56px,9vw,110px) clamp(20px,8vw,120px);font-size:1.25rem}
   .flat p{max-width:32em}.flat p+p{margin-top:14px}
+  /* until the script takes over, the book is already closed */
+  .closed .book{--c:0deg;--tilt:14deg;--y:-3svh;--z:-260px}
+  .closed .one,.closed [data-say="1"]{visibility:hidden}
   .shut .one,.turned .one,.book:not(.leaving) .two{visibility:hidden}
   @media (prefers-reduced-motion:no-preference){
     .ridge{transition:height .25s cubic-bezier(.3,1.6,.5,1)}
@@ -230,8 +236,9 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
     .say .go{justify-content:center;margin-top:10px}
     .outside .big{font-size:27em}
     .outside p+p{font-size:6.4em;max-width:12em}
-    .ridge{--h:17em}.ridge:is(:hover,.on){--h:21em}
-    .ridge span{font-size:3.6em}
+    .ridge{--h:19em}.ridge:is(:hover,.on){--h:21em}
+    .ridge span{font-size:3.5em;min-width:0;width:max-content;max-width:10.5em;white-space:normal}
+    .ridge{min-width:0}
     .inside svg{width:66em;bottom:10em}
     .ridge.low{--row:calc(var(--r) + .5)!important}
     .under p{font-size:8em}
