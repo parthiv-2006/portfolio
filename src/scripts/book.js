@@ -81,10 +81,13 @@ if (root.classList.contains('booked')) {
     looking: ['name', 'leaseguard', 'hike', 'foundry', 'guitar', 'experience', 'read', 'travel', 'contact'],
     nobody: ['name', 'leaseguard', 'foundry', 'experience', 'hike', 'guitar', 'read', 'travel', 'contact'],
   };
-  const asked = new URLSearchParams(location.search).get('for');
-  // The outfit lasts for the visit, so coming back from a project page finds the book as you left it. A fresh opening starts undressed.
-  let who = routes[asked] && asked !== 'nobody' ? asked : root.classList.contains('arriving') ? null : keep.get('outfit'), order = [];
+  const asked = new URLSearchParams(location.search).get('for'), arriving = root.classList.contains('arriving');
+  // The outfit lasts for the visit, so coming back from a project page or reloading finds the book as you left it. A fresh opening starts undressed.
+  const again = !arriving && ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+  const place = again ? (keep.get('place') ?? '').split(' ') : [];
+  let who = arriving ? null : (again && keep.get('outfit')) || asked || keep.get('outfit'), order = [];
   if (!routes[who] || who === 'nobody') who = null;
+  keep.set('outfit', who ?? '');
 
   let W, H, em, D, small, room, SUM;
   const measure = () => {
@@ -105,7 +108,8 @@ if (root.classList.contains('booked')) {
       say.append(s.say);
       s.goal = 0;
     });
-    for (const s of Object.values(spreads)) if (!order.includes(s)) s.el.style.visibility = 'hidden', s.say.classList.remove('on');
+    // Pages this route doesn't use leave the book, words and all. Firefox layers the paper wrongly around hidden ones, and Tab would still stop at their buttons.
+    for (const s of Object.values(spreads)) if (!order.includes(s)) for (const el of [s.el, s.wall, s.say]) el?.remove();
     root.dataset.who = who ?? 'nobody';
     SUM = order.reduce((n, s) => n + s.long, 0);
     scroller.style.height = `${(SUM + 1) * 100}svh`;
@@ -166,7 +170,7 @@ if (root.classList.contains('booked')) {
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
-    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, contact: 0.08 }[s.key] ?? 0);
+    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
     const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
@@ -348,6 +352,12 @@ if (root.classList.contains('booked')) {
     stage.dataset.page = order[cur].key;
     for (const s of Object.values(spreads)) s.say.classList.toggle('on', s === order[cur]);
     order.forEach((s, i) => (i === cur ? s.link.setAttribute('aria-current', 'page') : s.link.removeAttribute('aria-current')));
+    fit();
+  };
+  // With very large text the words can outgrow the space beside the book. Then they scroll.
+  const fit = () => {
+    say.classList.remove('tall');
+    say.classList.toggle('tall', say.getBoundingClientRect().top < 56);
   };
   const arriveOn = (s) => {
     if (s.key === 'leaseguard' && who === 'hiring') raise(100);
@@ -356,7 +366,7 @@ if (root.classList.contains('booked')) {
       count();
       s.up = 0;
       rising = true;
-      if (bag.size === 7 && who !== 'hiring' && !cheered) {
+      if (bag.size === ALL && who !== 'hiring' && !cheered) {
         cheered = true;
         setTimeout(() => toss(small ? W / 2 : W * 0.61, H * 0.55, 220), 900);
       }
@@ -364,6 +374,12 @@ if (root.classList.contains('booked')) {
   };
   const turn = (to) => {
     const forward = to > cur;
+    // Leaving a word that's still jumping up: finish it first.
+    if (rising) {
+      order[cur].up = 1.1;
+      rising = false;
+      ink();
+    }
     was = cur;
     cur = to;
     turning = 0;
@@ -381,8 +397,10 @@ if (root.classList.contains('booked')) {
       lid.goal = back();
       wake();
     }, forward ? 90 : 0);
+    if (order[cur].key === 'read') hear();
     settle();
     close();
+    dress();
   };
   // A new outfit puts the pages in another order. The page you're on stays put.
   const change = (next) => {
@@ -408,8 +426,11 @@ if (root.classList.contains('booked')) {
       now = n;
       for (const list of [papers, words]) list.forEach((el, i) => el.classList.toggle('on', i === n));
       papers[n].classList.add('seen');
+      fit();
     };
     papers.forEach((el, i) => el.addEventListener('click', () => ((held = along), pull(i))));
+    // Tabbing to a link lifts the card it belongs to.
+    words.forEach((el, i) => el.addEventListener('focusin', () => ((held = order[cur].key === key ? along : 0.02), pull(i))));
     return () => {
       if (held !== null && Math.abs(along - held) > 0.05) held = null;
       if (held === null) pull(Math.min(papers.length - 1, Math.floor(along * papers.length)));
@@ -430,6 +451,7 @@ if (root.classList.contains('booked')) {
     card.innerHTML = html;
     card.hidden = false;
     about.hidden = true;
+    fit();
   };
   function close() {
     if (!card) return;
@@ -475,8 +497,7 @@ if (root.classList.contains('booked')) {
   card?.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.className === 'shut') return close();
-    if (b.dataset.say === 'done') {
+    if (b.className === 'shut' || b.dataset.say === 'done') {
       close();
       return $('.play').focus({ preventScroll: true });
     }
@@ -485,6 +506,7 @@ if (root.classList.contains('booked')) {
     if (game.n < 5) return ask();
     raise(100);
     fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>I picked five of the close calls, so they’re harder than most.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
+    $('a', card).focus({ preventScroll: true });
     if (game.right === 5) toss(card.getBoundingClientRect().left + card.offsetWidth / 2, card.getBoundingClientRect().top, 90);
     game = null;
   });
@@ -538,7 +560,6 @@ if (root.classList.contains('booked')) {
     });
   mute.addEventListener('click', () => {
     quiet = !quiet;
-    mute.setAttribute('aria-pressed', quiet);
     mute.textContent = quiet ? 'Turn the sound on' : 'Mute it';
   });
   const strum = $('.strum'), acrossIt = (e) => (e.offsetX / strum.offsetWidth) * 100;
@@ -556,16 +577,19 @@ if (root.classList.contains('booked')) {
 
   // ---- things hanging over the thread
   const bag = new Set((keep.get('bag') ?? '').split(' ').filter(Boolean)), kept = $$('.kept'), tally = $('.tally');
-  let cheered = bag.size === 7;
   const TELL = { key: 'leaseguard', leaf: 'hike', mug: 'foundry', pick: 'guitar', clip: 'experience', bookmark: 'read', stamp: 'travel' };
+  // A project that isn't published takes its thing with it.
+  for (const el of kept) if (!spreads[TELL[el.dataset.kept]]) el.remove(), bag.delete(el.dataset.kept);
+  const ALL = Object.values(spreads).filter((s) => s.hung).length;
+  let cheered = bag.size === ALL;
   const count = () => {
     for (const s of Object.values(spreads)) s.hung?.classList.toggle('caught', bag.has(s.hung.dataset.thing));
     for (const el of kept) el.classList.toggle('lost', !bag.has(el.dataset.kept));
     tally.textContent = bag.size;
     tally.hidden = !bag.size || who === 'hiring';
     root.classList.toggle('catching', bag.size > 0);
-    root.classList.toggle('all', bag.size === 7);
-    $('.ask', spreads.contact.el).textContent = who === 'hiring' ? 'Take these with you.' : bag.size === 7 ? 'You caught all seven!' : bag.size ? `You caught ${bag.size} of 7.` : 'You missed 7 things.';
+    root.classList.toggle('all', bag.size === ALL);
+    $('.ask', spreads.contact.el).textContent = who === 'hiring' ? 'Take these with you.' : bag.size === ALL ? `You caught all ${ALL === 7 ? 'seven' : ALL}!` : bag.size ? `You caught ${bag.size} of ${ALL}.` : `You missed ${ALL} things.`;
   };
   const grab = (s) => {
     const r = s.hung.firstElementChild.getBoundingClientRect();
@@ -631,7 +655,7 @@ if (root.classList.contains('booked')) {
   const pick = (next) => {
     if (cur || was >= 0 || opening) return;
     const same = who === next, away = () => setTimeout(() => cur || go(order[1].key), same ? 0 : 420);
-    if (same) return away();
+    if (same) return hop || away();
     change(next);
     for (const el of outfits) el.classList.remove('worn');
     leap({ long: 0.6, high: small ? 26 : 18, land: () => (dress(), (fly.vy = 34), (fly.air = true), (pos.h += 0.1), away()) });
@@ -651,6 +675,7 @@ if (root.classList.contains('booked')) {
     const skip = document.createElement('button');
     skip.className = 'skip';
     skip.textContent = 'Skip';
+    skip.addEventListener('click', rush);
     stage.append(skip);
     opening = { skip, phase: 'gather', since: 0, gather: gather({ stage, sticker, words: say, small, W, H }) };
   };
@@ -776,7 +801,7 @@ if (root.classList.contains('booked')) {
   let passed = 0, spoken = [];
   const hear = () => (spoken = $$('.said').flatMap((el, k) => $$('span', el).map((w) => ({ w, k, x: w.offsetLeft / em + 6 }))));
   function wake() {
-    if (frame) return;
+    if (frame || printing) return;
     if (performance.now() - last > 100) last = performance.now() - 16;
     frame = requestAnimationFrame(step);
   }
@@ -827,18 +852,38 @@ if (root.classList.contains('booked')) {
   let seen = 0;
   addEventListener('resize', () => {
     // On a phone the address bar coming and going isn't a new layout.
-    if (innerWidth === seen && small) return (room = scroller.offsetHeight - stage.offsetHeight), wake();
+    if (innerWidth === seen && small && Math.abs(scroller.offsetHeight - stage.offsetHeight - room) < 2) return wake();
     seen = innerWidth;
     const here = order[cur].key;
     measure();
     hear();
+    fit();
     if (cur) go(here, along);
     cam.set = false;
     wake();
   });
+  // Coming back finds the same page. The browser's own memory of the scroll can't, because it doesn't know the route.
+  addEventListener('pagehide', () => keep.set('place', `${order[cur].key} ${along.toFixed(3)}`));
+  // On paper it's the plain page, with every part of it.
+  let printing = null;
+  addEventListener('beforeprint', () => {
+    printing ??= [order[cur].key, along];
+    root.classList.remove('booked');
+    scroller.style.height = '';
+    for (const s of Object.values(spreads)) say.append(s.say);
+  });
+  addEventListener('afterprint', () => {
+    if (!printing) return;
+    const [key, part] = printing;
+    root.classList.add('booked');
+    scroller.style.height = `${(SUM + 1) * 100}svh`;
+    for (const s of Object.values(spreads)) order.includes(s) ? say.append(s.say) : s.say.remove();
+    printing = null;
+    go(key, part);
+  });
   // Links to a page of the book turn to it, whichever order the pages are in.
   const target = (hash) => {
-    const key = { '#top': 'name', '#projects': order.find((s) => s.key === 'leaseguard' || s.key === 'foundry')?.key }[hash] ?? hash?.slice(1);
+    const key = { '#top': 'name', '#projects': order.find((s) => s.key === 'leaseguard' || s.key === 'foundry')?.key }[hash] ?? hash?.replace('#', '');
     return order.some((s) => s.key === key) && key;
   };
   document.addEventListener('click', (e) => {
@@ -860,12 +905,11 @@ if (root.classList.contains('booked')) {
   seen = innerWidth;
   ink();
   hear();
-  document.fonts.ready.then(hear);
-  if (scrollY > 40) root.classList.remove('arriving');
-  if (!root.classList.contains('arriving')) {
-    // Straight to the open book.
+  document.fonts.ready.then(() => order[cur].key === 'read' && hear());
+  // Straight to the open book.
+  const straightIn = () => {
+    keep.set('opened', '1');
     spreads.name.up = 1.1;
-    if (target(location.hash)) go(target(location.hash));
     [cur, along] = where();
     order.forEach((s, i) => (s.goal = s.angle = rest(i)));
     lid.goal = lid.angle = back();
@@ -875,15 +919,28 @@ if (root.classList.contains('booked')) {
     show();
     ink();
     pose(0);
+    if (order[cur].key === 'read') hear();
     Object.assign(pos, home());
     dot.style.visibility = 'visible';
     wake();
+  };
+  if (!arriving) {
+    if (target(place[0])) go(target(place[0]), Number(place[1]) || 0.02);
+    else if (target(location.hash)) go(target(location.hash));
+    straightIn();
   } else {
     dress();
     settle();
     show();
     pose(0);
+    opening = { phase: 'load' };
     Promise.race([Promise.allSettled([document.fonts.load('700 40px Figtree'), $('img', sticker).decode()]), new Promise((done) => setTimeout(done, 1500))]).then(() => {
+      // Someone who has already moved on doesn't need the opening.
+      if (where()[0]) {
+        opening = null;
+        root.classList.remove('arriving');
+        return straightIn();
+      }
       begin();
       for (const type of hurriers) addEventListener(type, rush, true);
       wake();
