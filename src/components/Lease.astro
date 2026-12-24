@@ -1,18 +1,16 @@
 ---
-// LeaseGuard's 45 labelled test clauses, each drawn as a line of small print nobody reads.
-// The lens (src/scripts/lens.js) reads them. Radios do the picking, so it also works without JavaScript.
+// LeaseGuard's 45 labelled test clauses, each drawn as a line of small print. Orange tabs are the problems.
+// Radios do the picking, so it works without JavaScript.
 import clauses from '../data/clauses.json';
 
 const first = 2;
 // Shuffled so problems turn up all over the page, the way they do in a real lease.
 const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45));
-// The lens comes to rest near the middle.
+// The one that starts open sits near the middle.
 lines.splice(26, 0, ...lines.splice(lines.findIndex(({ id }) => id === first), 1));
 ---
 
-<div class="small-print">
-  <div class="top"><slot /></div>
-  <div class="lines" role="radiogroup" aria-label="Pick a clause to read it">
+<div class="lines" role="radiogroup" aria-label="Pick a clause to read it">
     {
       lines.map(({ id, name, score, problem, text, mark, note }) => {
         const [before, after] = mark ? text.split(mark) : [text, ''];
@@ -30,5 +28,4 @@ lines.splice(26, 0, ...lines.splice(lines.findIndex(({ id }) => id === first), 1
         );
       })
     }
-  </div>
 </div>

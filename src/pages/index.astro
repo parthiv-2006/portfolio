@@ -1,9 +1,19 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Home from '../components/Home.astro';
+import Scene from '../components/Scene.astro';
+import Words from '../components/Words.astro';
+import '../styles/book.css';
 import home from '../data/home.json';
+import clauses from '../data/clauses.json';
+import { portrait } from '../data/face';
+import me from '../assets/parthiv.webp';
 
 const { seo, contact } = home;
+const photo = await getImage({ src: me, width: 760, format: 'webp' });
+// The face for the opening, one character for the size of each dot.
+const ACROSS = 52;
+const dots = (await portrait(ACROSS)).dots.map(({ weight }) => String.fromCharCode(48 + weight)).join('');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -16,5 +26,36 @@ const schema = {
 ---
 
 <Base title={seo.title} description={seo.description} schema={schema} home>
-  <Home />
+  <script slot="head" is:inline>
+    (() => {
+      const root = document.documentElement, plain = new URLSearchParams(location.search).has('plain');
+      if (plain) return root.classList.add('plain');
+      // The book needs some height, so a phone on its side gets the plain page. Turning it back brings the book back.
+      const low = matchMedia('(max-height: 479px)');
+      low.addEventListener('change', () => location.reload());
+      if (low.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('booked');
+      // The opening plays once a visit, and again on a reload. A link to a page of the book, or one made for recruiters, goes straight in.
+      const how = performance.getEntriesByType('navigation')[0]?.type;
+      let been = false;
+      try { been = sessionStorage.getItem('opened'); } catch {}
+      if ((!been || how === 'reload') && how !== 'back_forward' && !location.hash && scrollY < 40 && !/[?&]for=/.test(location.search)) root.classList.add('arriving');
+      // If the script never arrives, the plain page is still a whole page.
+      setTimeout(() => window.bookReady || root.classList.remove('booked', 'arriving'), 5000);
+    })();
+  </script>
+  <div class="scroller">
+    <div class="stage">
+      <Scene photo={photo.src} />
+      <Words />
+      <nav class="pages book-only" aria-label="Pages of the book"></nav>
+    </div>
+  </div>
+  <script is:inline define:vars={{ dots, ACROSS }}>
+    window.crowd = { dots, ACROSS };
+  </script>
+  <script is:inline type="application/json" id="clauses" set:html={JSON.stringify(clauses)} />
+  <script>
+    import '../scripts/book.js';
+  </script>
 </Base>

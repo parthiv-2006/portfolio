@@ -4,6 +4,7 @@ import '../styles/global.css';
 import sans from '../fonts/figtree-latin-wght-normal.woff2?url';
 import serif from '../fonts/literata-latin-wght-normal.woff2?url';
 import home from '../data/home.json';
+import Paper from '../components/Paper.astro';
 
 interface Props {
   title: string;
@@ -11,15 +12,13 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   schema?: Record<string, unknown>;
-  /** The home page carries the name in its heading, so the bar leaves it out. */
+  /** The home page is the book. Every other page has a footer, and the dot walks along the bottom as you read. */
   home?: boolean;
 }
 
 const { title, description, ogImage = '/og/home.jpg', noindex = false, schema, home: isHome = false } = Astro.props;
 const { contact } = home;
-// The dot from the name ends up as this full stop.
-const [user, ...others] = contact.email.split('.');
-const rest = others.join('.');
+const to = isHome ? '' : '/';
 
 // The build writes work/foundry.html, but the public address has no extension.
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
@@ -34,13 +33,13 @@ const image = new URL(ogImage, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#A9D0EE" />
+    <meta name="theme-color" content="#E4412B" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    {!isHome && <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Parthiv Paul" />
     <meta property="og:title" content={title} />
@@ -51,61 +50,31 @@ const image = new URL(ogImage, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <script is:inline>
-      // Hides what the lens is about to reveal. If the lens never turns up, everything is shown finished.
-      document.documentElement.classList.add('live');
-      addEventListener('load', () => document.body.dataset.lens ?? document.documentElement.classList.remove('live'));
-      // Lets figures play once when they scroll into view.  Without it they are simply shown finished.
-      if ('IntersectionObserver' in window) {
-        document.documentElement.classList.add('js');
-        addEventListener('DOMContentLoaded', () => {
-          const seen = new IntersectionObserver((entries) => {
-            for (const { isIntersecting, target } of entries) {
-              if (!isIntersecting) continue;
-              target.classList.add('play');
-              seen.unobserve(target);
-            }
-          }, { rootMargin: '0px 0px -30% 0px' });
-          document.querySelectorAll('.fig').forEach((fig) => seen.observe(fig));
-        });
-      }
-    </script>
+    <slot name="head" />
   </head>
-  <body class:list={{ home: isHome }}>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-head">
-      <div class="dock">
-        <nav class="bar-links" aria-label="Main">
-          {
-            isHome ? (
-              <a class="name" href="#main"><span>Parthiv Paul</span></a>
-            ) : (
-              <a class="name" href="/"><span>Parth<span class="i"><span>i</span></span>v Paul</span></a>
-            )
-          }
-          <a href="/#projects">Projects</a>
-          <a href="/#experience">Experience</a>
-          <a href="#contact">Contact</a>
-          <a href={contact.resume}>Resume</a>
-        </nav>
-      </div>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Paper />
+    <header>
+      <a class="me" href={`${to}#top`}>Parthiv Paul</a>
+      {isHome && <a class="wearing" href="#top" hidden aria-label="Change outfit"><svg viewBox="-20 -20 42 42" aria-hidden="true"><circle r="10" /><use href="#looking" x="-24" y="-24" width="48" height="48" /></svg><b class="tally" hidden></b></a>}
+      <nav aria-label="Main">
+        <a href={`${to}#experience`}>Experience</a>
+        <a href={`${to}#projects`}>Projects</a>
+        <a href={contact.resume}>Resume</a>
+        <a href={`${to}#contact`}>Contact</a>
+      </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="foot" id="contact">
-      <div class="wrap">
-        <h2><a href={`mailto:${contact.email}`}>{user}<span class="stop">.</span>{rest}</a></h2>
-        <p class="links">
-          <a href={contact.resume}>Resume (PDF)</a>
-          <a href={contact.linkedin}>LinkedIn</a>
-          <a href={contact.github}>GitHub</a>
-        </p>
-        <p>{contact.aside}</p>
-      </div>
-    </footer>
-    <script>
-      import '../scripts/lens.js';
-      import '../scripts/nav.js';
-    </script>
+    {!isHome && <div class="stroll" aria-hidden="true"><svg viewBox="-24 -24 48 48"><path class="legs" d="M-2.4 8Q-4 14-3.6 20.6h2.6M2.4 8Q4 14 3.6 20.6h2.6" /><circle r="10" /><g class="eyes"><ellipse cx="2.6" cy="-1" rx="1.25" ry="2" /><ellipse cx="7" cy="-1" rx="1.25" ry="2" /></g><use x="-24" y="-24" width="48" height="48" /></svg></div>}
+    {!isHome && (
+      <footer>
+        <h2>Say hi</h2>
+        <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <p class="go"><a class="button" href={contact.resume}>See my resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a> <a href="/#top">Back to the book</a></p>
+      </footer>
+      <script>import '../scripts/stroll.js';</script>
+    )}
     <Analytics />
   </body>
 </html>

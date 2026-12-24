@@ -27,27 +27,24 @@ const { Content } = await render(entry);
   <article>
     {
       data.figure === 'leaseguard' ? (
-        <header class="wrap cs-head">
-          <Lease>
-            <h1>{data.title}</h1>
-            <div>
-              <p>{data.role}. {data.team}. {data.timeline}.</p>
-              <p class="links">
-                <a class="button" href={data.liveUrl}>Try {data.shortTitle}</a>
-                <a href={data.codeUrl}>See the code</a>
-              </p>
-            </div>
-          </Lease>
-        </header>
+        <div class="green"><div class="wrap cs-head">
+          <h1>{data.title}</h1>
+          <p>{data.role}. {data.team}. {data.timeline}.</p>
+          <p class="go">
+            <a class="button" href={data.liveUrl}>Try {data.shortTitle}</a>
+            <a href={data.codeUrl}>See the code</a>
+          </p>
+          <Lease />
+        </div></div>
       ) : (
-        <header class="wrap cs-head">
+        <div class="pink"><div class="wrap cs-head">
           <h1>{data.title}</h1>
           <p>{data.role}. {data.team}. {data.timeline}.</p>
           <Matching />
-        </header>
+        </div></div>
       )
     }
-    <div class="band">
+    <div class="white">
       <dl class="wrap brief">
         <div><dt>The problem</dt><dd>{data.problem}</dd></div>
         <div><dt>What {data.team === 'Just me' ? 'I' : 'we'} decided</dt><dd>{data.decision}</dd></div>

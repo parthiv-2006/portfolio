@@ -1,0 +1,103 @@
+---
+// The words of the home page. Without JavaScript, with reduced motion or with ?plain, this is the page.
+// Otherwise src/scripts/book.js shows one section at a time beside the book.
+import { Image } from 'astro:assets';
+import home from '../data/home.json';
+import clauses from '../data/clauses.json';
+import me from '../assets/parthiv.webp';
+import { getWork } from '../data/work';
+
+const { hero, leaseguard, foundry, angler, experience, needs, contact, summary } = home;
+const has = new Set((await getWork()).map(({ id }) => id));
+const live = (await getWork()).find(({ id }) => id === 'leaseguard')?.data.liveUrl;
+const problems = clauses.filter((c) => c.problem);
+const note = [...summary, '', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${contact.email}`, `LinkedIn: ${contact.linkedin}`, `Site: ${Astro.site}`].join('\n');
+---
+
+<div class="say">
+  <section id="top" data-spread="name" class="on">
+    <Image class="flat-photo" src={me} alt={hero.photoAlt} widths={[300, 600]} sizes="300px" width={600} loading="eager" />
+    <h1>Parthiv Paul</h1>
+    <p class="lead">{hero.goal}</p>
+    <p class="small">{hero.about}</p>
+    <p class="go"><a class="button" href={contact.resume}>See my resume</a> <a class="flat-only" href={`mailto:${contact.email}`}>Email me</a></p>
+    <div class="choose book-only">
+      <p class="small">Pick an outfit, or just scroll. There’s a <a href="/?plain">plain version</a> too.</p>
+      <button data-pick="hiring">I’m hiring</button>
+      <button data-pick="looking">I’m just looking</button>
+    </div>
+  </section>
+
+  <section id="experience" data-spread="experience" data-title="Experience">
+    <h2>{experience.heading}</h2>
+    <ul class="roles">
+      {experience.items.map((r) => <li><h3>{r.org}</h3><p class="what">{r.role}. {r.dates}.</p><p>{r.detail}</p></li>)}
+    </ul>
+    <p class="go"><a class="button" href={contact.resume}>See my resume</a></p>
+  </section>
+
+  <section id="needs" data-spread="needs" data-title="What do you need?">
+    <h2>{needs.heading}</h2>
+    <ul class="roles proofs">
+      {needs.items.map((n) => <li><h3>{n.need}</h3><p>{n.proof}</p>{n.href && <p><a href={n.href}>{n.link}</a></p>}</li>)}
+    </ul>
+  </section>
+
+  {has.has('leaseguard') && (
+    <section id="leaseguard" data-spread="leaseguard" data-title="LeaseGuard">
+      <span id="projects"></span>
+      <h2>{leaseguard.heading}</h2>
+      <div class="about">
+        <p class="lead"><span class="book-only">Every orange tab is a problem clause.</span> I labelled all 45 clauses myself to test it.</p>
+        <p class="go"><a class="button" href="/work/leaseguard">How I built it</a> <button class="play book-only">Try to beat it</button> <a class="flat-only" href={live}>Try LeaseGuard</a></p>
+        <p class="small hint book-only">See the key? Tap the dot to jump for it.</p>
+      </div>
+      <div class="card book-only" aria-live="polite" hidden></div>
+      <details class="flat-only">
+        <summary>Read the 23 problem clauses</summary>
+        <ol>{problems.map((c) => <li><q set:html={c.text.replace(c.mark, `<mark>${c.mark}</mark>`)} /> <span>Risk {c.score} out of 10. {c.note}</span></li>)}</ol>
+      </details>
+    </section>
+  )}
+
+  {has.has('foundry') && (
+    <section id="foundry" data-spread="foundry" data-title="Foundry">
+      <h2>{foundry.heading}</h2>
+      <p>{foundry.text}</p>
+      <p class="go"><button class="button approve book-only">Approve this match</button> <a href="/work/foundry">How we built it</a></p>
+      <p class="small book-only">{foundry.note}</p>
+    </section>
+  )}
+
+  <section data-spread="hike" data-title="Hiking" class="book-only">
+    <h2>I hike.</h2>
+    <p class="lead">Keep scrolling and we’ll get to the top.</p>
+  </section>
+
+  <section data-spread="guitar" data-title="Guitar" class="book-only">
+    <h2>I play guitar.</h2>
+    <p class="lead">Pick a chord, or strum the strings yourself.</p>
+    <p class="chords">{['G', 'D', 'Em', 'C'].map((c) => <button data-chord={c} aria-pressed="false">{c}</button>)}</p>
+    <p class="small"><button class="mute" aria-pressed="false">Mute it</button></p>
+  </section>
+
+  <section data-spread="read" data-title="Reading" class="book-only">
+    <h2>I read. You’ve read this far, so I think we’d get along.</h2>
+    <p class="lead">Read it out one line at a time.</p>
+  </section>
+
+  <section data-spread="travel" data-title="Travel" class="book-only">
+    <h2>I travel.</h2>
+    <p class="lead">Get on. It’s three hops to the other side.</p>
+  </section>
+
+  <section id="contact" data-spread="contact" data-title="Say hi">
+    <h2>Say hi</h2>
+    <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+    <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy text for-hiring book-only" data-copy={note}>Copy a summary</button> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
+    <p class="small">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
+    <p class="small missed book-only">Tap one you missed to go back for it.</p>
+    <p class="small aside">{contact.aside} <button class="text other book-only">See that side</button></p>
+    <p class="small to-book"><a href="/">See the pop-up version</a></p>
+  </section>
+</div>
