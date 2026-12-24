@@ -7,7 +7,10 @@ import sans from '../../fonts/figtree-latin-wght-normal.woff2?url';
 import serif from '../../fonts/literata-latin-wght-normal.woff2?url';
 
 const { hero, leaseguard, foundry, contact } = home;
-const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45));
+// Eight of the 45, so the walk stays short.
+const fair = clauses.filter((c) => !c.problem).sort((a, b) => a.text.length - b.text.length), bad = (id: number) => clauses.find((c) => c.id === id);
+const lines = [bad(1), fair[0], bad(4), fair[1], fair[2], bad(2), fair[3], bad(5)];
+const roles = home.experience.items.filter((r) => r.start).toReversed().map(({ org, role, dates, detail }) => ({ org, role, dates, detail }));
 ---
 
 <!doctype html>
@@ -17,7 +20,7 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prototype 3: One Line</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#FFD21F" />
+    <meta name="theme-color" content="#FFB0C6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style is:inline set:html={`@font-face{font-family:Figtree;src:url(${sans}) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Literata;src:url(${serif}) format("woff2");font-weight:200 900;font-display:swap}`} />
     <script is:inline>document.documentElement.classList.add('walking');</script>
@@ -44,14 +47,17 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
           </section>
           <section class="cap" data-at="lease">
             <h2>{leaseguard.heading}</h2>
+            <p>I labelled all 45 clauses myself. Here are eight of them.</p>
             <p class="go"><a href="/work/leaseguard">How I built LeaseGuard</a></p>
           </section>
           <section class="cap" data-at="clause" aria-hidden="true"><p class="q"></p><p class="risk"></p></section>
           <section class="cap" data-at="gap">
             <h2>{foundry.heading}</h2>
             <p>{foundry.text}</p>
+            <p class="note">The drawing is an illustration, not the real tool.</p>
             <p class="go"><button class="button approve">Approve this match</button> <a href="/work/foundry">How we built it</a></p>
           </section>
+          <section class="cap" data-at="work"><h2></h2><p></p><p></p></section>
           <section class="cap" data-at="hike"><h2>I hike.</h2></section>
           <section class="cap" data-at="guitar"><h2>I play guitar.</h2></section>
           <section class="cap" data-at="read"><h2>I read.</h2></section>
@@ -64,6 +70,8 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
       </div>
     </main>
     <script is:inline type="application/json" id="clauses" set:html={JSON.stringify(lines)} />
+    <script is:inline type="application/json" id="roles" set:html={JSON.stringify(roles)} />
+    <noscript><section class="cap"><h2>Experience</h2>{roles.toReversed().map((r) => <p><b>{r.org}</b>, {r.role}. {r.dates}.</p>)}</section></noscript>
     <script>
       import '../../scripts/line.js';
     </script>
@@ -71,7 +79,7 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
 </html>
 
 <style is:global>
-  :root{--bg:#FFD21F;--ink:#16130C;--bad:#D92B1C}
+  :root{--bg:#FFB0C6;--ink:#16130C;--bad:#D01F12}
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--bg);-webkit-text-size-adjust:100%}
   body{font:500 1.125rem/1.45 Figtree,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
@@ -88,6 +96,7 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
   .go{margin-top:18px!important;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;font-weight:600}
   .button{font:inherit;font-weight:650;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;padding:14px 26px;border-radius:99px}
   .button:disabled{background:none;color:var(--ink);padding-inline:0;cursor:default}
+  .note{font-size:1rem;margin-top:8px!important}
   .hint{font-weight:500}
   .q{font:400 clamp(1.3rem,2.7vw,2.2rem)/1.32 Literata,Georgia,serif;max-width:29em;text-wrap:balance}
   .q mark{color:#fff;background:var(--bad);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -104,6 +113,6 @@ const lines = clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)
   .walking .cap.on :is(a,button){pointer-events:auto}
   .walking h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   @media (max-width:48em){.me{display:none}header{padding:14px 16px}header nav{width:100%;justify-content:space-between}body{font-size:1.0625rem}
-    .walking .cap.low{top:calc(62% + 24px)}.go{margin-top:12px!important}}
+    .walking .cap.low{top:calc(62% + 24px)}.walking .grip{top:calc(62% - 40px);height:72px}.go{margin-top:12px!important}}
   @media (prefers-reduced-motion:reduce){.walking .cap.on{transition:none}}
 </style>

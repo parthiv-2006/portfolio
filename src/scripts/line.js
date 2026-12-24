@@ -5,7 +5,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement, canvas = $('canvas'), ctx = canvas.getContext('2d'), grip = $('.grip'), approve = $('.approve');
-const clauses = JSON.parse($('#clauses').textContent);
+const clauses = JSON.parse($('#clauses').textContent), roles = JSON.parse($('#roles').textContent);
 const caps = Object.fromEntries([...document.querySelectorAll('.cap')].map((el) => [el.dataset.at, el]));
 
 // ---- the name, written without lifting the pen. Every letter stands on the same line.
@@ -44,7 +44,7 @@ const name = write('Parthiv Paul');
 
 // ---- the ground
 let W, H, base, size, world, nodes = [], path = [], small;
-const STEP = 12, EACH = 96;
+const STEP = 12, EACH = 190, POST = 230;
 const plan = () => {
   W = root.clientWidth;
   H = innerHeight;
@@ -56,14 +56,15 @@ const plan = () => {
   canvas.style.width = `${W}px`;
   canvas.style.height = `${H}px`;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  size = Math.min((W * (small ? 0.88 : 0.74)) / name.width, 2.1);
+  size = Math.min((W * (small ? 0.8 : 0.74)) / name.width, 2.1);
   const left = small ? W * 0.05 : clamp(W * 0.08, 20, 120), end = left + name.width * size;
-  world = { left, dot: left + name.dot * size, start: end + (small ? -6 : 26) };
+  world = { left, dot: left + name.dot * size, start: end + (small ? 14 : 26) };
   world.lease = Math.max(end + 180, W * 0.9);
   world.clauses = world.lease + 420;
   world.gap = world.clauses + clauses.length * EACH + 420;
   world.over = world.gap + (small ? 150 : 240);
-  world.hike = world.over + 420;
+  world.work = world.over + 420;
+  world.hike = world.work + roles.length * POST + 200;
   world.guitar = world.hike + 900;
   world.read = world.guitar + 900;
   world.travel = world.read + 800;
@@ -136,8 +137,14 @@ const kick = (at, power) => {
 
 const place = () => {
   const c = Math.floor((x - world.clauses) / EACH);
-  const at = x < world.lease - 40 ? 'name' : x < world.clauses ? 'lease' : c < clauses.length ? 'clause' : x < world.over + 160 ? 'gap' : x < world.hike + 760 ? 'hike' : x < world.guitar + 700 ? 'guitar' : x < world.read + 640 ? 'read' : x < world.travel + 620 ? 'travel' : 'end';
+  const at = x < world.lease - 40 ? 'name' : x < world.clauses ? 'lease' : c < clauses.length ? 'clause' : x < world.over + 220 ? 'gap' : x < world.work + roles.length * POST ? 'work' : x < world.hike + 760 ? 'hike' : x < world.guitar + 700 ? 'guitar' : x < world.read + 640 ? 'read' : x < world.travel + 620 ? 'travel' : 'end';
   for (const key in caps) caps[key].classList.toggle('on', key === at);
+  const n = clamp(Math.floor((x - world.work) / POST), 0, roles.length - 1);
+  if (at === 'work' && caps.work.dataset.n !== String(n)) {
+    const { org, role, dates, detail } = roles[n];
+    caps.work.dataset.n = n;
+    [org, `${role}. ${dates}.`, detail].forEach((words, i) => (caps.work.children[i].textContent = words));
+  }
   if (at === 'clause' && seen !== c) {
     seen = c;
     const { text, mark, score, problem, note } = clauses[c];
@@ -187,7 +194,7 @@ const draw = () => {
   // Problem clauses, in red.
   for (let i = 0; i < clauses.length; i++) {
     const from = world.clauses + i * EACH;
-    if (clauses[i].problem && from + EACH > a && from < b) trace(from + EACH * 0.3, from + EACH * 0.7, undefined, '#D92B1C');
+    if (clauses[i].problem && from + EACH > a && from < b) trace(from + EACH * 0.3, from + EACH * 0.7, undefined, '#D01F12');
   }
   // A founder and a mentor with nothing between them yet.
   if (b > world.gap - 60 && a < world.over + 60) {
@@ -207,7 +214,7 @@ const draw = () => {
       ctx.beginPath();
       ctx.arc(px - cam, py - r - 4, r, 0, 7);
       ctx.fill();
-      ctx.strokeStyle = '#FFD21F';
+      ctx.strokeStyle = '#FFB0C6';
       ctx.lineWidth = r * 0.15;
       ctx.beginPath();
       const cx = px - cam, cy = py - r - 4;
@@ -218,6 +225,22 @@ const draw = () => {
       joined ? ctx.moveTo(cx + r * 0.42, cy + r * 0.2) || ctx.arc(cx, cy + r * 0.12, r * 0.42, 0.2, Math.PI - 0.2) : (ctx.moveTo(cx - r * 0.34, cy + r * 0.34), ctx.lineTo(cx + r * 0.34, cy + r * 0.34));
       ctx.stroke();
     }
+  }
+  // A post for each role, oldest first. The one you are passing stands taller.
+  for (let i = 0; i < roles.length; i++) {
+    const px = world.work + (i + 0.5) * POST;
+    if (px < a - 60 || px > b + 60) continue;
+    const near = smooth(clamp(1 - Math.abs(x - px) / (POST * 0.75))), tall = (small ? 34 : 46) + near * (small ? 30 : 48), foot = base + bend(px), r = 7 + near * 9;
+    ctx.strokeStyle = ctx.fillStyle = ink;
+    ctx.lineWidth = small ? 4 : 5.5;
+    ctx.beginPath();
+    ctx.moveTo(px - cam, foot);
+    ctx.lineTo(px - cam, foot - tall);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(px - cam, foot - tall - r, r, 0, 7);
+    // Work that hasn't started yet is only an outline.
+    /Incoming/.test(roles[i].role) ? ctx.stroke() : ctx.fill();
   }
   // For a moment the one line is six.
   if (b > world.guitar && a < world.guitar + 700)
@@ -237,7 +260,6 @@ const walker = () => {
   if (t < WRITE * 0.62) return;
   const R = small ? 11 : 15, stand = R * 2.1;
   let wx = x, wy = base + ground(x) + bend(x) - stand, legs = 1;
-  if (joined && x > world.gap && x < world.over) wy = base + bend(x) - stand;
   // First it's the dot on the i. Then it hops down.
   const hop = clamp((t - WRITE - 0.35) / DROP);
   if (hop < 1) {
@@ -253,14 +275,16 @@ const walker = () => {
     }
   }
   const hopping = x > world.travel && x < world.travel + 560 ? Math.abs(Math.sin(((x - world.travel) / 140) * Math.PI)) * (small ? 60 : 96) : 0;
-  wy -= hopping;
-  const sx = wx - cam, bob = hopping ? 0 : Math.abs(Math.sin(stride)) * 3 * clamp(Math.abs(speed) / 60);
+  // Nobody has to approve anything to get past. Without a line to walk on, he jumps.
+  const jump = !joined && x > world.gap - 20 && x < world.over + 20 ? Math.sin(((x - world.gap + 20) / (world.over - world.gap + 40)) * Math.PI) * (small ? 80 : 120) : 0;
+  wy -= hopping + jump;
+  const sx = wx - cam, bob = hopping || jump ? 0 : Math.abs(Math.sin(stride)) * 3 * clamp(Math.abs(speed) / 60);
   ctx.strokeStyle = ink;
   ctx.lineWidth = small ? 3.5 : 4.5;
   if (legs > 0)
     for (const s of [0, Math.PI]) {
       const go = clamp(Math.abs(speed) / 60), swing = Math.sin(stride + s) * R * 0.95 * go + (s ? -1 : 1) * R * 0.32 * (1 - go), up = Math.max(0, Math.cos(stride + s)) * R * 0.55 * go;
-      const fx = sx + swing * face, fy = hopping ? wy + stand * 0.86 : base + ground(wx + swing * face) + bend(wx + swing * face) - up - 3;
+      const fx = sx + swing * face, fy = hopping || jump ? wy + stand * 0.86 : base + ground(wx + swing * face) + bend(wx + swing * face) - up - 3;
       ctx.beginPath();
       ctx.moveTo(sx, wy - bob + R * 0.6);
       ctx.quadraticCurveTo(sx + (swing * 0.5 + R * 0.42 * go) * face, mix(wy + R, fy, 0.5), mix(sx, fx, legs), mix(wy + R, fy, legs));
@@ -293,7 +317,6 @@ const step = (time) => {
     const slope = bend(x + 14) - bend(x - 14);
     if (Math.abs(slope) > 2.5) scrollBy(0, clamp(slope * 34 * dt, -16, 16));
   }
-  if (!joined && x > world.gap - 130) join();
   if (joined && bridge < 1) bridge += dt / 0.45;
   if (x > world.guitar + 200 && x < world.guitar + 560 && t - plucked > 2.2 && Math.abs(speed) > 20) {
     plucked = t;
