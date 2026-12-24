@@ -165,8 +165,9 @@ if (root.classList.contains('booked')) {
   let lean = 0;
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
-    // On a short phone the words need more of the screen, so the first and last pages move up.
-    const to = { tilt: s.tilt[n], y: s.y[n] - (small && s.i && H < 740 ? (cur ? 0.095 : 0.065) : 0), z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
+    // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
+    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, contact: 0.095 }[s.key] ?? 0);
+    const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
     cam.now = mix(small ? 6 : 14, cam.tilt, o);

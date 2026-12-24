@@ -313,3 +313,17 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .card .again{display:none}
   .card .q{font-size:1.0938rem}
 }
+
+/* A phone with the browser's own bars showing: less wall above the fold, so what's on it is smaller and lower. */
+@media (max-width:64em) and (max-height:46em){
+  .inside svg{width:38em;height:38em;bottom:12em}
+  .under p.high{font-size:14em;bottom:2.4em}
+  .under p.high.need-wall{bottom:1.3em}
+}
+@media (max-width:64em) and (max-height:37.5em){
+  .book{--w:min(88vw,47svh)}
+  .inside svg{width:32em;height:32em}
+  .booked .say{padding-top:8px}
+  .booked .say .go{margin-top:6px}
+  .booked [data-spread=contact] .angler{display:none}
+}
