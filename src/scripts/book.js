@@ -171,7 +171,8 @@ if (root.classList.contains('booked')) {
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
-    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
+    // On a tablet the big lines on the first and last pages need to clear the words.
+    const lift = !small ? 0 : H >= 740 ? (W > 700 && { name: 0.02, contact: 0.045 }[s.key]) || 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
     const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
@@ -885,7 +886,8 @@ if (root.classList.contains('booked')) {
     const [key, part] = printing;
     root.classList.add('booked');
     scroller.style.height = `${(SUM + 1) * 100}svh`;
-    for (const s of Object.values(spreads)) order.includes(s) ? say.append(s.say) : s.say.remove();
+    for (const s of Object.values(spreads)) s.say.remove();
+    for (const s of order) say.append(s.say);
     printing = null;
     go(key, part);
   });
@@ -943,10 +945,12 @@ if (root.classList.contains('booked')) {
     pose(0);
     opening = { phase: 'load' };
     Promise.race([Promise.allSettled([document.fonts.load('700 40px Figtree'), $('img', sticker).decode()]), new Promise((done) => setTimeout(done, 1500))]).then(() => {
-      // Someone who has already moved on doesn't need the opening.
-      if (where()[0]) {
+      // Someone who has already moved on doesn't need the opening. A menu link tapped before this script ran is still in the address.
+      const tapped = target(location.hash);
+      if (where()[0] || tapped) {
         opening = null;
         root.classList.remove('arriving');
+        if (tapped) go(tapped);
         return straightIn();
       }
       begin();
