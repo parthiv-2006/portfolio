@@ -442,7 +442,7 @@ const go = (next) => {
   mode = next;
   mouse = held = demo = null;
   if (grab && next !== 'hero') grab.hidden = true;
-  flight = { from, first, dark, t: first ? -0.5 : 0, time: next === 'end' || first ? 1.15 : 0.95 };
+  flight = { from, first, dark, t: first ? (window.portrait ? -0.25 : -0.5) : 0, time: next === 'end' || first ? 1.15 : 0.95 };
   disc.style.opacity = '';
   wake();
 };

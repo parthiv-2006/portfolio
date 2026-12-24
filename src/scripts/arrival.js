@@ -23,7 +23,7 @@ if (opening) {
   skip.className = 'skip-arrival';
   skip.textContent = 'Skip';
 
-  const GATHER = 1.7, HOLD = 0.75, SHRINK = 0.62, REST = 0.16, HOP = 0.5;
+  const GATHER = 1.25, HOLD = 0.6, SHRINK = 0.62, REST = 0.16, HOP = 0.5;
   let W, H, wide, place, crowd = [], t = 0, phase = 'gather', since = 0, last = 0, hurry = 1, held = 0, mouse = null, press = null;
 
   const measure = () => {
@@ -62,7 +62,7 @@ if (opening) {
           hx: x, hy: y, hr: weight * gap * 0.56,
           x: mix(x0, x1, Math.random()), y: mix(y0, y1, Math.random()), vx: 0, vy: 0,
           r0: big ? (6 + Math.random() * 17) * mix(0.72, 1, thin) : Math.random() * mix(1.3, 2.4, thin),
-          late: Math.random() * 0.45,
+          late: Math.random() * 0.32,
         });
       }
   };
@@ -76,7 +76,7 @@ if (opening) {
   const move = (dt) => {
     const reach = place.r * 0.34;
     for (const d of crowd) {
-      const go = clamp((t - d.late) / 0.9), pull = 4 + go * go * 74;
+      const go = clamp((t - d.late) / 0.62), pull = 4 + go * go * 74;
       const gx = place.x + d.hx * place.r, gy = place.y + d.hy * place.r;
       let ax = (gx - d.x) * pull * go, ay = (gy - d.y) * pull * go;
       // Before they settle they circle the place they are heading for.
@@ -106,7 +106,7 @@ if (opening) {
     ctx.fillStyle = ink;
     ctx.beginPath();
     for (const d of crowd) {
-      const go = clamp((t - d.late * 0.7) / 1.15), r = mix(d.r0, d.hr * place.r, go * go * (3 - 2 * go)) * grow;
+      const go = clamp((t - d.late * 0.7) / 0.85), r = mix(d.r0, d.hr * place.r, go * go * (3 - 2 * go)) * grow;
       if (r < 0.25) continue;
       const [x, y] = map ? map(d) : [d.x, d.y];
       ctx.moveTo(x + r, y);

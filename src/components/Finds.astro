@@ -3,9 +3,9 @@
 // lines this site already uses, and whatever a visitor finds stays drawn on the page (src/scripts/lens.js).
 const finds = [
   { id: 'travel', text: 'I travel.', at: '--x:46%;--y:13%', draw: 'M12 58Q60 -14 108 58', dots: [[12, 58], [108, 58]] },
-  { id: 'hike', text: 'I hike.', at: '--x:17%;--y:87%', draw: 'M2 60q5-7 10 0t10 0L40 34l9 9L70 12l14 21 7-6 12 33q4 6 8 0t7 0', dots: [[70, 5]] },
-  { id: 'guitar', text: 'I play guitar.', at: '--x:51%;--y:85%', draw: 'M4 12H116M4 23H116M4 34Q18 22 32 34T60 34T88 34T116 34M4 45H116M4 56H116M4 67H116', dots: [] },
-  { id: 'book', text: 'I read.', at: '--x:83%;--y:87%', draw: 'M60 18Q38 4 8 12V62Q38 54 60 68Q82 54 112 62V12Q82 4 60 18ZM60 18V68M20 25q5-5 10 0t10 0 8 1M20 37q5-5 10 0t10 0 8 1M20 49q5-5 10 0t10 0M72 26q5-5 10 0t10 0 8-1M72 38q5-5 10 0t10 0', dots: [] },
+  { id: 'hike', text: 'I hike.', at: '--x:17%;--b:34px', draw: 'M2 60q5-7 10 0t10 0L40 34l9 9L70 12l14 21 7-6 12 33q4 6 8 0t7 0', dots: [[70, 5]] },
+  { id: 'guitar', text: 'I play guitar.', at: '--x:51%;--b:52px', draw: 'M4 12H116M4 23H116M4 34Q18 22 32 34T60 34T88 34T116 34M4 45H116M4 56H116M4 67H116', dots: [] },
+  { id: 'book', text: 'I read.', at: '--x:83%;--b:34px', draw: 'M60 18Q38 4 8 12V62Q38 54 60 68Q82 54 112 62V12Q82 4 60 18ZM60 18V68M20 25q5-5 10 0t10 0 8 1M20 37q5-5 10 0t10 0 8 1M20 49q5-5 10 0t10 0M72 26q5-5 10 0t10 0 8-1M72 38q5-5 10 0t10 0', dots: [] },
 ];
 ---
 
@@ -27,6 +27,7 @@ const finds = [
 <style is:global>
   .finds{position:absolute;inset:0;pointer-events:none}
   .find{position:absolute;left:var(--x);top:var(--y);width:156px;translate:-50% -50%;text-align:center;font-size:1.125rem;font-weight:600;line-height:1.2;white-space:nowrap}
+  .find:not(.travel){top:auto;bottom:var(--b);translate:-50% 0}
   .find svg{width:100%;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
   .find circle{fill:var(--ink);stroke:none}
   .find .print-line{display:none}
@@ -44,10 +45,17 @@ const finds = [
     .find svg{stroke-width:4.4}
     .lens .find span{font-size:.55rem}
     .find.travel{--x:14%!important}.find.hike{--x:37.5%!important}.find.guitar{--x:62%!important}.find.book{--x:86%!important}
-    .find{top:auto;bottom:18px;translate:-50% 0}
+    .find,.find:not(.travel){top:auto;bottom:18px;translate:-50% 0}
     .has-finds .intro{padding-bottom:124px}
   }
- .has-finds .intro{min-height:calc(100svh - 84px)}
+ .has-finds .intro{min-height:calc(100svh - 84px);padding-bottom:196px}
+  @media (min-width:50.01em) and (max-height:800px){
+    .has-finds .intro{padding-bottom:132px}
+    .has-finds .intro img{width:88px;height:88px}
+    .has-finds .intro h1{font-size:min(8.6vw,8rem);margin-top:12px}
+    .has-finds .goal{margin-top:12px}.has-finds .intro .links{margin-top:16px}
+    .find{width:104px;font-size:1rem}.find:not(.travel){bottom:14px}
+  }
   @media (max-width:43.75em){.has-finds .intro{min-height:calc(100svh - 72px)}}
   .grab{position:absolute;left:0;top:0;z-index:7;width:0;height:0;padding:0;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
   .grab:active{cursor:grabbing}

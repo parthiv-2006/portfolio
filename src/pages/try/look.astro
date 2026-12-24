@@ -14,7 +14,7 @@ const dots = (await portrait(ACROSS)).dots.map(({ weight }) => String.fromCharCo
   <Home><Finds slot="hero" /></Home>
   <script is:inline define:vars={{ dots, FACE, ACROSS }}>
     document.body.classList.add('has-finds');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < 40 && !location.hash) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < 40 && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
       document.documentElement.classList.add('arriving');
       document.querySelector('.i').classList.add('gone');
       window.arrival = new Promise((done) => (window.portrait = { dots, FACE, ACROSS, done }));
