@@ -33,6 +33,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .booked .about span.book-only{display:inline}
 .booked .flat-only,.booked .flat-photo{display:none}
 .book{--w:min(58vw,92svh,1000px);--d:72em;--near:calc(var(--d)*.055);position:absolute;left:61%;top:50%;width:100em;height:var(--d);margin:calc(var(--d)/-2) 0 0 -50em;font-size:calc(var(--w)/100);color:var(--ink);transform-style:preserve-3d;transform:translate3d(0,-3svh,-260px) rotateX(14deg)}
+.booked .break{flex-basis:100%}
 .book{overflow-wrap:normal}
 .book svg{max-width:none}
 .page,.face,.board{position:absolute;inset:0}
@@ -300,6 +301,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .booked .go a:not(.button){font-size:.9375rem}
   /* The button gets a row to itself, so the links after it stay together. */
   .booked [data-spread=contact] .go .button{flex:1 0 50%;margin:0 25%}
+  .booked .break{display:none}
   .booked .say [data-spread=contact] .go{column-gap:12px}
   .booked .roles h3{font-size:1.1875rem}
   .booked .chords{justify-content:center;margin-top:10px}

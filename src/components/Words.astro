@@ -94,7 +94,7 @@ const note = [...summary, '', `Resume: ${new URL(contact.resume, Astro.site)}`, 
   <section id="contact" data-spread="contact" data-title="Say hi">
     <h2>Say hi</h2>
     <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-    <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy text for-hiring book-only" data-copy={note}>Copy a summary</button> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
+    <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy text for-hiring book-only" data-copy={note}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
     <p class="small angler">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
     <p class="small missed book-only">Tap one you missed to go back for it.</p>
     <p class="small aside">{contact.aside} <button class="text other book-only">See that side</button></p>
