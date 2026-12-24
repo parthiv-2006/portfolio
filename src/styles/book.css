@@ -257,7 +257,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .under p.need-wall:not(.high){font-size:12.6em}
   .under p.high{bottom:3em}
   .under p.side{font-size:9.4em;bottom:.8em;left:.12em}.under p.right{left:auto;right:.12em}
-  .under p.say-wall{font-size:23em;left:.3em}
+  .under p.say-wall{font-size:23em;left:.3em;padding-bottom:.02em}
   .ask{font-size:10.5em}
   [data-leaf=contact] .ask{font-size:8.6em}
   .outfit{width:43em;height:34em;bottom:calc(var(--d)*.34)}
