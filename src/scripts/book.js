@@ -167,13 +167,19 @@ if (root.classList.contains('booked')) {
   const open = () => clamp(lid.angle / 97);
   // A mouse turns the book a little on the table, so the paper shows its depth.
   const cam = { tilt: 0, y: 0, z: 0, yaw: 0, set: false };
-  let lean = 0;
+  let lean = 0, top = 0;
+  // The first and last pages have a big line along the bottom, and on a phone or tablet the words sit right under it. This is the lowest the book can go
+  // before they cover it: the same sum the browser does to draw the line, run backwards. The numbers match .scene and .ask in book.css.
+  const clear = (s, { tilt, z }) => {
+    const tall = stage.offsetHeight - 210, eye = tall * 0.2, line = (D / 2 - 0.55 * (s.key === 'name' ? 10.5 : 8.6)) * em, near = z + line * Math.sin(tilt * rad);
+    return (eye + (top - 8 - eye) * (1 - near / 1100) - tall / 2 - line * Math.cos(tilt * rad)) / H;
+  };
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
-    // On a tablet the big lines on the first and last pages need to clear the words.
-    const lift = !small ? 0 : H >= 740 ? (W > 700 && { name: 0.02, contact: 0.045 }[s.key]) || 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
+    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
     const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
+    if (small && s.i) to.y = Math.min(to.y, clear(s, to));
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
     cam.now = mix(small ? 6 : 14, cam.tilt, o);
@@ -362,6 +368,7 @@ if (root.classList.contains('booked')) {
   const fit = () => {
     say.classList.remove('tall');
     say.classList.toggle('tall', say.getBoundingClientRect().top < 56);
+    top = say.getBoundingClientRect().top;
   };
   const arriveOn = (s) => {
     if (s.key === 'leaseguard' && who === 'hiring') raise(100);
