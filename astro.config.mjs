@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://www.parthivpaul.me',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/try') })],
+  integrations: [sitemap()],
 });

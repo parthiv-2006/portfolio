@@ -1,8 +1,10 @@
 # parthivpaul.me
 
-My portfolio: who I am, two case studies and my experience. Live at [parthivpaul.me](https://www.parthivpaul.me).
+My portfolio, as a pop-up book. Live at [parthivpaul.me](https://www.parthivpaul.me).
 
-It is a static [Astro](https://astro.build) site with plain CSS, hosted on Vercel. Every page works without JavaScript. The only scripts are Vercel Web Analytics and a few lines in `src/layouts/Base.astro` that play each figure once when it scrolls into view.
+One thread runs through the book and a dot walks along it. You can say who's reading: someone hiring gets my experience first and a page that answers "What do you need?", and someone just looking gets a hike, a guitar that plays and seven things to catch.
+
+It is a static [Astro](https://astro.build) site with plain CSS and JavaScript, no animation libraries, hosted on Vercel. The book is optional. Every page works without JavaScript, and with reduced motion or [`?plain`](https://www.parthivpaul.me/?plain) the home page is an ordinary page.
 
 ## Run it
 
@@ -23,9 +25,10 @@ npm run preview  # serves dist/ locally
 |---|---|
 | Home page text | `src/data/home.json` |
 | Case studies | `src/content/work/*.md` |
-| The 45 test clauses in the chart | `src/data/clauses.json` |
-| Chart, clause pair and Foundry drawing | `src/components/` |
-| Colours, type, spacing and motion | `src/styles/global.css` |
+| The 45 test clauses | `src/data/clauses.json` |
+| The pages of the book | `src/components/Scene.astro` and `Words.astro` |
+| How the book moves | `src/scripts/book.js` |
+| Colours and type | `src/styles/global.css` and `book.css` |
 | Resume | `public/parthiv-paul-resume.pdf` |
 
 Set `published: false` in a case study to remove its page, its home page section, its sitemap entry and every link to it.
