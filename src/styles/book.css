@@ -189,8 +189,8 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .booked:is([data-who=hiring],.all) .missed{display:none}
 
 /* things to catch, on sticks */
-.thing{width:10em;height:0;bottom:calc(var(--near) + .4em)}
-.layer.thing svg{position:absolute;left:1em;bottom:calc(var(--h) - 4em);width:8em;height:8em;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.thing{pointer-events:none;width:10em;height:0;bottom:calc(var(--near) + .4em)}
+.layer.thing svg{position:absolute;left:1em;bottom:calc(var(--h) - 4em);width:8em;height:8em;pointer-events:auto;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
 .thing::before{content:"";position:absolute;left:4.8em;bottom:0;width:.4em;height:calc(var(--h) - 1em);background:var(--ink)}
 .thing svg:hover{transform:rotate(9deg) scale(1.12)}
 .thing.caught{visibility:hidden}
