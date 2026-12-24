@@ -49,6 +49,8 @@ svg>circle{fill:var(--ink)}
 .stroll{position:fixed;z-index:8;left:0;right:0;bottom:0;height:5px;background:var(--ink);pointer-events:none}
 .stroll svg{position:absolute;left:0;bottom:3px;width:58px;overflow:visible}
 .stroll circle{stroke:var(--white);stroke-width:1.4}
+/* The missing page is too short to walk along. */
+main:has(.missing)~.stroll{display:none}
 .wrap{padding-inline:var(--side);max-width:calc(1180px + 2*var(--side));margin-inline:auto}
 .cs-head{padding-block:clamp(56px,8vw,104px) clamp(48px,6vw,84px)}
 .cs-head h1{font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.045em;font-weight:800;max-width:13em}
