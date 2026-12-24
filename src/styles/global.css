@@ -38,7 +38,7 @@ q,.q{font:400 1.1875rem/1.4 var(--lease);quotes:none}
 header{position:relative;z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
 header a{text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
-header nav{display:flex;gap:clamp(12px,2vw,28px);margin-left:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,28px);margin-left:auto}
 
 /* the dot, wherever it turns up */
 svg>circle{fill:var(--ink)}
@@ -141,11 +141,11 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
 }
 @media (max-width:23.4em){
   header{font-size:.875rem;padding-inline:14px}
-  header nav{gap:clamp(5px,2.4vw,12px)}
+  header nav{column-gap:clamp(5px,2.4vw,12px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  header,footer,.stroll,.nextcase{display:none}
+  header,footer,.stroll,.nextcase,.pages,.skip,.crowd{display:none!important}
   html,body,.green,.pink,.blue{background:none!important;color:#000!important}
   .line::before,.line::after,mark,.row .who{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
