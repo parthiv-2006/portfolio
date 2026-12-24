@@ -83,8 +83,9 @@ if (root.classList.contains('booked')) {
   };
   const asked = new URLSearchParams(location.search).get('for'), arriving = root.classList.contains('arriving');
   // The outfit lasts for the visit, so coming back from a project page or reloading finds the book as you left it. A fresh opening starts undressed.
-  const again = !arriving && ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
-  const place = again ? (keep.get('place') ?? '').split(' ') : [];
+  const left = history.state?.page, again = !arriving && (!!left || ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type));
+  let place = again ? (keep.get('place') ?? '').split(' ') : [];
+  if (left && place[0] !== left) place = [left];
   let who = arriving ? null : (again && keep.get('outfit')) || asked || keep.get('outfit'), order = [];
   if (!routes[who] || who === 'nobody') who = null;
   keep.set('outfit', who ?? '');
@@ -353,6 +354,8 @@ if (root.classList.contains('booked')) {
     for (const s of Object.values(spreads)) s.say.classList.toggle('on', s === order[cur]);
     order.forEach((s, i) => (i === cur ? s.link.setAttribute('aria-current', 'page') : s.link.removeAttribute('aria-current')));
     fit();
+    // The page goes in the browser's history too, so Back finds it even where the browser doesn't say it was Back.
+    try { history.replaceState({ page: order[cur].key }, ''); } catch {}
   };
   // With very large text the words can outgrow the space beside the book. Then they scroll.
   const fit = () => {
@@ -864,6 +867,11 @@ if (root.classList.contains('booked')) {
   });
   // Coming back finds the same page. The browser's own memory of the scroll can't, because it doesn't know the route.
   addEventListener('pagehide', () => keep.set('place', `${order[cur].key} ${along.toFixed(3)}`));
+  // Safari keeps the whole page in memory for Back, but not how far down it was.
+  addEventListener('pageshow', (e) => {
+    const [key, part] = (keep.get('place') ?? '').split(' ');
+    if (e.persisted && target(key)) go(key, Number(part));
+  });
   // On paper it's the plain page, with every part of it.
   let printing = null;
   addEventListener('beforeprint', () => {
