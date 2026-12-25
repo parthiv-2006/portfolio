@@ -37,14 +37,14 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
     });
   };
   // Something new to jump, far enough away that there's room to land. Sometimes there are buttons over it.
-  const fresh = (t) => {
+  const fresh = (t, x = farthest() + speed * 0.74 + 22 + Math.random() * 30) => {
     const pick = KINDS.filter((k) => k.from <= stitches()), kind = pick[Math.floor(Math.random() * pick.length)];
-    t.x = farthest() + speed * 0.74 + 22 + Math.random() * 30;
+    t.x = x;
     t.kind = kind;
     t.use.setAttribute('href', `#${kind.id}`);
     t.el.classList.remove('hit');
-    if (Math.random() < 0.7) {
-      const spare = buttons.filter((b) => b.x < -10 || b.x > 190).slice(0, 3), arc = Math.random() < 0.65, big = view().small ? 1.3 : 1;
+    if (Math.random() < 0.6) {
+      const spare = buttons.filter((b) => b.x < -10).slice(0, 3), arc = Math.random() < 0.65, big = view().small ? 1.3 : 1;
       spare.forEach((b, i) => {
         b.x = t.x + (arc ? (i - 1) * 7 : -speed * 0.36 - 11 + i * 6);
         b.h = (arc ? kind.tall + (i === 1 ? 7 : 4) : 5) * big;
@@ -59,7 +59,7 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
     tip = -10;
     chase = REST;
     for (const x of [...things, ...buttons]) x.x = -200;
-    things.forEach((t, i) => (i ? fresh(t) : (fresh(t), (t.x = 112))));
+    things.forEach((t, i) => fresh(t, i ? undefined : 112));
     start.textContent = 'Jump';
     told.textContent = ask;
     score.textContent = 0;
@@ -81,7 +81,8 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
     bite = 0;
     stumble();
   };
-  start.addEventListener('click', () => on || begin());
+  // Someone still tapping to jump when they're caught gets to read their score first.
+  start.addEventListener('click', () => on || over > 0.4 || begin());
 
   return {
     on: () => on,
@@ -118,7 +119,7 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
         }
       }
       for (const b of buttons) {
-        if (b.x > -16 && b.x < 190) b.x -= by;
+        if (b.x > -16) b.x -= by;
         if (b.x > -16 && !b.el.classList.contains('hit') && Math.abs(b.x - dot.x) < 3.4 * big + dot.wide * 0.3 && Math.abs(b.h - dot.h - dot.wide * 0.9) < 3 * big + dot.wide * 0.5) {
           b.el.classList.add('hit');
           got++;
@@ -142,7 +143,8 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
       over = 0;
       tip = -40;
       gone = 0;
-      for (const x of [...things, ...buttons]) x.x = 200;
+      for (const t of things) t.x = 200;
+      for (const b of buttons) b.x = -200;
       place();
     },
   };
