@@ -5,7 +5,7 @@ const FOLDS = 3;
 export const foldUp = ({ $, page, wall, done, jump }) => {
   const strip = $('.strip', wall), flap = $('.turnover', strip), hint = $('span', flap), button = $('[data-fold]', page.say);
   const first = hint.textContent;
-  let n = 0, busy = false;
+  let n = 0, busy = false, more = false;
   const draw = () => {
     strip.style.width = `calc(var(--wide) / ${2 ** n})`;
     strip.classList.toggle('folded-over', n > 0);
@@ -14,7 +14,8 @@ export const foldUp = ({ $, page, wall, done, jump }) => {
     button.textContent = n === FOLDS ? 'Under 20 minutes. Unfold it' : n ? 'Fold it again' : 'Fold up the two hours';
   };
   const fold = async () => {
-    if (busy) return;
+    // A quick second tap waits for the first fold.
+    if (busy) return (more = true);
     if (n === FOLDS) return (n = 0), draw();
     busy = true;
     strip.classList.add('busy');
@@ -31,10 +32,15 @@ export const foldUp = ({ $, page, wall, done, jump }) => {
     for (const m of moves) m.cancel();
     strip.classList.remove('busy');
     busy = false;
+    const next = more;
+    more = false;
     if (n === FOLDS) done();
+    else if (next) fold();
   };
   for (const el of [strip, button]) el.addEventListener('click', fold);
   button.addEventListener('focus', () => strip.classList.toggle('focus', button.matches(':focus-visible')));
   button.addEventListener('blur', () => strip.classList.remove('focus'));
   draw();
+
+  return { leave: () => (more = false) };
 };

@@ -735,9 +735,9 @@ if (root.classList.contains('booked')) {
     },
   });
   const liner = spreads.line && drawLine({ $, $$, page: spreads.line, clauses, wake, kick });
-  foldUp({ $, page: spreads.plan, wall: spreads.plan.wall, jump, done: () => burst(60) });
+  const strip = foldUp({ $, page: spreads.plan, wall: spreads.plan.wall, jump, done: () => order[cur] === spreads.plan && burst(60) });
   const echo = copycat({ $, page: spreads.guitar, press: finger, toss: burst });
-  const games = [planner, race, echo, liner].filter(Boolean);
+  const games = [planner, race, echo, liner, strip].filter(Boolean);
   const middle = (el) => {
     const r = el.getBoundingClientRect();
     return [r.left + r.width / 2, r.top + r.height / 2];
