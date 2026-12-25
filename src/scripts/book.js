@@ -832,7 +832,7 @@ if (root.classList.contains('booked')) {
     for (const el of outfits) el.classList.toggle('worn', el.dataset.who === who);
     for (const el of looks) el.dataset.view === who ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
     turner.textContent = shut ? 'Open the book' : 'Turn the page';
-    hello.textContent = who === 'hiring' ? 'Good to meet you. My work comes first.' : who ? 'Make yourself at home. There are seven things to catch on the way.' : unsure;
+    hello.textContent = shut ? 'Or pick up the cover and lift it.' : who === 'hiring' ? 'Good to meet you. My work comes first.' : who ? 'Make yourself at home. There are seven things to catch on the way.' : unsure;
     count();
   };
   const pick = (next) => {
