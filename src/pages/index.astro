@@ -49,7 +49,8 @@ const schema = {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       // The book needs some height, so a phone on its side gets the plain page. Turning it back brings the book back.
       const low = matchMedia('(max-height: 479px)');
-      low.addEventListener('change', () => matchMedia('print').matches || location.reload());
+      // A keyboard can make the page this short too, so it waits while someone's typing, and only reloads if the page really is the wrong one.
+      low.addEventListener('change', () => matchMedia('print').matches || document.querySelector('.letter[open]') || low.matches !== root.classList.contains('booked') || location.reload());
       if (low.matches) return;
       root.classList.add('booked');
       // The book finds its own place again. The browser's guess is made before the pages are in order.
