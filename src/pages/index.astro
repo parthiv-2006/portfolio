@@ -48,9 +48,9 @@ const schema = {
       if (plain) return root.classList.add('plain');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       // The book needs some height, so a phone on its side gets the plain page. Turning it back brings the book back.
-      const low = matchMedia('(max-height: 479px)');
+      const low = matchMedia('(max-height: 479px)'), began = low.matches;
       // A keyboard can make the page this short too, so it waits while someone's typing, and only reloads if the page really is the wrong one.
-      const check = () => matchMedia('print').matches || document.querySelector('.letter[open]') || low.matches !== root.classList.contains('booked') || location.reload();
+      const check = () => matchMedia('print').matches || document.querySelector('.letter[open]') || low.matches === began || location.reload();
       low.addEventListener('change', check);
       // The phone may have been turned while a letter was open. The keyboard needs a moment to go first.
       document.addEventListener('close', () => setTimeout(check, 800), true);
