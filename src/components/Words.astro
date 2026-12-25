@@ -29,7 +29,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <h1>Parthiv Paul</h1>
     <p class="lead">{hero.goal}</p>
     <p class="small">{hero.about}</p>
-    <p class="go"><button class="button turn book-only">Open the book</button> <a class="flat-button" href={contact.resume}>See my resume</a> <a class="flat-only" href={`mailto:${contact.email}`}>Email me</a></p>
+    <p class="go"><button class="button turn book-only">Open the book</button> <a class="flat-button" href={contact.resume}>See my resume</a> <a class="flat-only" href={`mailto:${contact.email}`} data-letter="">Email me</a></p>
     <p class="quick book-only"><a href="/?plain">Skip the book, read the plain version</a></p>
     <div class="choose book-only">
       <p class="small">Who’s reading? Pick an outfit on the book.</p>
@@ -161,7 +161,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <h2>{hobbies.read.wall}</h2>
     <p class="lead">{hobbies.read.lead}</p>
     <p class="sr">{hobbies.read.panels.join(' ')}</p>
-    <p class="go"><a class="button arc" href={`mailto:${contact.email}?subject=${encodeURIComponent('My favourite One Piece arc')}`}>{hobbies.read.ask}</a></p>
+    <p class="go"><a class="button arc" href={`mailto:${contact.email}?subject=${encodeURIComponent('My favourite One Piece arc')}`} data-letter="My favourite One Piece arc is ">{hobbies.read.ask}</a></p>
   </section>
 
   <section data-spread="travel" data-title="Travel" class="book-only">
@@ -174,8 +174,8 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
   <section id="contact" data-spread="contact" data-title="Say hi">
     <h2>Say hi</h2>
     <p class="small list for-hiring book-only" hidden></p>
-    <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-    <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy takeaway text for-hiring book-only" data-copy={[...summary, ...foot].join('\n')} data-head={summary.join('\n')} data-foot={foot.join('\n')}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
+    <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a> <button class="copy text book-only" data-copy={contact.email} aria-label="Copy my email">Copy</button></p>
+    <p class="go"><a class="button" href={`mailto:${contact.email}`} data-letter="">Write to me</a> <button class="copy takeaway text for-hiring book-only" data-copy={[...summary, ...foot].join('\n')} data-head={summary.join('\n')} data-foot={foot.join('\n')}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
     <p class="small angler">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
     <p class="small missed book-only">Missed one? Tap it to go back.</p>
     <p class="small aside">{contact.aside} <span class="playable">There’s also <a href="/?for=looking#run">a game with scissors</a>.</span></p>

@@ -522,7 +522,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .file .answers button:hover{background:var(--ink);color:var(--white)}
 .file .answers button:disabled{color:#6F6F76;background:none;cursor:default}
 .booked .about,.booked h2+p{margin:0}
-.booked .mail{font-size:clamp(1.05rem,1.45vw,1.35rem);overflow-wrap:anywhere}
+.booked .mail{font-size:clamp(1.05rem,1.3vw,1.25rem);overflow-wrap:anywhere}
+.booked .mail .copy{margin-left:6px;font-size:1rem;letter-spacing:0}
 .booked .say .approve[aria-disabled=true]{background:none;color:inherit;padding-inline:0;cursor:default;transform:none}
 .booked[data-who=hiring] .hint,.catching .hint{display:none}
 .booked .chords{display:flex;gap:8px;margin-top:16px}
@@ -668,7 +669,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 
 /* On a phone the button gets a row to itself, so the links after it stay together. */
 @media (max-width:35em){
-  .booked [data-spread=contact] .go .button{flex:1 0 auto;margin:0 22%}
+  .booked [data-spread=contact] .go .button{flex:1 0 auto;margin:0 22%;text-align:center}
 }
 
 /* A phone with the browser's own bars showing: less wall above the fold, so what's on it is smaller and lower. */

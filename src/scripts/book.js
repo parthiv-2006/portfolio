@@ -363,7 +363,7 @@ if (root.classList.contains('booked')) {
   };
   const drawDot = () => {
     // It faces the camera, so it leans back from its feet. The feet are what stand on the thread.
-    const s = pos.size, reach = (BALL + LEG * pos.legs) * s, page = order[cur], riding = page.key === 'travel' && (!hop || hop.ride);
+    const s = pos.size, reach = (BALL + LEG * pos.legs) * s, page = order[cur], riding = page.key === 'travel' ? !hop || hop.ride : !!hop?.ride;
     const slope = riding && !hop ? Math.atan2(page.ground(pos.x + 0.6) - page.ground(pos.x - 0.6), 1.2) / rad : 0;
     put(dot, `translate3d(${(pos.x - 50).toFixed(2)}em,${(pos.d - reach * Math.cos(cam.now * rad)).toFixed(2)}em,${(pos.h + reach * Math.sin(cam.now * rad)).toFixed(2)}em) rotateZ(${(-cam.yaw).toFixed(2)}deg) rotateX(${(-cam.now).toFixed(2)}deg) rotateZ(${(slope * 0.7 - 360 * (fly.spin ?? 0) ** 2).toFixed(1)}deg) scale(${(s * facing).toFixed(3)},${s.toFixed(3)})`);
     dot.classList.toggle('alive', pos.legs > 0.5 || riding || (page.key === 'contact' && !hop) || (page.key === 'name' && !!who && !opening));
@@ -817,6 +817,15 @@ if (root.classList.contains('booked')) {
   };
 
   // ---- the last page
+  // A letter's been sent. The dot flies it out of the book, and comes back in on the other side.
+  document.addEventListener('letter', () => {
+    if (opening || order[cur].key !== 'contact') return;
+    facing = 1;
+    leap({ ride: true, long: 1.15, high: -9, to: { x: small ? 175 : 190, h: 74, size: big() }, land: () => {
+      Object.assign(pos, { x: small ? -75 : -90, h: 62 });
+      leap({ ride: true, long: 1.25, high: 10, land: () => burst(90) });
+    } });
+  });
   for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.takeaway' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
   for (const b of $$('.copy')) {
     const label = b.textContent;
