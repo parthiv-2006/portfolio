@@ -1187,7 +1187,7 @@ if (root.classList.contains('booked')) {
     return order.some((s) => s.key === key) && key;
   };
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="#"]'), key = link && link.pathname === location.pathname && target(link.hash);
+    const link = e.target.closest('a[href*="#"]'), key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);
     if (!key) return;
     e.preventDefault();
     opening ? enter(key) : go(key);
