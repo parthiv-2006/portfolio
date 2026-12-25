@@ -471,6 +471,7 @@ if (root.classList.contains('booked')) {
   // A new outfit puts the pages in another order. The page you're on stays put, unless the new order leaves it out.
   const change = (next) => {
     for (const game of games) game.leave();
+    for (const el of $$('.now')) el.classList.remove('now');
     wear(next);
     const old = order[cur].key, had = document.activeElement;
     route();
@@ -1202,9 +1203,10 @@ if (root.classList.contains('booked')) {
   });
   // Arrow keys turn pages, the way they would in a slideshow.
   addEventListener('keydown', (e) => {
-    if (race.on() && [' ', 'ArrowUp'].includes(e.key)) {
+    // Space scrolls the page too, so it's held back until the score has been read.
+    if ((race.on() || race.ending()) && [' ', 'ArrowUp'].includes(e.key)) {
       e.preventDefault();
-      return e.repeat || jump();
+      return e.repeat || race.ending() || jump();
     }
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (files.open()) return by && files.turn(by);

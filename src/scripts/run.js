@@ -86,6 +86,8 @@ export const runner = ({ $, $$, page, view, wake, stumble, trip, best }) => {
 
   return {
     on: () => on,
+    // Just caught, with the score still to be read.
+    ending: () => over > 0.4,
     speed: () => (on ? speed * slow : 0),
     x: DOT,
     // The part of the thread that's been cut: everything behind the scissors, then a gap where they caught the dot.
