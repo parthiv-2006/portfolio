@@ -209,6 +209,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 /* Only where the book can open. */
 .playable{display:none}
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:480px){.playable{display:inline}}
+@media (max-width:64em) and (max-height:48em){.booked .aside .playable{display:none}}
 
 /* founders and mentors */
 .sheet{position:absolute;left:4em;right:4em;top:3em;bottom:24%;background:repeating-linear-gradient(#0000 0 calc(var(--d)*.105 - .25em),#DCD8CE calc(var(--d)*.105 - .25em) calc(var(--d)*.105)),repeating-linear-gradient(90deg,#0000 0 11.25em,#DCD8CE 11.25em 11.5em) var(--white);display:flex;justify-content:space-between;padding:.6em 3em}

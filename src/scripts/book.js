@@ -753,7 +753,7 @@ if (root.classList.contains('booked')) {
   };
   for (const el of [dusk, $('.sun'), $('.moon')]) el.addEventListener('click', night);
 
-  // Three places to stop on the way across.
+  // Four places to stop on the way across.
   const places = $$('.place').sort((a, b) => a.dataset.place - b.dataset.place), been = new Set();
   const visit = (i) => {
     if (hop || was >= 0) return;
@@ -762,8 +762,8 @@ if (root.classList.contains('booked')) {
     leap({ ride: true, long: 0.95, high: 12, to: { x, d: d + 2, h: parseFloat(el.style.height) * 0.72 }, land: () => {
       been.add(i);
       el.classList.add('been');
-      told.textContent = `${el.textContent.trim()}, for ${stops[i].dataset.food}. ${['', 'Two', 'One'][been.size] ? `${['', 'Two', 'One'][been.size]} more to go.` : 'That’s the whole list.'}`;
-      if (been.size === 3 && !el.parentElement.classList.contains('toured')) el.parentElement.classList.add('toured'), burst(60);
+      told.textContent = `${el.textContent.trim()}, ${stops[i].dataset.food}. ${been.size < 4 ? `${['', 'Three', 'Two', 'One'][been.size]} more to go.` : 'That’s the whole list.'}`;
+      if (been.size === 4 && !el.parentElement.classList.contains('toured')) el.parentElement.classList.add('toured'), burst(60);
       const after = home();
       facing = after.x < pos.x ? -1 : 1;
       leap({ ride: true, long: 0.95, high: 10, land: () => (facing = 1) });

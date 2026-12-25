@@ -260,7 +260,7 @@
     "linkedin": "https://www.linkedin.com/in/parthiv-paul",
     "github": "https://github.com/parthiv-2006",
     "resume": "/parthiv-paul-resume.pdf",
-    "aside": "Outside of work I hike, travel, and play acoustic guitar, which I taught myself. I read fantasy, sci-fi and manga, so if you like One Piece, please bring it up."
+    "aside": "Outside of work I hike, travel, and play acoustic guitar, which I taught myself. I’m going to Japan soon. I read fantasy, sci-fi and manga, so if you like One Piece, please bring it up."
   },
   "needs": {
     "heading": "What are you looking for?",
@@ -353,20 +353,24 @@
     },
     "travel": {
       "wall": "I plan trips around food.",
-      "lead": "I usually go with family or friends, and I do the planning.",
+      "lead": "I usually go with family or friends, and I do the planning. Japan is next.",
       "ask": "Get on, or tap a place and we’ll stop for a bite.",
       "places": [
         [
           "Switzerland",
-          "the cheese"
+          "for the cheese"
         ],
         [
           "Italy",
-          "the pizza"
+          "for the pizza"
         ],
         [
           "France",
-          "the bread"
+          "for the bread"
+        ],
+        [
+          "Japan",
+          "and I’m going soon"
         ]
       ]
     }
