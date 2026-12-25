@@ -547,7 +547,7 @@ if (root.classList.contains('booked')) {
   listed();
 
   // ---- the lease
-  const tabs = $$('.tab'), card = $('.card'), about = $('.about');
+  const tabs = $$('.tab'), card = $('.card'), about = card?.parentElement.querySelector('.about');
   let game = null;
   const raise = (x) => {
     for (const el of tabs) if (!el.classList.contains('up') && el.dataset.x < x) el.classList.add('up');
@@ -570,7 +570,10 @@ if (root.classList.contains('booked')) {
     mark(null);
   }
   for (const el of tabs)
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      // A finger on the dot can land on the tab behind it.
+      const [x, y] = middle($('.dot circle'));
+      if (e.detail && Math.hypot(e.clientX - x, e.clientY - y) < (small ? 20 : 12)) return jump();
       if (game) return;
       const c = clauses.find(({ id }) => id === Number(el.dataset.id));
       if (el.classList.contains('on')) return close();
@@ -800,7 +803,7 @@ if (root.classList.contains('booked')) {
   };
 
   // ---- the last page
-  for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.for-hiring' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
+  for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.takeaway' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
   for (const b of $$('.copy')) {
     const label = b.textContent;
     b.addEventListener('click', async () => {
