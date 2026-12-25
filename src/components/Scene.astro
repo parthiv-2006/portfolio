@@ -7,7 +7,7 @@ import { portrait } from '../data/face';
 
 interface Props { photo: string }
 const { photo } = Astro.props;
-const { leaseguard, foundry, experience, plan, first, needs } = home;
+const { leaseguard, foundry, experience, plan, first, needs, hobbies } = home;
 // The drawer. The three earliest jobs share a folder.
 const files = [...experience.items.filter((r) => r.group !== 'before'), { org: 'Before that', big: 'Three earlier roles' }];
 
@@ -51,7 +51,6 @@ const across = (p: { at: number; to: number }) => {
   const a = (1 - p.at) * 100, b = (1 - pairs[p.to].at) * 100;
   return `M22 ${a.toFixed(1)}C48 ${a.toFixed(1)} 52 ${b.toFixed(1)} 78 ${b.toFixed(1)}`;
 };
-const lines = [['You’ve', 'read'], ['this', 'far,', 'so'], ['I', 'think', 'we’d'], ['get', 'along.']];
 const things = ['key', 'leaf', 'mug', 'pick', 'clip', 'bookmark', 'stamp'];
 const strings = [0, 1, 2, 3, 4, 5];
 ---
@@ -104,7 +103,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="page leaf" data-leaf="experience">
       <div class="face ground pink"></div>
       {files.map((r, i) => (
-        <div class:list={['layer folder', papers[i], `pos${i % 3}`]} style={`--at:${(0.87 - i * 0.088).toFixed(3)}`}><div class="pull"><b>{r.org}</b><i><em>{r.big}</em></i></div></div>
+        <div class:list={['layer folder', papers[i], `pos${i % 3}`]} style={`--at:${(0.87 - i * 0.088).toFixed(3)}`}><div class="pull"><b><span>{r.org}</span></b><i><em>{r.big}</em></i><u><span class="mouse">{experience.how.mouse}</span><span class="touch">{experience.how.touch}</span></u></div></div>
       ))}
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
@@ -127,7 +126,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="page leaf" data-leaf="first">
       <div class="face ground green"></div>
       {first.cards.map((c, i) => (
-        <div class:list={['layer need ship', { right: c.first }]} data-ship={i} style={`--at:${0.62 - (i >> 1) * 0.34};left:${i % 2 ? 52 : 7}em`}><div class="pull"><b>{c.name}</b><u>{c.first ? 'Shipped first' : 'Came later'}</u></div></div>
+        <div class:list={['layer need ship', { right: c.first }]} data-ship={i} style={`--at:${0.62 - (i >> 1) * 0.34};left:${i % 2 ? 52 : 7}em`}><div class="pull"><b><span>{c.name}</span></b><u>{c.first ? 'Shipped first' : 'Came later'}</u></div></div>
       ))}
       <svg class="shade thread" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
@@ -145,7 +144,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="page leaf" data-leaf="needs">
       <div class="face ground blue"></div>
       {needs.items.map(({ need }, i) => (
-        <div class="layer need" style={`--at:${0.72 - (i >> 1) * 0.26};left:${i % 2 ? 52 : 7}em`}><div class="pull"><svg viewBox="0 0 20 20"><path d="M2 2H18V18H2Z" /><path class="tick" pathLength="1" d="M5 10.4 9 14.6 19 1.6" /></svg><b>{need}</b></div></div>
+        <div class="layer need" style={`--at:${0.72 - (i >> 1) * 0.26};left:${i % 2 ? 52 : 7}em`}><div class="pull"><svg viewBox="0 0 20 20"><path d="M2 2H18V18H2Z" /><path class="tick" pathLength="1" d="M5 10.4 9 14.6 19 1.6" /></svg><b><span>{need}</span></b></div></div>
       ))}
       <svg class="shade thread" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
@@ -155,13 +154,16 @@ const strings = [0, 1, 2, 3, 4, 5];
       <div class="face ground white"></div>
       <div class="layer sun" style="--at:.93"><i></i></div>
       <div class="layer moon" style="--at:.93"><i></i></div>
-      <div class="layer ridge" style="--at:.8"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="#1D3FC0" d="M0 50V31L13 17 22 25 38 3 50 20 58 14 74 34 86 24 100 36V50Z" /><path fill="#FFFDF8" d="M38 3 31.4 12 35 14.4 38 11 41.6 15.4 45.5 13.6ZM13 17 8.4 22 12 24.4 14.4 22 17.5 21Z" /></svg></div>
-      <div class="layer ridge" style="--at:.5"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="#15161C" d="M0 50V40L16 27 27 37 40 32 58 42 70 19 82 32 90 26 100 38V50Z" /><path fill="#FFFDF8" d="M70 19 65.4 27.8 69 30 71.6 26.8 75.8 25.4Z" /></svg></div>
-      {[[4, 0.36, 15], [13, 0.31, 19], [36, 0.33, 14], [84, 0.35, 18], [92, 0.3, 14]].map(([left, at, tall]) => (
+      <!-- Low hills on the left, the Alps on the right. -->
+      <div class="layer ridge" style="--at:.8"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="#1D3FC0" d="M0 50V36L12 33 24 35 36 24 44 27 56 8 62 14 67 10 74-7 77-9 79-5 86 12 92 8 100 18V50Z" /><path fill="#FFFDF8" d="M74-7 77-9 79-5 86 12 82.6 9.6 80 14.6 76.6 9 72.6 13.4 70 9.4 67.4 10.6ZM56 8 48.4 20.4 52 18.6 55 22 58.6 17 61 18.4 62 14ZM36 24 31 28.6 35 30 39 27.6 41 29 44 27ZM92 8 88.4 10.4 91 14 93.6 12.6 97 16.8 98.2 15.8Z" /></svg></div>
+      <div class="layer ridge" style="--at:.56"><svg viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="#15161C" d="M0 50V44Q14 38 28 42L42 36 54 40 66 26 72 30 82 17 90 27 100 22V50Z" /><path fill="#FFFDF8" d="M82 17 76.8 23.6 80 25.4 82.4 22.6 86.6 22.8ZM66 26 62 30.8 65.4 31 67.6 28.6 70 28.6Z" /></svg></div>
+      <div class="layer skyline" style="--at:.48"><svg viewBox="0 0 30 34"><path fill="#FFFDF8" stroke="#15161C" stroke-width=".5" d="M1 34V22H6V34M17 34V18H22V34M24 34V24H29V34" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M5 34V26H10V34M20 34V27H25V34" /><path fill="none" stroke="#15161C" stroke-width=".9" stroke-dasharray=".9 1.3" d="M3.5 24V34M19.5 20V26M26.6 26V34" /><path fill="#D43520" stroke="#FFFDF8" stroke-width=".5" d="M13.1 0H13.9L14.3 9H12.7ZM10.2 11.4Q10.4 9 13.5 9T16.8 11.4L15.2 13.6H11.8ZM12.4 13.6H14.6L16.4 34H10.6Z" /></svg></div>
+      {[[33, 0.36, 13], [39, 0.31, 16], [84, 0.35, 18], [92, 0.3, 14]].map(([left, at, tall]) => (
         <div class="layer tree" style={`--at:${at};left:${left}em;height:${tall}em;width:${tall * 0.6}em`}><svg viewBox="0 0 12 20" preserveAspectRatio="none"><path fill="#15161C" d="M5 16H7V20H5Z" /><path fill="#0D5A4C" stroke="#FFFDF8" stroke-width=".5" d="M6 0 10 7H8.6L11.4 12H9.6L12 17H0L2.4 12H.6L3.4 7H2Z" /></svg></div>
       ))}
       <div class="layer thread ink trail" style="--at:.055"><svg viewBox="0 0 100 26"><path class="hill" /><path class="line" /></svg><i class="grab tall"></i></div>
-      <div class="layer flag" style="--at:.05"><i></i></div>
+      <div class="layer post" style="--at:.05">{hobbies.hike.signs.map((name, i) => <b style={`--i:${i}`}>{name}</b>)}</div>
+      <div class="layer post near" style="--at:.05"><b>Toronto</b></div>
       <div class="layer thing" data-thing="leaf"><svg viewBox="-12 -12 24 24"><use href="#leaf" x="-12" y="-12" width="24" height="24" /></svg></div>
     </div>
 
@@ -172,14 +174,37 @@ const strings = [0, 1, 2, 3, 4, 5];
         <div class="saddle"></div>
         <div class="strum"></div>
       </div>
+      <div class="layer door" style="--at:.44"><svg viewBox="0 0 20 34"><path fill="#1D3FC0" stroke="#FFFDF8" stroke-width=".8" d="M0 34V0H20V34Z" /><path fill="#15161C" d="M2.4 34V2.4H17.6V34Z" /></svg><i><svg viewBox="0 0 15.2 31.6"><path fill="#D43520" stroke="#FFFDF8" stroke-width=".5" d="M0 0H15.2V31.6H0Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M2.4 2.6H12.8V12.4H2.4ZM2.4 20.4H12.8V28.8H2.4Z" /><circle cx="12.6" cy="16.6" r="1.1" style="fill:#FFFDF8" /><path fill="none" stroke="#15161C" stroke-width=".5" d="M12.6 16.6 10 19.4M12.6 16.6 13.6 19.4" /><path fill="#FFFDF8" d="M6.4 19H14.4V25H6.4Z" /><path fill="none" stroke="#15161C" stroke-width=".9" stroke-linecap="round" d="M8.4 21.2V22.8M12.4 21.2V22.8M9.6 22H11.2" /></svg></i></div>
+      <div class="layer laptop" style="--at:.6"><svg viewBox="0 0 20 15"><path fill="#15161C" stroke="#FFFDF8" stroke-width=".6" d="M2 0H18V12H2Z" /><path fill="#F6BFCB" d="M3.2 1.2H16.8V10.8H3.2Z" /><path fill="#D43520" d="M8 3.2 13.2 6 8 8.8Z" /><path fill="#FFFDF8" stroke="#15161C" stroke-width=".5" d="M0 12H20L19 15H1Z" /></svg></div>
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
       <div class="layer thing" data-thing="pick"><svg viewBox="-12 -12 24 24"><use href="#pick" x="-12" y="-12" width="24" height="24" /></svg></div>
     </div>
 
     <div class="page leaf" data-leaf="read">
-      <div class="face ground white lined">{lines.map((_, k) => <i style={`--k:${k}`} />)}</div>
-      {lines.map((words, k) => <div class:list={['layer said', { odd: k % 2 }]} style={`--at:${[0.8, 0.565, 0.33, 0.095][k]}`}>{words.map((w) => <span><b>{w}</b></span>)}</div>)}
+      <div class="face ground white"></div>
+      <div class="layer panel" data-row="0" style="--at:.6;left:52em"><div class="cut"><svg viewBox="0 0 45 27" preserveAspectRatio="xMidYMax slice">
+        <path fill="url(#tone)" d="M0-20H45V27H0Z" /><path fill="#15161C" d="M0 24H45V27H0Z" />
+        <g fill="#FFFDF8" stroke="#15161C" stroke-width=".5"><path d="M2 24V9H6.4V24ZM6.4 24V7H10V24Z" />{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <path d={`M${15.4 + i * 3.4} 24V11H${18.8 + i * 3.4}V24Z`} />)}<path d="M10 24 11.4 9.4 15.4 9.8 14 24Z" /></g>
+        <path fill="#D43520" d={[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `M${16 + i * 3.4} 13H${18.2 + i * 3.4}V15H${16 + i * 3.4}Z`).join('')} />
+        <path fill="none" stroke="#15161C" stroke-width=".7" stroke-linecap="round" d="M4.2 11.4V21M2.9 18.4H5.5M12.4 13.4 11.8 20" /><circle cx="8.2" cy="11.4" r="1" /><path fill="none" stroke="#15161C" stroke-width=".35" d="M6.8 12 9.6 10.8" />
+      </svg><p>{hobbies.read.panels[0]}</p></div></div>
+      <div class="layer panel" data-row="0" style="--at:.6;left:3em"><div class="cut"><svg viewBox="0 0 45 27" preserveAspectRatio="xMidYMax slice">
+        <path fill="#FFFDF8" d="M0 0H45V27H0Z" /><path fill="url(#tone)" d="M0 17H45V27H0Z" />
+        <path fill="none" stroke="#15161C" stroke-width=".8" d="M25 3V19" />
+        <path fill="#FFFDF8" stroke="#15161C" stroke-width=".6" d="M15.6 5.4Q25 3.6 34.4 5.4 32.6 11 34.8 15.4 25 13.6 15.2 15.4 17.4 11 15.6 5.4Z" />
+        <circle cx="25" cy="10.8" r="3" /><g fill="#FFFDF8"><ellipse cx="24" cy="10.9" rx=".45" ry=".75" /><ellipse cx="26" cy="10.9" rx=".45" ry=".75" /></g>
+        <path fill="#FFFDF8" stroke="#15161C" stroke-width=".4" d="M20.6 9.4Q25 7.6 29.4 9.4 25 10.6 20.6 9.4ZM22.6 8.8Q23 6.2 25 6.2T27.4 8.8Q25 9.6 22.6 8.8Z" /><path fill="none" stroke="#D43520" stroke-width=".8" d="M22.6 8.5Q25 9.4 27.4 8.5" />
+        <path fill="#15161C" stroke="#FFFDF8" stroke-width=".5" d="M11 17.4Q18 19.6 25 19.4T40 15.6Q39 22.6 33 24.6H18Q12.6 23.4 11 17.4Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M14 20.4Q25 23 37 19.4" /><path fill="#D43520" d="M25 3 31 1.2 25 .2Z" />
+        <path fill="#FFFDF8" stroke="#15161C" stroke-width=".6" d="M-1 28V23.6Q2 21.4 5 23.6 7.4 25 9.6 23 12.6 21.2 15.6 23.4 18.4 25 21 23 24 21.4 27 23.6 29.6 25 32 23 35 21.2 38 23.4 40.4 25 42.6 23 44.6 21.6 46.4 22.4V28Z" />
+      </svg><p>{hobbies.read.panels[1]}</p></div></div>
+      <div class="layer panel" data-row="1" style="--at:.13;left:52em"><div class="cut"><svg viewBox="0 0 45 27" preserveAspectRatio="xMidYMax slice">
+        <path fill="#FFFDF8" d="M0 0H45V27H0Z" /><path fill="#15161C" d={Array.from({ length: 26 }, (_, i) => { const a = (i / 26) * Math.PI * 2, at = (t: number, far: number) => `${(22 + Math.cos(t) * far * 1.4).toFixed(1)} ${(16 + Math.sin(t) * far).toFixed(1)}`; return `M${at(a, 11 + (i % 3) * 1.6)}L${at(a - 0.05, 40)} ${at(a + 0.05, 40)}Z`; }).join('')} />
+        <circle cx="22" cy="18" r="7.4" /><g fill="#FFFDF8"><circle cx="19.4" cy="17.4" r="1.9" /><circle cx="24.8" cy="17.4" r="1.9" /></g><g fill="#15161C"><circle cx="19.7" cy="17.6" r=".7" /><circle cx="25.1" cy="17.6" r=".7" /></g><path fill="none" stroke="#FFFDF8" stroke-width=".9" stroke-linecap="round" d="M18.6 21.4Q22 24.4 25.6 21.4" />
+        <path fill="#FFFDF8" stroke="#15161C" stroke-width=".7" d="M10 13.4Q22 8.8 34 13.4 22 17 10 13.4ZM15.4 12Q16 5 22 5T28.6 12Q22 14 15.4 12Z" /><path fill="none" stroke="#D43520" stroke-width="1.8" d="M15.3 11Q22 13.2 28.7 11" />
+        <g fill="#D43520" stroke="#FFFDF8" stroke-width=".7" stroke-linejoin="round"><path d="M34.4 2H37.4V7L42.4 9.6 41 12 37.4 10V17H34.4ZM39 2.4 40.6 1.8 41.4 4.4 39.8 5ZM41.8 1.4 43.4.8 44.2 3.4 42.6 4Z" /><path d="M34 18.4 38 20 37 22.4 33 20.8ZM33.6 24.4Q40.4 23.4 42.4 17.4L44.6 18.8Q42 26 34.4 27Z" /></g>
+      </svg><p>{hobbies.read.panels[2]}</p></div></div>
+      <div class="layer panel poster" data-row="1" style="--at:.13;left:3em"><div class="cut"><b>{hobbies.read.poster[0]}</b><svg viewBox="0 0 24 14"><path fill="url(#tone)" stroke="#15161C" stroke-width=".5" d="M.4 .4H23.6V13.6H.4Z" /><circle cx="12" cy="10" r="4.6" /><g fill="#FFFDF8"><ellipse cx="10.6" cy="10.4" rx=".6" ry="1" /><ellipse cx="13.6" cy="10.4" rx=".6" ry="1" /></g><path fill="#FFFDF8" stroke="#15161C" stroke-width=".4" d="M4.6 7.6Q12 4.8 19.4 7.6 12 9.8 4.6 7.6ZM8 6.8Q8.4 2.6 12 2.6T16 6.8Q12 8 8 6.8Z" /><path fill="none" stroke="#D43520" stroke-width="1.1" d="M7.9 6.2Q12 7.5 16.1 6.2" /></svg><p>{hobbies.read.poster[1]}</p></div></div>
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
       <div class="layer thing" data-thing="bookmark"><svg viewBox="-12 -12 24 24"><use href="#bookmark" x="-12" y="-12" width="24" height="24" /></svg></div>
@@ -187,9 +212,10 @@ const strings = [0, 1, 2, 3, 4, 5];
 
     <div class="page leaf" data-leaf="travel">
       <div class="face ground blue sea">{[[2, 0.52, 34], [36, 0.34, 26], [64, 0.6, 32]].map(([left, at, wide]) => <i style={`left:${left}em;width:${wide}em;bottom:calc(var(--d)*${at} - ${wide * 0.13}em)`} />)}</div>
-      <div class="layer place" data-place="2" style="--at:.6;left:68em;width:24em;height:30em"><svg viewBox="0 0 24 30"><path fill="#FFFDF8" stroke="#15161C" stroke-width=".4" d="M1 30V13H6V30M5 30V6H12V30M18 30V10H23V30" /><path fill="#D43520" stroke="#FFFDF8" stroke-width=".5" d="M11 30V2L15 0 18 2V30Z" /><path fill="none" stroke="#15161C" stroke-width="1" stroke-dasharray="1 1.6" d="M3.5 16V28M8.5 9V28M20.5 13V28" /><path fill="none" stroke="#FFFDF8" stroke-width="1.2" stroke-dasharray="1.2 2" d="M14.6 5V28" /></svg></div>
-      <div class="layer place" data-place="0" style="--at:.52;left:5em;width:28em;height:26em"><svg viewBox="0 0 28 26"><path fill="#0D5A4C" stroke="#FFFDF8" stroke-width=".6" d="M0 26Q5 13 13 14T28 26Z" /><path fill="none" stroke="#15161C" stroke-width="1.5" d="M14 15Q13 9 16 4" /><path fill="#0D5A4C" stroke="#FFFDF8" stroke-width=".5" d="M16 4Q11-1 7 3 12 2 16 4 10 4 9 9 13 5 16 4 17 9 21 10 20 5 16 4 21 1 25 5 22-2 16 4Z" /></svg></div>
-      <div class="layer place" data-place="1" style="--at:.34;left:38em;width:22em;height:17em"><svg viewBox="0 0 22 17"><path fill="#D43520" stroke="#FFFDF8" stroke-width=".6" d="M11 2 21 17H1Z" /><path fill="#15161C" d="M11 7 14.6 17H7.4Z" /><path stroke="#FFFDF8" stroke-width=".7" d="M11 2 9.6 0M11 2 12.4 0" /></svg></div>
+      <!-- Three places, built out of what I went there to eat: a cheese with snow on it, a slice that leans, and a tower of baguettes. -->
+      <div class="layer place" data-place="2" style="--at:.6;left:68em;width:24em;height:30em"><svg viewBox="0 0 24 30"><g fill="#F6BFCB" stroke="#15161C" stroke-width=".5" stroke-linejoin="round"><path d="M10.4 1.4Q12-.4 13.4 1.2 15.6 12 21.8 27.6 21.6 30.4 18.4 30 12 17 10.4 1.4Z" /><path d="M13.6 1.4Q12-.4 10.6 1.2 8.4 12 2.2 27.6 2.4 30.4 5.6 30 12 17 13.6 1.4Z" /><path d="M4.4 20.4Q12 17.6 19.6 20.4 20.8 21.8 19.4 23.2 12 20.8 4.6 23.2 3.2 21.8 4.4 20.4Z" /></g><path fill="none" stroke="#FFFDF8" stroke-width="1" stroke-linecap="round" d="M10 6.4 12 7.4M9 10.6 11 11.8M7.4 15 9.4 16.2M4.6 25.4 6.8 26.6M15 10.4 13.4 11.6M16.4 15 14.8 16.4M19.6 25.2 17.6 26.4M8.4 19.8 9.6 21.4M12 19.4 13 21M15.4 19.8 16.4 21.4" /></svg><span>{hobbies.travel.places[2][0]}</span></div>
+      <div class="layer place" data-place="0" style="--at:.52;left:5em;width:28em;height:26em"><svg viewBox="0 0 28 26"><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" stroke-linejoin="round" d="M0 26 11 5 14 1 17 6.4 20 9 28 26Z" /><path fill="#FFFDF8" stroke="#15161C" stroke-width=".4" stroke-linejoin="round" d="M14 1 11 5 6.8 13 9.6 11.6 11.6 14.6 14.4 11 17 13.8 18.8 11.4 21.4 12.2 20 9 17 6.4Z" /><g fill="#D43520"><ellipse cx="8.6" cy="19.8" rx="2.5" ry="2.1" /><ellipse cx="16.6" cy="18.4" rx="1.8" ry="1.5" /><ellipse cx="21.6" cy="22" rx="2.2" ry="1.8" /><ellipse cx="14" cy="23.6" rx="1.5" ry="1.2" /></g></svg><span>{hobbies.travel.places[0][0]}</span></div>
+      <div class="layer place" data-place="1" style="--at:.32;left:38em;width:22em;height:22em"><svg viewBox="0 0 22 22"><g transform="rotate(9 11 22)"><path fill="#D43520" stroke="#FFFDF8" stroke-width=".6" d="M11 0 18.4 18.4H3.6Z" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M2.6 18Q11 15.8 19.4 18 20.8 20 19 22H3Q1.2 20 2.6 18Z" /><g fill="#FFFDF8"><ellipse cx="11" cy="6.6" rx="1.3" ry="1.6" /><ellipse cx="8.6" cy="12.6" rx="1.7" ry="1.4" /><ellipse cx="13.8" cy="14" rx="1.6" ry="1.3" /></g><path fill="#0D5A4C" d="M11.4 9.4Q14 8.4 14.4 10.6 12.4 12 11.4 9.4ZM8 9.6Q8.6 7.6 10 8.6 10 10.4 8 9.6ZM10 15.4Q11.6 13.8 12.4 15.6 11.2 17 10 15.4Z" /></g></svg><span>{hobbies.travel.places[1][0]}</span></div>
       <svg class="shade thread" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab tall"></i></div>
       <div class="layer thing" data-thing="stamp"><svg viewBox="-12 -12 24 24"><use href="#stamp" x="-12" y="-12" width="24" height="24" /></svg></div>
@@ -223,15 +249,15 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="face under white" data-wall="plan"><p class="needy">{plan.heading}</p></div>
     <div class="face under pink" data-wall="first"><p class="short needy">{first.heading}</p></div>
     <div class="face under green" data-wall="run"><p class="short">Mind the scissors.</p></div>
-    <div class="face under pink" data-wall="hike">{stars.map(([x, y], i) => <i class="star" style={`left:${x}%;bottom:calc(${(y * 0.72).toFixed(0)}% + 8em);--i:${i}`} />)}<p class="short high">I hike.</p></div>
+    <div class="face under pink" data-wall="hike">{stars.map(([x, y], i) => <i class="star" style={`left:${x}%;bottom:calc(${(y * 0.72).toFixed(0)}% + 8em);--i:${i}`} />)}<p class="short high left">{hobbies.hike.wall[0]}<br />{hobbies.hike.wall[1]}</p></div>
     <div class="face under white" data-wall="guitar">
-      <p class="short side">I play</p><p class="short side right">guitar.</p>
+      <p class="short side">{hobbies.guitar.wall[0]}</p><p class="short side right">{hobbies.guitar.wall[1]}</p>
       <div class="neck">{[0, 1, 2, 3, 4].map((f) => <i class="fret" style={`--f:${f}`} />)}{strings.map((i) => <i class="wire" style={`--s:${i}`} />)}{[0, 1, 2, 3].map(() => <i class="finger"></i>)}</div>
     </div>
-    <div class="face under green" data-wall="read"><p class="short">I read.</p></div>
-    <div class="face under pink" data-wall="travel"><i class="cloud"></i><i class="cloud two"></i><p class="short high need-wall">I travel.</p></div>
+    <div class="face under green" data-wall="read"><p class="short">{hobbies.read.wall}</p></div>
+    <div class="face under pink" data-wall="travel"><i class="cloud"></i><i class="cloud two"></i><p class="high need-wall">{hobbies.travel.wall}</p></div>
     <div class="face under pink" data-wall="contact"><p class="short say-wall">Say</p></div>
 
-    <div class="dot"><svg viewBox="-24 -24 48 48"><use class="cape" href="#cape" x="-24" y="-24" width="48" height="48" /><path class="beam" d="M9-3 46-15V15L9 1Z" /><path class="legs" /><circle r="10" /><g class="eyes"><ellipse cx="2.6" cy="-1" rx="1.25" ry="2" /><ellipse cx="7" cy="-1" rx="1.25" ry="2" /></g><use class="outfit-on" x="-24" y="-24" width="48" height="48" /><use class="plane" href="#plane" x="-24" y="-24" width="48" height="48" /></svg></div>
+    <div class="dot"><svg viewBox="-24 -24 48 48"><use class="cape" href="#cape" x="-24" y="-24" width="48" height="48" /><path class="beam" d="M9-3 46-15V15L9 1Z" /><path class="legs" /><circle r="10" /><g class="eyes"><ellipse cx="2.6" cy="-1" rx="1.25" ry="2" /><ellipse cx="7" cy="-1" rx="1.25" ry="2" /></g><use class="outfit-on" x="-24" y="-24" width="48" height="48" /><use class="straw" href="#straw" x="-24" y="-24" width="48" height="48" /><use class="plane" href="#plane" x="-24" y="-24" width="48" height="48" /></svg></div>
   </div>
 </div>
