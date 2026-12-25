@@ -11,6 +11,8 @@ h2+p{margin-top:16px;max-width:38em}
 .about{margin-top:20px;max-width:34em}
 .say :is(p,li,dd){line-height:1.5}
 .say .lead{line-height:1.25}
+/* Beside the photo there's only room for a word or two on a phone. */
+@media (max-width:30em){#top .lead{clear:right}}
 .what{font-weight:650}
 .did li{position:relative;padding-left:18px;margin-top:8px}
 .did li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -378,6 +380,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 /* what the book is saying */
 .booked .say{position:absolute;z-index:5;left:clamp(16px,2vw,30px);bottom:clamp(108px,14svh,132px);width:min(25.5vw,23rem);padding:20px 22px 22px;background:rgb(255 253 248/.99);color:var(--ink)}
 .booked .say .button{background:var(--ink);color:var(--white)}
+.booked .say :focus-visible{outline-color:var(--ink)}
 .booked .say section.on{animation:settle .26s cubic-bezier(.2,.8,.3,1)}
 @keyframes settle{from{transform:translateY(10px)}}
 .booked .say section{padding:0}
@@ -400,9 +403,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 /* a job's file: a folder with its cover on the left once it's open, and the paper on the right */
 .file{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:var(--ink);overflow:hidden}
 .file[open]{display:grid;place-items:center}
-.file::backdrop{background:rgb(21 22 28/.78);animation:dim .25s}
-.file.leaving::backdrop{background:none;transition:background .4s}
-@keyframes dim{from{background:none}}
+.file::backdrop{background:rgb(21 22 28/.78)}
+.file.leaving::backdrop{background:none}
 .folio{--p:var(--pink);--on:var(--ink);position:relative;width:min(1120px,100vw - 72px);height:min(720px,100dvh - 110px);margin-top:36px;perspective:2400px;transform-origin:0 0;will-change:transform}
 .folio[data-paper=white]{--p:var(--white)}.folio[data-paper=blue]{--p:var(--blue);--on:var(--white)}.folio[data-paper=green]{--p:var(--green);--on:var(--white)}.folio[data-paper=dark]{--p:var(--ink);--on:var(--white)}
 .rear,.paper,.flap{position:absolute;left:50%;top:0;width:50%;height:100%}
@@ -411,7 +413,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .rear b{position:absolute;left:28px;bottom:calc(100% - 3px);height:40px;padding:0 26px;display:flex;align-items:center;font-weight:700;white-space:nowrap;background:var(--p);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
 .paper{left:calc(50% + 14px);top:16px;width:calc(50% - 32px);height:calc(100% - 34px);display:flex;flex-direction:column;background:var(--white);color:var(--ink);box-shadow:0 0 0 2px var(--ink);transform-origin:0 100%}
 .paper .top{display:none}
-.flap{transform-style:preserve-3d;transform:rotateY(-180deg);transform-origin:0 50%}
+.flap{z-index:1;transform-style:preserve-3d;transform:rotateY(-180deg);transform-origin:0 50%}
 .flap>*{position:absolute;inset:0;padding:clamp(22px,3vw,40px);-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
 .front{transform:translateZ(.1px)}
 .front .pic{position:absolute;right:clamp(22px,3vw,40px);bottom:clamp(22px,3vw,40px);width:46%;transform:rotate(6deg)}
@@ -434,6 +436,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .file .inner .big{font-size:clamp(2.2rem,4vw,3.5rem);line-height:.98}
 .file .answers{display:flex;flex:none;border-top:3px solid var(--ink)}
 .file .answers button{flex:1;padding:14px 8px;font-weight:700}
+.answers button:focus-visible{outline-color:currentColor!important;outline-offset:-7px}
 .file .answers button+button{border-left:3px solid var(--ink)}
 .file .answers button:hover{background:var(--ink);color:var(--white)}
 .file .answers button:disabled{color:#6F6F76;background:none;cursor:default}
