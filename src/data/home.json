@@ -19,7 +19,7 @@
     },
     {
       "fact": "88 applicants, 2 hires",
-      "what": "I helped choose them at Google Developer Groups"
+      "what": "I co-hired them at Google Developer Groups"
     },
     {
       "fact": "23 of 23 problems found",
@@ -29,7 +29,7 @@
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
     "tabs": "The orange tabs are the problem clauses.",
-    "text": "I labelled all 45 by hand, then ran the checker to see if it agreed with me."
+    "text": "I labelled all 45 by hand, to see if the checker agreed with me."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",
@@ -81,7 +81,7 @@
         "did": [
           "I interviewed the staff to learn how they matched 30 to 60 founders with 40 to 80 mentors by hand.",
           "They already ran three kinds of meetings (office hours, recurring matches and one-off requests), so I wrote the spec and user stories around those.",
-          "I ran the client meeting every week and used what came up to keep the backlog in order.",
+          "I ran the client meeting every week, and turned what came up into a backlog in order of priority.",
           "We had three releases. I decided what went into each one and what had to wait.",
           "For the third release, nobody started a task until it had an owner and acceptance criteria."
         ],
@@ -153,10 +153,10 @@
       {
         "org": "Google Developer Groups",
         "group": "campus",
-        "role": "Technology Executive",
+        "role": "Technology Executive, UofT",
         "dates": "Aug 2026 to present",
         "big": "88 applicants, 2 hires",
-        "lead": "88 people applied to be associates. I helped choose the two we hired, and now I manage their work.",
+        "lead": "88 people applied to be associates. I co-hired the two we took on, and now I manage their work.",
         "did": [
           "I turn what the club needs into tickets, decide the order, and check in with both of them every week.",
           "I build and look after the chapter’s website.",
@@ -223,7 +223,7 @@
   },
   "first": {
     "heading": "What ships first?",
-    "lead": "On Foundry we had four good requests and couldn’t do them all at once.",
+    "lead": "On Foundry we had four good requests, and they couldn’t all go first.",
     "ask": "Which one would you do first?",
     "right": "That’s the one I picked too. The other three need ratings to exist, so I moved them to a later release.",
     "cards": [
@@ -233,7 +233,7 @@
       },
       {
         "name": "Reminder emails",
-        "no": "I wanted these too, but they need ratings to exist first. Try another."
+        "no": "Good idea, but it needs ratings to exist first. Try another."
       },
       {
         "name": "Private ratings",
@@ -269,7 +269,7 @@
       },
       {
         "need": "Can say “not yet”",
-        "proof": "On Foundry, editing a rating and reminder emails were both fair things to ask for. They needed ratings to exist first, so I moved them to a later release.",
+        "proof": "On Foundry, editing a rating and reminder emails were both fair things to ask for. But they needed ratings to exist first, so I left them for later.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
@@ -281,7 +281,7 @@
       },
       {
         "need": "Checks their work",
-        "proof": "I labelled 45 lease clauses by hand to see if LeaseGuard could be trusted. It caught all 23 problems and left the 22 fair ones alone.",
+        "proof": "I labelled 45 lease clauses by hand to see if LeaseGuard could be trusted. It flagged all 23 problems and none of the 22 fair ones.",
         "href": "/work/leaseguard",
         "link": "More on LeaseGuard"
       },
@@ -310,7 +310,7 @@
       ],
       "lead": "Around Toronto I do day hikes. The big mountains are for when I’m travelling.",
       "ask": "Keep scrolling, it’s not far to the top.",
-      "top": "Worth it.",
+      "top": "Made it. This is why I go.",
       "signs": [
         "Switzerland",
         "Italy",
