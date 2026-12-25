@@ -264,7 +264,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="face under dark" data-wall="foundry"><img src="/logos/foundry.svg" alt="" width="760" height="420" /></div>
     <div class="face under blue" data-wall="experience"><p class="short">{experience.heading}</p></div>
     <div class="face under pink" data-wall="needs"><p class="short need-wall">{needs.heading}</p></div>
-    <div class="face under white" data-wall="plan"><p class="needy">{plan.heading}</p></div>
+    <div class="face under white" data-wall="plan"><div class="strip"><i class="stay"><span>About 2 hours</span></i><i class="turnover"><span>Tap to fold it</span></i><span>Under 20<br />minutes</span></div><p class="needy">{plan.heading}</p></div>
     <div class="face under pink" data-wall="first"><p class="short needy">{first.heading}</p></div>
     <div class="face under green" data-wall="run"><p class="short">Mind the scissors.</p></div>
     <div class="face under pink" data-wall="hike">{stars.map(([x, y], i) => <i class="star" style={`left:${x}%;bottom:calc(${(y * 0.72).toFixed(0)}% + 8em);--i:${i}`} />)}<p class="short high left">{hobbies.hike.wall[0]}<br />{hobbies.hike.wall[1]}</p></div>

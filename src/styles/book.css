@@ -289,6 +289,19 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .sorted .ship.right .pull{transform:translateY(-1.6em) scale(1.06);background:var(--pink)}
 .need.focus .pull{outline:.8em solid var(--ink);outline-offset:-.8em}
 /* a day of trees */
+/* two hours, folded up */
+.strip{--wide:144em;position:absolute;left:50%;bottom:25em;height:10em;translate:-50%;cursor:pointer}
+.strip i{position:absolute;inset:0 50% 0 0;background:var(--blue);color:var(--white)}
+.strip .turnover{inset:0 0 0 50%;transform-origin:0 50%}
+.strip.folded-over i{background:var(--red)}
+.strip.focus{outline:.6em solid var(--ink);outline-offset:.4em}
+.strip::after{content:"";position:absolute;inset:-1.6em 0}
+.strip span{position:absolute;top:50%;white-space:nowrap;line-height:1;font-size:4.4em;font-weight:750;letter-spacing:-.03em;transform:translateY(-50%) scaleY(1.18);z-index:1}
+.strip .stay span{right:.4em}
+.strip .turnover span{left:.4em;font-size:3.2em;font-weight:600;letter-spacing:-.01em}
+.strip>span{display:none;left:0;right:0;text-align:center;font-size:3.7em;color:var(--white)}
+.strip.done>span{display:block}
+.strip.folded-over .stay span,.strip.done i span,.strip.busy i span{display:none}
 .streets,.route{position:absolute;inset:0;width:100%;height:100%}
 .streets{fill:none;stroke:#4A67D6;stroke-width:3.4}
 .route{fill:none;stroke:var(--white);stroke-width:1.2;stroke-linecap:round}
@@ -597,6 +610,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .folder .pull b{font-size:3.35em;padding:0 .8em}
   .folder:nth-of-type(odd) b{left:2%;right:auto}.folder:nth-of-type(even) b{left:auto;right:2%}
   .need{width:44em;height:19em;margin-left:-1.5em}
+  .strip{--wide:184em;height:15em;bottom:23.5em}
+  .strip .stay span{font-size:6em}.strip .turnover span{font-size:4.6em}.strip>span{font-size:5.2em}
   .need .pull{padding:0 2em;gap:2em}
   .need b{font-size:4.5em}
   .need svg{width:8.4em;height:8.4em}

@@ -79,7 +79,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
       <p class="go"><button class="button planner">Show me the short way</button> <button class="text copy share" hidden>Copy my result</button> <button class="text replan" hidden>Start over</button></p>
       <p class="small">{plan.note}</p>
     </div>
-    <div class="choose stops">{plan.stops.map((name) => <button data-stop={name}>Go to the {name} tree</button>)}</div>
+    <div class="choose stops">{plan.stops.map((name) => <button data-stop={name}>Go to the {name} tree</button>)}<button data-fold>Fold up the two hours</button></div>
   </section>
 
   {has.has('foundry') && (

@@ -7,6 +7,7 @@ import { pluck } from './sound.js';
 import { toss } from './confetti.js';
 import { planDay } from './plan.js';
 import { runner } from './run.js';
+import { foldUp } from './fold.js';
 import { copycat } from './copycat.js';
 import { jobFiles } from './folder.js';
 
@@ -718,6 +719,7 @@ if (root.classList.contains('booked')) {
       toss(...middle(dot), 14);
     },
   });
+  foldUp({ $, page: spreads.plan, wall: spreads.plan.wall, jump, done: () => burst(60) });
   const echo = copycat({ $, page: spreads.guitar, press: finger, toss: burst });
   const games = [planner, race, echo];
   const middle = (el) => {
