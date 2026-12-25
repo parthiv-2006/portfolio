@@ -956,6 +956,7 @@ if (root.classList.contains('booked')) {
   const opened = () => {
     settleIn();
     opening = null;
+    rate = 1;
     dress();
     fit();
     wake();
@@ -964,7 +965,7 @@ if (root.classList.contains('booked')) {
   const openUp = () => {
     const o = opening;
     if (o?.phase !== 'shut') {
-      if (o) (o.eager = true), (rate = 7);
+      if (['load', 'gather', 'out'].includes(o?.phase)) (o.eager = true), (rate = 7);
       return;
     }
     grip = null;
