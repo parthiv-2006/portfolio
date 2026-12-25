@@ -211,7 +211,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .down .stop b{color:transparent}
 .truck{width:13em;height:8em;margin-left:-6.5em}
 /* the run */
-.score{color:var(--red)}
+.score{color:var(--red);bottom:3.4em}
+.booked .say section:focus{outline:0}
 .hazards{left:0;width:100em;height:22em;clip-path:inset(-9em 0 0);pointer-events:none}
 .hazards svg{position:absolute;left:-4em;bottom:-.6em;width:8em;height:10em;transform:translateX(200em)}
 .spool{width:16em;height:19em}

@@ -166,6 +166,10 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   header,footer,.stroll,.nextcase,.pages,.skip,.crowd{display:none!important}
-  html,body,.green,.pink,.blue{background:none!important;color:#000!important}
+  html,body,.green,.pink,.blue,html .say section{background:none!important;color:#000!important}
+  h2,h3,dt{break-after:avoid}
+  html .drawn.pairs path:not(.smile){stroke:#000}
+  .say li,.say dl>div,.say article{break-inside:avoid}
+  .say section{padding-block:1.5rem!important;min-height:0!important}
   .line::before,.line::after,mark,.row .who{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
