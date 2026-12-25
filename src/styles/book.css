@@ -172,6 +172,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .folder .pull b{position:absolute;z-index:1;top:0;height:2.05em;display:flex;align-items:center;padding:0 1.4em;background:var(--p);clip-path:polygon(.5em 0,calc(100% - .5em) 0,100% 100%,0 100%);font-weight:680;letter-spacing:-.01em;white-space:nowrap;font-size:1.95em;border-top:.14em solid #fff}
 .pos0 b{left:2%}.pos1 b{left:35%}.pos2 b{right:2%}
 .folder:hover .pull,.need:hover .pull{transform:translateY(-1.6em)}
+/* The ones behind move up too, so nobody loses their name. */
+.folder:has(~.on) .pull{transform:translateY(-4.6em)}
 .folder.on .pull{transform:translateY(-8em)}
 .folder em{position:absolute;left:.7em;right:.5em;top:.42em;font-style:normal;font-size:4.1em;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
 .folder:not(.on) em,.down .folder em{visibility:hidden}
@@ -381,6 +383,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .pages [aria-current]::before{background:var(--white)}
 
 @media (max-height:52em){.booked .say .did{display:none}}
+/* With room for the whole story beside the book, the file would only repeat it. */
+@media (min-width:64.01em) and (min-height:52.01em){.booked .say .file-open{display:none}}
 @media (max-width:64em){
   .booked header{padding:12px 16px 7px;gap:14px clamp(8px,3vw,12px);font-size:clamp(.8125rem,4.1vw,.9688rem)}
   .tag{height:16em;bottom:-8em;left:12em;padding:0 3.2em;gap:2.2em}
@@ -388,6 +392,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .booked .me{display:none}
   .booked header nav:not(.views){flex:1;justify-content:space-between}
   .folder em{font-size:6em}
+  .folder:has(~.on) .pull{transform:translateY(-5.4em)}
   .folder.on .pull{transform:translateY(-10em)}
   .hazards svg{left:-5.4em;width:10.8em;height:13.5em}
   :is(.sun,.moon) i{--down:66em}
@@ -464,7 +469,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .step{height:38px}
   .step.next{padding:0}
   .step.next b{display:none}
-  .card .again{display:none}
+  .card .again{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .card .q{font-size:1.0938rem}
 }
 
