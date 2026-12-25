@@ -102,6 +102,12 @@ if (root.classList.contains('booked')) {
   let who = arriving ? null : (again && keep.get('outfit')) || asked || keep.get('outfit'), order = [];
   if (!['hiring', 'looking'].includes(who)) who = null;
   let brief = who === 'hiring' && (query.has('short') || (!asked && !!keep.get('short')));
+  // The short version only has four pages. A link to any other brings the rest of the book back.
+  const beyond = (hash) => brief && (hash === '#projects' || (routes.hiring.includes(hash?.slice(1)) && !routes.short.includes(hash.slice(1))));
+  if (beyond(place[0] ? `#${place[0]}` : location.hash)) {
+    brief = false;
+    try { history.replaceState(history.state, '', `?for=hiring${location.hash}`); } catch {}
+  }
   keep.set('outfit', who ?? '');
 
   let W, H, em, D, small, room, SUM;
@@ -884,27 +890,29 @@ if (root.classList.contains('booked')) {
     for (const el of outfits) el.classList.remove('worn');
     leap({ long: 0.6, high: small ? 26 : 18, land: () => (dress(), fit(), (fly.vy = 34), (fly.air = true), (pos.h += 0.1)) });
   };
+  // What was pressed stays behind on its own page, so whoever pressed it with a key moves on with the words.
+  const follow = (key) => {
+    spreads[key].say.tabIndex = -1;
+    spreads[key].say.focus({ preventScroll: true });
+  };
   turner.addEventListener('click', () => {
     if (shut) return openUp();
     if (opening) return;
-    go(order[1].key);
-    // The button stays behind on the first page, so whoever pressed it with a key moves on with the words.
-    order[1].say.tabIndex = -1;
-    order[1].say.focus({ preventScroll: true });
+    const { key } = order[1];
+    go(key);
+    follow(key);
   });
-  // Two minutes, or the whole thing. The page you're on stays put if both have it.
+  // Two minutes, or the whole thing. The whole thing carries on from the first page the short one skips.
   for (const el of $$('.shorter, .entire'))
     el.addEventListener('click', () => {
       const short = el.classList.contains('shorter');
       if (opening) return;
       change('hiring', short);
       dress();
-      if (short) {
-        go('numbers');
-        order[1].say.tabIndex = -1;
-        order[1].say.focus({ preventScroll: true });
-      } else if (cur) go('plan');
-      else fit();
+      if (!short && !cur) return fit(), $('.shorter').focus({ preventScroll: true });
+      const key = short ? 'numbers' : 'plan';
+      go(key);
+      follow(key);
     });
   // The three ways to see the site, along the top. Two of them are outfits. The third is a page of its own, opened at the same place.
   for (const el of looks)
@@ -1307,15 +1315,21 @@ if (root.classList.contains('booked')) {
     return [key, AKIN[key]].find((k) => order.some((s) => s.key === k));
   };
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="#"]'), full = link?.hash.slice(1);
-    // The short version only has four pages. A link to any other brings the rest of the book back.
-    if (brief && !opening && link && !link.dataset.view && link.pathname === location.pathname && (full === 'projects' || (routes.hiring.includes(full) && !routes.short.includes(full)))) change('hiring'), dress();
-    const key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);
+    const link = e.target.closest('a[href*="#"]'), ours = link && !link.dataset.view && link.pathname === location.pathname;
+    if (ours && !opening && beyond(link.hash)) change('hiring'), dress();
+    const key = ours && target(link.hash);
     if (!key) return;
     e.preventDefault();
-    opening ? enter(key) : go(key);
+    if (opening) return enter(key);
+    const moving = key !== order[cur].key;
+    go(key);
+    if (moving && say.contains(link)) follow(key);
   });
-  addEventListener('hashchange', () => target(location.hash) && go(target(location.hash)));
+  addEventListener('hashchange', () => {
+    const { hash } = location;
+    if (beyond(hash)) change('hiring'), dress();
+    if (target(hash)) go(target(hash));
+  });
   // Tabbing into words that belong to another page turns to that page.
   say.addEventListener('focusin', (e) => {
     const key = e.target.closest('[data-spread]')?.dataset.spread;

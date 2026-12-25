@@ -290,12 +290,13 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .sorted .ship .pull{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .sorted .ship.right .pull{transform:translateY(-1.6em) scale(1.06);background:var(--pink)}
 .need.focus .pull{outline:.8em solid var(--ink);outline-offset:-.8em}
-/* a day of trees */
+/* the short version */
 .num .pull{flex-direction:column;align-items:flex-start;justify-content:center;gap:.4em}
 .num small{font-size:2.2em;line-height:1.1;font-weight:650;transform:scaleY(1.22)}
 .num b{font-size:3.9em;font-weight:800;color:var(--red)}
 .down .num small{color:transparent}
-.twomin :is(.shorter,.aside),.booked:not(.twomin) .entire{display:none!important}
+.shorter,.entire{text-align:inherit}
+.booked.twomin :is(.shorter,.aside),.booked:not(.twomin) .entire{display:none!important}
 
 /* where would you draw the line */
 .pile{display:flex;flex-direction:column-reverse;gap:.35em;cursor:pointer}
@@ -318,10 +319,10 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .snips{position:absolute;bottom:calc(var(--d)*.07);height:calc(var(--d)*.39)}
 .cutter::before,.snips i{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.6em dashed var(--ink);margin-left:-.3em}
 .snips i{bottom:19em}
-.snips svg{position:absolute;left:50%;bottom:0;width:14em;height:20em;margin-left:-7em}
 /* the handles sit over the thread, and here they matter more than plucking it */
 [data-leaf=line] .grab,.risk{pointer-events:none}
 .snips::after{content:"";position:absolute;inset:60% -5em -4em}
+.snips svg{position:absolute;left:50%;bottom:0;width:14em;height:20em;margin-left:-7em}
 .snips g{transition:transform .15s}.snips g:nth-child(1){transform:rotate(9deg)}.snips g:nth-child(2){transform:rotate(-9deg)}
 .snips:is(:hover,.held) g:nth-child(1){transform:rotate(-9deg)}.snips:is(:hover,.held) g:nth-child(2){transform:rotate(9deg)}
 .snips path{fill:var(--ink);stroke:var(--white);stroke-width:1;stroke-linejoin:round}
