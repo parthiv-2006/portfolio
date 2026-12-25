@@ -50,7 +50,7 @@ if (root.classList.contains('booked')) {
   const spreads = {
     name: { long: 0.75, ...word('Parthiv Paul', 4, 96), tilt: [56, 56], y: [0.155, 0.12], z: [60, 0] },
     leaseguard: { long: 1.25, ground: wavy, tilt: [48, 46], y: [0.11, 0.09], z: [60, 0], thing: [50, 16, 23] },
-    foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [81, 16, 23], joined: 0 },
+    foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [89, 16, 23], joined: 0 },
     experience: { long: 2.3, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0], thing: [62, 16, 23] },
     needs: { long: 1.5, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
     plan: { long: 1.1, ground: flat, tilt: [53, 50], y: [0.13, 0.1], z: [50, 0] },
@@ -233,9 +233,9 @@ if (root.classList.contains('booked')) {
   const ink = () => {
     const s = order[cur];
     let d = '', pen = 'M';
-    const reach = s.key === 'foundry' ? mix(GAP[0], GAP[1], smooth(clamp(s.joined))) : 100;
+    const reach = s.key === 'foundry' ? mix(GAP[0], GAP[1], smooth(clamp(s.joined))) : 100, cut = s.key === 'run' && race?.cut();
     for (const [x, y] of s.line) {
-      if (s.key === 'foundry' && x > reach && x < GAP[1]) {
+      if ((s.key === 'foundry' && x > reach && x < GAP[1]) || (cut && x > cut[0] && x < cut[1])) {
         pen = 'M';
         continue;
       }
@@ -293,13 +293,23 @@ if (root.classList.contains('booked')) {
     wake();
   };
   const jump = () => {
-    if (hop || opening || order[cur].i || order[cur].key === 'travel' || (race?.on() && fly.air)) return;
+    if (hop || opening || order[cur].i || order[cur].key === 'travel') return;
+    if (race?.on() && fly.air) {
+      // One more push off nothing, with a flip.
+      if (fly.twice) return;
+      fly.twice = true;
+      fly.spin = 1;
+      fly.vy = small ? 64 : 54;
+      return;
+    }
+    fly.twice = false;
     fly.vy = (small ? 68 : 58) + (race?.on() ? 6 : 0);
     fly.air = true;
     pos.h += 0.1;
     kick(pos.x, 60);
   };
   const moveDot = (dt) => {
+    if (fly.spin) fly.spin = Math.max(0, fly.spin - dt / 0.5);
     const to = home(), before = pos.x, s = order[cur];
     if (hop) {
       hop.t = Math.min(1, hop.t + dt / hop.long);
@@ -355,7 +365,7 @@ if (root.classList.contains('booked')) {
     // It faces the camera, so it leans back from its feet. The feet are what stand on the thread.
     const s = pos.size, reach = (BALL + LEG * pos.legs) * s, page = order[cur], riding = page.key === 'travel' && (!hop || hop.ride);
     const slope = riding && !hop ? Math.atan2(page.ground(pos.x + 0.6) - page.ground(pos.x - 0.6), 1.2) / rad : 0;
-    put(dot, `translate3d(${(pos.x - 50).toFixed(2)}em,${(pos.d - reach * Math.cos(cam.now * rad)).toFixed(2)}em,${(pos.h + reach * Math.sin(cam.now * rad)).toFixed(2)}em) rotateZ(${(-cam.yaw).toFixed(2)}deg) rotateX(${(-cam.now).toFixed(2)}deg) rotateZ(${(slope * 0.7).toFixed(1)}deg) scale(${(s * facing).toFixed(3)},${s.toFixed(3)})`);
+    put(dot, `translate3d(${(pos.x - 50).toFixed(2)}em,${(pos.d - reach * Math.cos(cam.now * rad)).toFixed(2)}em,${(pos.h + reach * Math.sin(cam.now * rad)).toFixed(2)}em) rotateZ(${(-cam.yaw).toFixed(2)}deg) rotateX(${(-cam.now).toFixed(2)}deg) rotateZ(${(slope * 0.7 - 360 * (fly.spin ?? 0) ** 2).toFixed(1)}deg) scale(${(s * facing).toFixed(3)},${s.toFixed(3)})`);
     dot.classList.toggle('alive', pos.legs > 0.5 || riding || (page.key === 'contact' && !hop) || (page.key === 'name' && !!who && !opening));
     dot.classList.toggle('riding', riding);
     if (pos.legs < 0.05) return legs.removeAttribute('d');
@@ -602,23 +612,24 @@ if (root.classList.contains('booked')) {
     mark(null);
     if (game.n < 5) return ask();
     raise(100);
-    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>These were five of the close calls, so don’t feel bad.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
+    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>I picked five close calls on purpose.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
     $('a', card).focus({ preventScroll: true });
     if (game.right === 5) toss(card.getBoundingClientRect().left + card.offsetWidth / 2, card.getBoundingClientRect().top, 90);
     game = null;
   });
 
-  // ---- founders and mentors. The first match joins the thread, and the rest join across the spreadsheet.
+  // ---- founders and mentors. A stamp comes down on each match. The first one joins the thread and those two meet in the middle.
   const approve = $('.approve');
   let approved = 0;
   approve?.addEventListener('click', () => {
     const n = approved++, f = spreads.foundry;
     if (n > 3) return;
     for (const el of $$(`[data-pair="${n}"]`, f.el)) el.classList.add('on');
-    if (!n) f.joined = 0.01;
+    // The stamp has to land first.
+    if (!n) setTimeout(() => ((f.joined = 0.01), wake()), 230);
     approve.textContent = ['Approve the next one', 'Approve the next one', 'And the last one', 'All four approved'][n];
     approve.ariaDisabled = String(n === 3);
-    if (n === 3) jump();
+    if (n === 3) setTimeout(() => order[cur] === f && (jump(), burst(50)), 700);
     wake();
   });
 
@@ -686,7 +697,15 @@ if (root.classList.contains('booked')) {
   const planner = planDay({ $, $$, page: spreads.plan, view, leap, toss: burst });
   const race = runner({
     $, $$, page: spreads.run, view, wake,
-    best: { get: () => Number(keep.get('best')) || 0, set: (n) => keep.set('best', n) },
+    best: { get: () => Number(keep.get('run')) || 0, set: (n) => keep.set('run', n) },
+    trip: () => {
+      kick(pos.x, -170);
+      fly.vy = Math.max(fly.vy, 24);
+      fly.air = true;
+      dot.classList.remove('ouch');
+      void dot.offsetWidth;
+      dot.classList.add('ouch');
+    },
     stumble: () => {
       kick(pos.x, -300);
       fly.vy = 66;
@@ -1125,7 +1144,7 @@ if (root.classList.contains('booked')) {
     if (s.key === 'run' && race.tick(dt, { x: pos.x, h: pos.h - floor(pos.x), wide: BALL * 2 * pos.size })) busy = true;
     if (!opening) reachFor(s);
     if (paint) {
-      if (ringing || rising || !cam.set) ink();
+      if (ringing || rising || !cam.set || (s.key === 'run' && race.cut())) ink();
       if (s.key === 'guitar') drawStrings();
       busy = pose(dt) || busy;
       if (dot.style.visibility === 'visible') drawDot();
