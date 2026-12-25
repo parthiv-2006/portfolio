@@ -401,7 +401,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .booked .say .earlier .what{font-weight:500}
 .told{min-height:1.4em}
 /* a job's file: a folder with its cover on the left once it's open, and the paper on the right */
-.file{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:var(--ink);overflow:hidden}
+/* Clip, because Safari scrolls a hidden overflow when focus moves into the paper, and the folder jumps off the top while it opens. */
+.file{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;background:none;color:var(--ink);overflow:hidden;overflow:clip}
 .file[open]{display:grid;place-items:center}
 .file::backdrop{background:rgb(21 22 28/.78)}
 .file.leaving::backdrop{background:none}
