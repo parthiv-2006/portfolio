@@ -35,7 +35,7 @@ mark{background:var(--orange);color:var(--ink);padding:0 .1em;box-decoration-bre
 .blue{background:var(--blue)}.pink{background:var(--pink)}.green{background:var(--green)}.white{background:var(--white)}.dark{background:var(--ink)}
 q,.q{font:400 1.1875rem/1.4 var(--lease);quotes:none}
 
-header{position:relative;z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
+header{position:sticky;top:0;background:var(--red);z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
 header a{text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
 header nav{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,28px);margin-left:auto}
@@ -145,6 +145,8 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
 }
 @media (max-width:64em){
   header{flex-wrap:wrap}
+  /* Scrolled down, only the switcher stays. */
+  header:has(.views){top:-44px}
   header .views{order:2;flex:1 0 100%;margin:0;justify-content:center}
 }
 @media (max-width:43.75em){

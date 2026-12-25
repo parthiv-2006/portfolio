@@ -66,7 +66,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 
 /* ---- the book */
 /* Chrome leaves out part of the tilted paper behind anything fully solid, so whatever sits over the book is very slightly see-through. */
-.booked header{position:fixed;top:0;left:0;right:0;background:rgb(212 53 32/.99)}
+.booked header:has(.views){position:fixed;top:0;left:0;right:0;background:rgb(212 53 32/.99)}
 .booked .scroller{height:1100svh}
 .booked .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .booked .scene{display:block;position:absolute;inset:0;perspective:1700px;perspective-origin:61% 22%;user-select:none;-webkit-user-select:none}
