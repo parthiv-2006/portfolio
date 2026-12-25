@@ -611,7 +611,12 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .step.back:hover svg{transform:translateX(-4px)}
 .pages [aria-current]::before{background:var(--white)}
 
-@media (max-height:44em) and (min-width:64.01em){.booked .say .came{display:none}}
+/* a short laptop window: smaller first line, and the extras go before anything has to scroll */
+@media (min-width:64.01em){
+  .booked .say.tall{max-height:calc(100svh - 190px)}.booked .say.tall .lead{font-size:1.25rem;line-height:1.2}
+  .booked .tall :is(.choose>p,[data-spread=line] .go){display:none}
+}
+@media (max-height:44em) and (min-width:64.01em){.booked .say .came{display:none}.booked .say [data-spread=line] :is(.told,.why){min-height:0}}
 @media (max-width:64em){
   .booked header{padding:12px 16px 7px;gap:14px clamp(8px,3vw,12px);font-size:clamp(.8125rem,4.1vw,.9688rem)}
   .tag{height:16em;bottom:-8em;left:12em;padding:0 3.2em;gap:2.2em}
