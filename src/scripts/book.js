@@ -8,6 +8,7 @@ import { toss } from './confetti.js';
 import { planDay } from './plan.js';
 import { runner } from './run.js';
 import { copycat } from './copycat.js';
+import { jobFiles } from './folder.js';
 
 const root = document.documentElement;
 if (root.classList.contains('booked')) {
@@ -57,8 +58,8 @@ if (root.classList.contains('booked')) {
     run: { long: 0.9, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
     hike: { long: 1.2, ground: ridge, tilt: [66, 65], y: [0.2, 0.2], z: [30, 0], thing: [45, 16, 23], sway: 6 },
     guitar: { long: 1, ground: flat, tilt: [52, 49], y: [0.13, 0.1], z: [40, 0], thing: [14, 16, 23], sway: 3 },
-    read: { long: 1.3, ground: flat, tilt: [50, 47], y: [0.12, 0.13], z: [50, 0], thing: [92, 16, 23] },
-    travel: { long: 1.2, ground: flight, tilt: [61, 60], y: [0.17, 0.17], z: [50, 0], thing: [50, 7, 10], sway: 6 },
+    read: { long: 1.3, ground: flat, tilt: [50, 47], y: [0.12, 0.13], z: [50, 0], thing: [60, 16, 23] },
+    travel: { long: 1.2, ground: flight, tilt: [61, 60], y: [0.17, 0.17], z: [50, 0], thing: [77, 7, 10], sway: 6 },
     contact: { long: 0.6, ...word('hi', 50, 84), tilt: [54, 54], y: [0.15, 0.12], z: [60, 0] },
   };
   for (const [key, s] of Object.entries(spreads)) {
@@ -248,7 +249,7 @@ if (root.classList.contains('booked')) {
   $('.hill').setAttribute('d', `M0 25.6${hills.map(([x, y]) => `L${x} ${25 + y}`).join('')}V25.6Z`);
 
   // ---- the dot
-  const BALL = 2.5, LEG = 3, LINES = [0.8, 0.565, 0.33, 0.055];
+  const BALL = 2.5, LEG = 3, ROWS = [0.54, 0.055];
   const pos = { x: 50, d: 0, h: 0, legs: 0, size: 1 }, fly = { vy: 0, air: false };
   let hop = null, stride = 0, facing = 1, pace = 0, along = 0, row = 0;
   const big = () => (small ? 1.75 : 1.15);
@@ -256,7 +257,7 @@ if (root.classList.contains('booked')) {
   // Where the ground is under any point of this page.
   const floor = (x) => {
     const s = order[cur];
-    if ((s.key === 'read' && row < 3) || (s.key === 'plan' && planner?.stand())) return 0.6;
+    if ((s.key === 'read' && !row) || (s.key === 'plan' && planner?.stand())) return 0.6;
     const leap = s.key === 'foundry' && s.joined < 1 && x > GAP[0] && x < GAP[1] ? Math.sin(((x - GAP[0]) / (GAP[1] - GAP[0])) * Math.PI) * 13 : 0;
     return 1 - s.ground(x) - bend(x) + leap;
   };
@@ -273,8 +274,9 @@ if (root.classList.contains('booked')) {
       return { x: s.i.x, d: onThread(s), h: s.i.h * up - bend(s.i.x) - 1, legs: 0, size: last ? (small ? 1.7 : 1.5) : small ? 0.72 : 0.62 };
     }
     if (s.key === 'read') {
-      const part = (Math.min(0.9999, t) * 4) % 1, x = mix(8, end, clamp(part * 1.12));
-      return { x, d: row < 3 ? D * (1 - LINES[row]) + 4 : onThread(s), h: floor(x), legs: 1, size: big() };
+      // Two rows of panels, right to left. It stops before the last one, so it isn't standing on the words.
+      const part = (Math.min(0.9999, t) * 2) % 1, x = mix(end, row ? 50 : 8, clamp(part * 1.12));
+      return { x, d: row ? onThread(s) : D * (1 - ROWS[0]) + 4, h: floor(x), legs: 1, size: big() };
     }
     const spot = s.key === 'plan' && planner?.stand();
     if (spot) return { x: spot.x, d: spot.d, h: 0.6, legs: 1, size: big() };
@@ -406,7 +408,7 @@ if (root.classList.contains('booked')) {
   };
   const arriveOn = (s) => {
     if (s.key === 'leaseguard' && who === 'hiring') raise(100);
-    if (s.key === 'read') row = clamp(Math.floor(clamp(along * 1.04) * 4), 0, 3);
+    if (s.key === 'read') row = clamp(Math.floor(clamp(along * 1.04) * 2), 0, 1);
     if (s.key === 'contact') {
       count();
       s.up = 0;
@@ -443,7 +445,6 @@ if (root.classList.contains('booked')) {
       lid.goal = back();
       wake();
     }, forward ? 90 : 0);
-    if (order[cur].key === 'read') hear();
     settle();
     close();
     dress();
@@ -498,45 +499,20 @@ if (root.classList.contains('booked')) {
     return Object.assign(tick, { words, now: () => now, hold: (n) => ((held = along), pull(n)) });
   };
 
-  // A job's whole file, on a sheet of its own. Tapping a folder that's already up opens it too.
-  const file = document.createElement('dialog');
-  file.className = 'file';
-  file.setAttribute('aria-label', 'Job file');
-  document.body.append(file);
-  const openFile = (n) => {
-    const { words } = lift.experience, colour = ['white', 'blue', 'green', 'dark'].find((c) => folders[n].classList.contains(c)) ?? 'pink';
-    lift.experience.hold(n);
-    file.innerHTML = `<div class="top ${colour}"></div><div class="body" tabindex="-1"></div><p class="answers"><button data-turn="-1">Back</button><button data-turn="1">Next job</button><button data-turn="0">Close</button></p>`;
-    $('.top', file).append($('.who-when', words[n]).cloneNode(true));
-    $('.body', file).append($('.story', words[n]).cloneNode(true));
-    $('[data-turn="-1"]', file).disabled = !n;
-    $('[data-turn="1"]', file).disabled = n === words.length - 1;
-    file.dataset.n = n;
-    if (!file.open) file.showModal();
-    $('.body', file).focus({ preventScroll: true });
-  };
-  file.addEventListener('click', (e) => {
-    const by = e.target.closest('[data-turn]')?.dataset.turn;
-    if (by === '0' || e.target === file) file.close();
-    else if (by) openFile(Number(file.dataset.n) + Number(by));
-  });
-  // Scrolling beside the sheet would turn pages behind it.
-  file.addEventListener('wheel', (e) => e.target.closest('.body') || e.preventDefault(), { passive: false });
-
   // The shortlist. What someone ticks goes into the note they can take with them.
   const folders = $$('.folder'), cards = $$('.need:not(.ship)'), wants = new Set((keep.get('wants') ?? '').split('|').filter(Boolean)), asks = $$('[data-want]'), note = $('.takeaway'), list = $('.list');
   const listed = () => {
     asks.forEach((el, i) => {
       const yes = wants.has(el.dataset.want);
       el.setAttribute('aria-pressed', yes);
-      el.textContent = yes ? 'On your list' : 'Add to my list';
+      el.textContent = yes ? 'Ticked' : 'Tick this one';
       cards[i].classList.toggle('wanted', yes);
     });
     const picked = asks.filter((el) => wants.has(el.dataset.want)), proof = (el) => $('h3+p', el.closest('li')).textContent;
     note.dataset.copy = [note.dataset.head, ...(picked.length ? ['', 'What I was looking for:', ...picked.map((el) => `- ${el.dataset.want}: ${proof(el)}`)] : []), note.dataset.foot].join('\n');
-    note.dataset.label = note.textContent = picked.length ? 'Copy my list as a note' : 'Copy a summary';
+    note.dataset.label = note.textContent = picked.length ? 'Copy my list' : 'Copy a summary';
     list.hidden = !picked.length;
-    list.textContent = picked.length ? `You’re looking for someone who: ${picked.map((el) => el.dataset.want.toLowerCase()).join(', ')}.` : '';
+    list.textContent = picked.length ? `You ticked: ${picked.map((el) => el.dataset.want.toLowerCase()).join(', ')}.` : '';
   };
   const want = (i) => {
     const { want: name } = asks[i].dataset;
@@ -547,8 +523,10 @@ if (root.classList.contains('booked')) {
   };
   asks.forEach((el, i) => el.addEventListener('click', () => want(i)));
 
-  const lift = { experience: lifter('experience', folders, (i, again) => again && openFile(i)), needs: lifter('needs', cards, want) };
-  $('.file-open').addEventListener('click', () => openFile(Math.max(0, lift.experience.now())));
+  const lift = { experience: lifter('experience', folders, (i, again) => again && files.show(i)), needs: lifter('needs', cards, want) };
+  // The first click lifts a folder and the second opens it, so a double click does both.
+  const files = jobFiles({ $, folders, words: lift.experience.words, pick: lift.experience.hold });
+  $('.file-open').addEventListener('click', () => files.show(Math.max(0, lift.experience.now())));
   listed();
 
   // ---- the lease
@@ -601,7 +579,7 @@ if (root.classList.contains('booked')) {
     // It jumps if you matched. Otherwise the thread gives a little.
     if (right) jump();
     else kick(pos.x, 160);
-    fill(`<p><strong>${right ? 'Same as my checker.' : 'My checker disagrees.'}</strong> It gave this ${c.score} out of 10 for risk${c.problem ? ', a problem' : ', which is fair'}.</p>${quote(c).replace('"q"', '"q again"')}<p>${c.note}</p><p class="answers"><button class="solid" data-say="next">${game.n < 5 ? 'Next' : 'How did I do?'}</button></p>`);
+    fill(`<p><strong>${right ? 'The checker agrees with you.' : 'The checker disagrees.'}</strong> It gave this one ${c.score} out of 10 for risk, so it’s ${c.problem ? 'a problem' : 'fair'}.</p>${quote(c).replace('"q"', '"q again"')}<p>${c.note}</p><p class="answers"><button class="solid" data-say="next">${game.n < 5 ? 'Next' : 'How did I do?'}</button></p>`);
     card.querySelector('[data-say]').focus({ preventScroll: true });
   };
   $('.play')?.addEventListener('click', () => {
@@ -621,7 +599,7 @@ if (root.classList.contains('booked')) {
     mark(null);
     if (game.n < 5) return ask();
     raise(100);
-    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>I picked five of the close calls, so they’re harder than most.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
+    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>These were five of the close calls, so don’t feel bad.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
     $('a', card).focus({ preventScroll: true });
     if (game.right === 5) toss(card.getBoundingClientRect().left + card.offsetWidth / 2, card.getBoundingClientRect().top, 90);
     game = null;
@@ -642,7 +620,7 @@ if (root.classList.contains('booked')) {
   });
 
   // ---- six strings. They run away from you, so a finger crosses them sideways and the page still scrolls.
-  const wires = $$('.strings path'), fingers = $$('.finger'), chords = $$('[data-chord]'), mute = $('.mute');
+  const wires = $$('.strings path'), fingers = $$('.finger'), chords = $$('[data-chord]'), mute = $('.mute'), door = $('.door');
   const APART = 6.6, OPEN = [82.41, 110, 146.83, 196, 246.94, 329.63];
   // Frets for each string, thickest first. -1 isn't played.
   const shapes = { G: [3, 2, 0, 0, 0, 3], D: [-1, -1, 0, 2, 3, 2], Em: [0, 2, 2, 0, 0, 0], C: [-1, 3, 2, 0, 1, 0] };
@@ -682,8 +660,11 @@ if (root.classList.contains('booked')) {
     });
   mute.addEventListener('click', () => {
     quiet = !quiet;
-    mute.textContent = quiet ? 'Turn the sound on' : 'Mute it';
+    mute.textContent = quiet ? 'Open the door (sound on)' : 'Shut the door (mute)';
+    door.classList.toggle('shut', quiet);
   });
+  door.addEventListener('click', () => mute.click());
+  $('.laptop').addEventListener('click', () => $('.copycat').hidden || $('.copycat').click());
   const strum = $('.strum'), acrossIt = (e) => (e.offsetX / strum.offsetWidth) * 100;
   strum.addEventListener('pointerdown', (e) => {
     crossed = acrossIt(e);
@@ -738,10 +719,10 @@ if (root.classList.contains('booked')) {
     }
 
   // Down goes the sun, and the stars come out.
-  const dusk = $('.dusk'), night = () => {
+  const dusk = $('.dusk'), summit = $('.told', spreads.hike.say), night = () => {
     const dark = spreads.hike.el.classList.toggle('night');
     spreads.hike.wall.classList.toggle('night', dark);
-    dusk.textContent = dark ? 'Bring the sun back' : 'Pull the sun down';
+    dusk.textContent = dark ? 'Wait for morning' : 'Wait for sunset';
   };
   for (const el of [dusk, $('.sun'), $('.moon')]) el.addEventListener('click', night);
 
@@ -754,15 +735,16 @@ if (root.classList.contains('booked')) {
     leap({ ride: true, long: 0.95, high: 12, to: { x, d: d + 2, h: parseFloat(el.style.height) * 0.72 }, land: () => {
       been.add(i);
       el.classList.add('been');
-      told.textContent = been.size === 3 ? 'That’s all three. Where next?' : `${3 - been.size} more to see.`;
+      told.textContent = `${el.textContent.trim()}, for ${stops[i].dataset.food}. ${['', 'Two', 'One'][been.size] ? `${['', 'Two', 'One'][been.size]} more to go.` : 'That’s the whole list.'}`;
       if (been.size === 3 && !el.parentElement.classList.contains('toured')) el.parentElement.classList.add('toured'), burst(60);
       const after = home();
       facing = after.x < pos.x ? -1 : 1;
       leap({ ride: true, long: 0.95, high: 10, land: () => (facing = 1) });
     } });
   };
+  const stops = $$('button[data-place]');
   places.forEach((el, i) => el.addEventListener('click', () => visit(i)));
-  $$('button[data-place]').forEach((el, i) => {
+  stops.forEach((el, i) => {
     el.addEventListener('click', () => visit(i));
     el.addEventListener('focus', () => places[i].classList.toggle('focus', el.matches(':focus-visible')));
     el.addEventListener('blur', () => places[i].classList.remove('focus'));
@@ -837,7 +819,7 @@ if (root.classList.contains('booked')) {
     for (const el of outfits) el.classList.toggle('worn', el.dataset.who === who);
     for (const el of looks) el.dataset.view === who ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
     turner.textContent = shut ? 'Open the book' : 'Turn the page';
-    hello.textContent = shut ? 'Or pick up the cover and lift it.' : who === 'hiring' ? 'Good to meet you. My work comes first.' : who ? `Make yourself at home. There are ${ALL === 7 ? 'seven' : ALL} things to catch on the way.` : unsure;
+    hello.textContent = shut ? 'Or grab the cover and lift it.' : who === 'hiring' ? 'Nice to meet you. I’ve put my work first.' : who ? `Take your time. There are ${ALL === 7 ? 'seven' : ALL} things to catch along the way.` : unsure;
     count();
   };
   const pick = (next) => {
@@ -1075,14 +1057,14 @@ if (root.classList.contains('booked')) {
     const calm = !hop && was < 0;
     lift[s.key]?.();
     if (s.key === 'leaseguard' && !game && calm) raise(who === 'hiring' ? 100 : pos.x + 4);
-    if (s.key === 'hike' && calm && pos.x > 64) s.el.classList.add('top');
+    if (s.key === 'hike' && calm && pos.x > 64 && !s.el.classList.contains('top')) s.el.classList.add('top'), (summit.textContent = summit.dataset.top);
     if (s.key === 'read') {
-      const next = clamp(Math.floor(clamp(along * 1.04) * 4), 0, 3);
+      const next = clamp(Math.floor(clamp(along * 1.04) * 2), 0, 1);
       if (next !== row && !hop) {
         row = next;
         leap({ long: 0.45, high: small ? 16 : 10 });
       }
-      if (calm || row) for (const w of spoken) if (w.k < row || (w.k === row && w.x < pos.x + 3 && calm)) w.w.classList.add('up');
+      for (const p of panels) if (p.row < row || (p.row === row && calm && pos.x < p.x + 27)) p.el.classList.add('up');
     }
     if (s.key === 'guitar') {
       if (calm) cross(passed, pos.x, false);
@@ -1101,8 +1083,8 @@ if (root.classList.contains('booked')) {
     }
     return busy;
   };
-  let passed = 0, spoken = [];
-  const hear = () => (spoken = $$('.said').flatMap((el, k) => $$('span', el).map((w) => ({ w, k, x: w.offsetLeft / em + 6 }))));
+  let passed = 0;
+  const panels = $$('.panel').map((el) => ({ el, row: Number(el.dataset.row), x: parseFloat(el.style.left) + 22 }));
   function wake() {
     if (frame || printing) return;
     if (performance.now() - last > 100) last = performance.now() - 16;
@@ -1152,12 +1134,8 @@ if (root.classList.contains('booked')) {
       e.preventDefault();
       return e.repeat || jump();
     }
-    if (file.open) {
-      const to = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = Number(file.dataset.n) + to;
-      if (to && folders[n]) openFile(n);
-      return;
-    }
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (files.open()) return by && files.turn(by);
     if (!by || opening || e.altKey || e.metaKey || e.ctrlKey || !order[cur + by]) return;
     e.preventDefault();
     go(order[cur + by].key);
@@ -1171,7 +1149,6 @@ if (root.classList.contains('booked')) {
     seen = innerWidth;
     const here = order[cur].key;
     measure();
-    hear();
     fit();
     if (cur) go(here, along);
     cam.set = false;
@@ -1229,8 +1206,6 @@ if (root.classList.contains('booked')) {
   route();
   seen = innerWidth;
   ink();
-  hear();
-  document.fonts.ready.then(() => order[cur].key === 'read' && hear());
   // Straight to the open book.
   const straightIn = () => {
     keep.set('opened', '1');
@@ -1244,7 +1219,6 @@ if (root.classList.contains('booked')) {
     show();
     ink();
     pose(0);
-    if (order[cur].key === 'read') hear();
     Object.assign(pos, home());
     dot.style.visibility = 'visible';
     wake();
