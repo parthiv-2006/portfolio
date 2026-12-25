@@ -33,6 +33,7 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 - Pages a route doesn't use are taken out of the document, not hidden. Hidden ones upset Firefox's layering and keep their buttons in the tab order.
 - The book remembers its own place for reload and Back (`place` in sessionStorage). Printing swaps to the plain page.
 - Write transforms straight to elements in `book.js`. Setting them through variables on `.book` restyles all of it every frame.
+- Safari scrolls `overflow:hidden` boxes when focus moves inside them, even with `preventScroll`. The job file uses `overflow:clip` for that.
 - Fingers: across the thread or strings plucks them, up and down always scrolls (`touch-action: pan-y`).
 
 Check 360, 390, 820 and 1440 wide, a short phone (375x553), both routes, Firefox and Safari, and the plain page before calling a visual change done.
