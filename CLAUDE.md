@@ -3,7 +3,7 @@
 Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` deploys to the live site, so work on a branch and share the preview first.
 
 - Home page copy: `src/data/home.json`
-- The words of the home page: `src/components/Words.astro`. The paper: `src/components/Scene.astro` and `Paper.astro`. What moves it: `src/scripts/book.js`
+- The words of the home page: `src/components/Words.astro`. The paper: `src/components/Scene.astro` and `Paper.astro`. What moves it: `src/scripts/book.js`. The games: `plan.js`, `run.js`, `copycat.js`
 - Case studies: `src/content/work/*.md`. `published: false` hides one everywhere.
 - Shared colours and project pages: `src/styles/global.css`. The book: `src/styles/book.css`
 - Resume: `public/parthiv-paul-resume.pdf`. Keep its titles and dates the same as the site.
@@ -12,13 +12,16 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 - This repo is public. Don't commit private notes, client names or drafts.
 - Never add a fact, number or quote that Parthiv hasn't confirmed. Hobbies are travel, hiking, guitar and reading, with no invented places, books or songs.
 - The one idea is a pop-up book with one thread through it, and a dot that walks the thread. The dot is the one on the i in the name. It dresses up as whoever is reading, and ends as the dot on the i in "hi".
-- Two routes: "I'm hiring" and "I'm just looking". Nobody has to pick, scrolling always works, and the resume and menu are always one tap away. `/?for=hiring` skips the opening and starts dressed for hiring. `/?plain` is the plain page.
+- The cover stays shut until someone opens it, and no page turns by itself. The words "Open the book" stay on the cover the whole time.
+- Three views: hiring, just looking and plain. The switcher is in the header of every page and keeps you on the same topic. Nobody has to pick, scrolling always works once the book is open, and the resume and menu are always one tap away. `/?for=hiring` and `/?for=looking` skip the opening. `/?plain` is the plain page, and it's remembered for the visit.
+- `experience` in `home.json` is written up from Parthiv's resume and notes. Velox says only what the public resume says: no client, screenshots or tree counts. The tree puzzle is a toy and has to say so.
+- On the hiring route the Foundry puzzle comes before anything that gives its answer away.
 - `Words.astro` is a whole page by itself. It's what people get without JavaScript, with reduced motion, with `?plain`, and on a phone held sideways. Anything that only makes sense beside the book gets `book-only`.
 - White on `--red` has to stay above 4.5:1 for small text, so don't lighten the red. The same red is written out in `Paper.astro`, `Scene.astro`, `Base.astro`, `confetti.js`, `book.css` and `favicon.svg`.
 - Orange (`--orange`) only means "a problem in a lease". Literata (`--lease`) is only for words quoted from a lease.
 - `src/data/clauses.json` holds LeaseGuard’s real test clauses and scores. Change them only if the real test set or scorer changes. The Foundry drawings are illustrations and have to say so.
 - Cut paper look: flat colour, white edges, square corners. No rounded cards, tags, gradients or fade-ins. No animation libraries or UI kits.
-- Page turns are timed, never tied to scroll position. Nothing loops, and nothing makes a sound until someone plucks a string.
+- Page turns are timed, never tied to scroll position. Nothing loops, and nothing makes a sound until someone plays the guitar page. The run only moves after someone presses start.
 - One solid button per page of the book at most (`.button`). Everything else is a link or part of the paper.
 - Plain words, first person, no em dashes.
 
