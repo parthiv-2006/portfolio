@@ -11,7 +11,7 @@ export const runner = ({ $, $$, page, view, wake, stumble, best }) => {
   const next = (after) => after + speed * 0.72 + 20 + Math.random() * 34;
   const begin = () => {
     on = true;
-    speed = 46;
+    speed = 52;
     gone = 0;
     at = [];
     for (let i = 0; i < blades.length; i++) at.push(i ? next(at[i - 1]) : 112);
@@ -36,14 +36,15 @@ export const runner = ({ $, $$, page, view, wake, stumble, best }) => {
     // Answers true while there's something to animate.
     tick: (dt, dot) => {
       if (!on) return false;
-      speed = Math.min(98, 46 + gone * 0.055);
+      speed = Math.min(104, 52 + gone * 0.055);
       gone += speed * dt;
       at = at.map((x) => x - speed * dt);
       at.forEach((x, i) => x < -14 && (at[i] = next(Math.max(...at))));
       place();
       score.textContent = count();
-      const tall = view().small ? 13.5 : 10;
-      if (at.some((x) => Math.abs(x - dot.x) < tall * 0.3 + dot.wide * 0.6 && dot.h < tall * 0.56)) {
+      // The first few pairs are forgiving.
+      const tall = view().small ? 13.5 : 10, near = (tall * 0.3 + dot.wide * 0.6) * Math.min(1, 0.65 + gone * 0.0007);
+      if (at.some((x) => Math.abs(x - dot.x) < near && dot.h < tall * 0.56)) {
         const n = count(), before = best.get();
         if (n > before) best.set(n);
         stop(n > before && before ? `Snip. ${n} stitches, your best yet.` : `Snip. You lasted ${n} ${n === 1 ? 'stitch' : 'stitches'}.${before > n ? ` Your best is ${before}.` : ''}`);
