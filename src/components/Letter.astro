@@ -10,6 +10,7 @@ const { email } = Astro.props;
   <dialog class="letter" aria-labelledby="letter-hi" data-service={service} data-template={template} data-key={key} data-to={email}>
     <div class="desk" tabindex="-1">
       <p class="sr" role="status"></p>
+      <p class="slowly" aria-hidden="true">Still sending</p>
       <form class="writing">
         <svg class="postage" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D3FC0" d="M0 0H24V24H0Z" /><path fill="#F6BFCB" d="M3 3H21V21H3Z" /><path fill="#0D5A4C" d="M3 21 9.6 9.4 13.4 15.4 15.6 12.6 21 21Z" /><ellipse cx="16.6" cy="7.4" rx="2" ry="2" fill="#D43520" /></svg>
         <p id="letter-hi" class="lead">Hi Parthiv,</p>

@@ -214,5 +214,7 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
 .folded .desk{transform:none!important}
 .folded .writing,.folded .desk i{visibility:hidden!important}
 .folded .darted{visibility:visible}
+.slowly{display:none;position:absolute;left:0;right:0;top:calc(50% + 110px);text-align:center;color:var(--white);font-weight:650}
+.slow.folded .slowly{display:block}
 @media (max-width:40em){.letter[open]{align-items:start;padding-top:16px}.writing textarea{height:clamp(96px,25dvh,224px);margin-top:18px}.writing .from{margin-top:12px}.postage{width:44px}.writing .reply{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.letter[open] .desk{animation:none}}

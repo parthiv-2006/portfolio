@@ -21,8 +21,8 @@ if (box?.showModal) {
     const draft = keep.get();
     words.value ||= draft.words || link.dataset.letter || '';
     from.value ||= draft.from || '';
-    say(draft.going && words.value ? 'This one may have sent already.' : '');
     box.showModal();
+    say(draft.going && words.value ? 'This one may have sent already.' : '');
     fit();
     words.focus({ preventScroll: true });
     words.setSelectionRange(words.value.length, words.value.length);
@@ -65,14 +65,23 @@ if (box?.showModal) {
   box.addEventListener('click', (e) => e.target === box && pressed === box && !sending && shut());
   box.addEventListener('cancel', (e) => (e.preventDefault(), sending || shut()));
   // Some browsers let a few presses of Escape through whatever the page says. A letter on its way has to come back with an answer.
-  box.addEventListener('close', () => sending && (box.showModal(), post.focus({ preventScroll: true })));
+  box.addEventListener('close', () => {
+    if (sending) return box.showModal(), post.focus({ preventScroll: true });
+    box.style.removeProperty('--tall');
+    box.style.top = '';
+  });
   box.addEventListener('input', () => keep.set({ words: words.value, from: from.value }));
   // Arrow keys and space belong to the letter here, and scrolling beside it would turn pages behind it.
   addEventListener('keydown', (e) => {
     if (!box.open) return;
     e.stopPropagation();
     if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab') return;
-    if (sending || (e.key !== 'Escape' && !box.contains(e.target))) e.preventDefault();
+    if (sending || (e.key !== 'Escape' && !box.contains(e.target))) return e.preventDefault();
+    // Away from the words these keys would scroll the book, so they scroll the letter.
+    const by = { ArrowUp: -40, ArrowDown: 40, ArrowLeft: 0, ArrowRight: 0, PageUp: -300, PageDown: 300, Home: -1e4, End: 1e4, ' ': 300 }[e.key];
+    if (by === undefined || e.target === words || e.target === from || (e.key === ' ' && e.target.closest('button'))) return;
+    e.preventDefault();
+    form.scrollBy(0, by);
   }, true);
   const still = (e) => {
     if (e.ctrlKey || e.touches?.length > 1) return;
@@ -176,7 +185,9 @@ if (box?.showModal) {
       if (view && innerHeight - view.height > 100) await wait(400);
       await fold();
     }
-    const answer = await going;
+    const slow = setTimeout(() => (box.classList.add('slow'), say('Still sending')), 4500), answer = await going;
+    clearTimeout(slow);
+    box.classList.remove('slow');
     if (answer !== 'sent') {
       unfold();
       lock(false);
