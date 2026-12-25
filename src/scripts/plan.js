@@ -84,7 +84,9 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
       told.textContent = left === 1 ? 'One tree to go.' : `${left} trees to go.`;
       return leap({ long: 0.45, high: 9 });
     }
-    longer = Math.round((round(order) / round(shortest()) - 1) * 100);
+    // A hair longer is still longer.
+    const over = round(order) / round(shortest()) - 1;
+    longer = over < 1e-6 ? 0 : Math.max(1, Math.round(over * 100));
     told.textContent = longer ? `Your trip is ${longer}% longer than the shortest one.` : 'You found the shortest trip. Nice.';
     show.hidden = !longer;
     goes++;
