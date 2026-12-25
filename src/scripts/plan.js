@@ -76,7 +76,7 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
     const mine = longer, best = shortest();
     wipe();
     showing = true;
-    show.hidden = true;
+    show.hidden = again.hidden = true;
     told.textContent = 'Watch the dot.';
     const next = (n) => {
       if (!showing) return;
