@@ -30,6 +30,12 @@ const schema = {
     (() => {
       const root = document.documentElement, query = new URLSearchParams(location.search);
       let plain = query.has('plain');
+      // Back to the closed cover, as if they'd just arrived.
+      if (query.has('cover')) {
+        try { for (const key of ['view', 'opened', 'outfit', 'place']) sessionStorage.setItem(key, ''); } catch {}
+        history.replaceState(null, '', '/');
+        plain = false;
+      }
       // Whoever picked the plain page keeps it until they pick something else.
       try {
         if (plain) sessionStorage.setItem('view', 'plain');

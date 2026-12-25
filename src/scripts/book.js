@@ -384,17 +384,20 @@ if (root.classList.contains('booked')) {
   };
   // The page just turned stands up as the wall. The ones before it, and the cover, lean back behind it.
   const rest = (i) => (i >= cur ? 0 : i === cur - 1 ? 95 : 101);
-  const back = () => (cur ? 105 : 97);
+  const back = () => (opening?.phase === 'closing' ? AJAR : cur ? 105 : 97);
+  const arrow = (word) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${word === 'Next' ? 'M3 10H16M10 4 16 10 10 16' : 'M17 10H4M10 4 4 10 10 16'}" /></svg>`;
   const settle = () => {
     stage.dataset.page = order[cur].key;
     for (const s of Object.values(spreads)) s.say.classList.toggle('on', s === order[cur]);
     order.forEach((s, i) => (i === cur ? s.link.setAttribute('aria-current', 'page') : s.link.removeAttribute('aria-current')));
     for (const [el, s, word] of [[backward, order[cur - 1], 'Back'], [onward1, order[cur + 1], 'Next']]) {
-      el.hidden = !s;
+      el.hidden = !s && el !== backward;
+      // Back from the first page is the cover.
+      if (!s && el === backward) (el.href = '/?cover'), (el.ariaLabel = 'Back to the cover'), (el.innerHTML = `<b>Back to the cover</b>${arrow(word)}`);
       if (!s) continue;
       el.href = s.link.href;
       el.ariaLabel = `${word}: ${title(s)}`;
-      el.innerHTML = `<b>${word}: ${title(s)}</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${word === 'Next' ? 'M3 10H16M10 4 16 10 10 16' : 'M17 10H4M10 4 4 10 10 16'}" /></svg>`;
+      el.innerHTML = `<b>${word}: ${title(s)}</b>${arrow(word)}`;
     }
     fit();
     // The page goes in the browser's history too, so Back finds it even where the browser doesn't say it was Back.
@@ -813,11 +816,12 @@ if (root.classList.contains('booked')) {
     });
   }
   // ---- getting dressed
-  const outfits = $$('.layer.outfit'), looks = $$('[data-view]'), turner = $('.turn'), hello = $('.choose p', spreads.name.say), unsure = hello.textContent;
+  const outfits = $$('.layer.outfit'), looks = $$('[data-view]'), lidLink = $('.to-cover'), turner = $('.turn'), hello = $('.choose p', spreads.name.say), unsure = hello.textContent;
   const dress = () => {
     clothes.setAttribute('href', who ? `#${who}` : '');
     for (const el of outfits) el.classList.toggle('worn', el.dataset.who === who);
     for (const el of looks) el.dataset.view === who ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
+    shut ? lidLink.setAttribute('aria-current', 'true') : lidLink.removeAttribute('aria-current');
     turner.textContent = shut ? 'Open the book' : 'Turn the page';
     hello.textContent = shut ? 'Or grab the cover and lift it.' : who === 'hiring' ? 'Nice to meet you. I’ve put my work first.' : who ? `Take your time. There are ${ALL === 7 ? 'seven' : ALL} things to catch along the way.` : unsure;
     count();
@@ -859,6 +863,12 @@ if (root.classList.contains('booked')) {
       dress();
       leap({ long: 0.5, high: 14, land: () => ((fly.air = true), (fly.vy = 30)) });
     });
+  for (const el of [lidLink, backward])
+    el.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !el.href.endsWith('?cover')) return;
+      e.preventDefault();
+      closeUp();
+    });
   for (const el of outfits) el.addEventListener('click', () => pick(el.dataset.who));
   for (const el of $$('[data-pick]')) {
     const paper = outfits.find((o) => o.dataset.who === el.dataset.pick);
@@ -891,26 +901,35 @@ if (root.classList.contains('booked')) {
       o.since = 0;
     } else if (o.phase === 'out') {
       const t = clamp(o.since / OUT);
-      pos.x = mix(o.from.x, small ? 87 : 84, smooth(t));
-      pos.d = mix(o.from.d, D + (small ? 15 : 9), smooth(t));
+      pos.x = mix(o.from.x, beside().x, smooth(t));
+      pos.d = mix(o.from.d, beside().d, smooth(t));
       pos.legs = t;
       pos.h = mix(o.from.h, 0, t) + Math.sin(t * Math.PI) * 16;
       pos.size = mix(0.3, big(), smooth(clamp(t * 2)));
       facing = -1;
       if (t < 1) return;
-      // The cover comes up a little by itself, and that's all it does.
-      o.phase = 'shut';
       o.skip.remove();
       rate = 1;
-      root.classList.add('shut');
-      lid.goal = AJAR;
-      o.nudges = [600, 3600, 8600].map((wait) => setTimeout(() => {
-        if (grip !== null) return;
-        lid.speed += 88;
-        pos.hop = 1;
-        wake();
-      }, wait));
+      waiting();
       if (o.eager) openUp();
+    } else if (o.phase === 'closing') {
+      if (hop || was >= 0 || lid.angle > AJAR + 1.5) return;
+      // It's down. Undress, put the pages back the way they were, and wait to be opened again.
+      shut = true;
+      who = null;
+      for (const key of ['opened', 'outfit', 'place']) keep.set(key, '');
+      cur = along = 0;
+      route();
+      for (const s of order) s.goal = s.angle = s.speed = 0;
+      spreads.name.up = 0;
+      settle();
+      dress();
+      show();
+      ink();
+      try { history.replaceState(history.state, '', '/'); } catch {}
+      for (const type of hurriers) addEventListener(type, hurry, { capture: true, passive: true });
+      waiting();
+      turner.focus({ preventScroll: true });
     } else if (o.phase === 'shut') {
       if (pos.hop > 0) pos.hop = Math.max(0, pos.hop - dt * 2.6);
       pos.h = Math.sin((pos.hop ?? 0) * Math.PI) * 6;
@@ -921,6 +940,33 @@ if (root.classList.contains('booked')) {
       o.phase = 'in';
       leap({ long: 0.6, high: small ? 30 : 22, land: opened });
     }
+  };
+  // Where the dot waits while the cover is shut.
+  const beside = () => ({ x: small ? 87 : 84, d: D + (small ? 15 : 9), h: 0, legs: 1, size: big() });
+  // The cover comes up a little by itself, and that's all it does.
+  const waiting = () => {
+    const o = opening;
+    o.phase = 'shut';
+    o.at = performance.now();
+    root.classList.add('shut');
+    lid.goal = AJAR;
+    o.nudges = [600, 3600, 8600].map((wait) => setTimeout(() => {
+      if (grip !== null) return;
+      lid.speed += 88;
+      pos.hop = 1;
+      wake();
+    }, wait));
+  };
+  // Back to the closed cover, from any page.
+  const closeUp = () => {
+    if (opening) return;
+    if (cur) go('name');
+    opening = { phase: 'closing', since: 0 };
+    if (cur) turn(0);
+    lid.goal = AJAR;
+    rising = false;
+    facing = -1;
+    leap({ over: true, long: 0.8, high: small ? 34 : 24, to: beside() });
   };
   const AJAR = 9, hurriers = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
   let grip = null;
@@ -967,7 +1013,7 @@ if (root.classList.contains('booked')) {
     if (phase === 'gather' || phase === 'out') {
       rate = 7;
       if (onward) opening.eager = true;
-    } else if (phase === 'shut' && onward) openUp();
+    } else if (phase === 'shut' && onward && performance.now() - opening.at > 700) openUp();
   };
   // The cover can be picked up by hand. Let go too soon and it drops.
   const outside = $('.outside');
@@ -994,7 +1040,7 @@ if (root.classList.contains('booked')) {
   const enter = (key) => {
     opening?.dots?.stop();
     settleIn();
-    opening = null;
+    opening = hop = null;
     rising = false;
     rate = 1;
     route();
@@ -1048,7 +1094,7 @@ if (root.classList.contains('booked')) {
       swing(dt);
       busy = true;
     }
-    if (!opening || opening.phase === 'in') busy = moveDot(dt) || busy;
+    if (!opening || opening.phase === 'in' || (opening.phase === 'closing' && hop)) busy = moveDot(dt) || busy;
     if (was >= 0 && !hop && (turning += dt) > 0.12) {
       was = -1;
       show();

@@ -69,6 +69,7 @@ const image = new URL(ogImage, Astro.site).href;
         <a href={`${to}#contact`}>Contact</a>
       </nav>
       <nav class="views" aria-label="Ways to see this site">
+        <a class="to-cover" href="/?cover" aria-label="Back to the cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2H21V22H4Z" fill="#F6BFCB" stroke="#FFFDF8" stroke-width="1.6" /><path d="M4 15V22H11Z" fill="#1D3FC0" /><path d="M8 7H16M8 10.6H13" stroke="#D43520" stroke-width="2.2" /></svg>Cover</a>
         {views.map(([id, text, href]) => (
           <a href={href} data-view={id}>{id !== 'plain' && <svg viewBox="-20 -21 42 42" aria-hidden="true"><circle r="10" /><use href={`#${id}`} x="-24" y="-24" width="48" height="48" /></svg>}{text}{id === 'looking' && <b class="tally" hidden></b>}</a>
         ))}

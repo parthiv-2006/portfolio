@@ -3,7 +3,7 @@ const dot = document.querySelector('.stroll svg'), legs = dot.querySelector('.le
 let who = null, view = null, page = '', waiting = false, before = 0;
 try {
   who = sessionStorage.getItem('outfit');
-  view = sessionStorage.getItem('view') ?? who;
+  view = sessionStorage.getItem('view') || who;
   [page] = (sessionStorage.getItem('place') ?? '').split(' ');
 } catch {}
 document.querySelector(`[data-view="${view}"]`)?.setAttribute('aria-current', 'true');
