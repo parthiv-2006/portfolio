@@ -91,7 +91,7 @@
         "group": "now",
         "role": "Software Engineer",
         "dates": "Jul to Sep 2026",
-        "big": "2 hours down to 20 minutes",
+        "big": "2 hours to under 20 minutes",
         "lead": "An operations supervisor spent about two hours a day planning crews. I was the only developer on the tool that took it over.",
         "did": [
           "Mapped how the supervisor planned each day, by hand and in an older tool, and turned it into requirements for a route planner.",
@@ -121,8 +121,8 @@
         "group": "now",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "big": "Payments that file themselves",
-        "lead": "I connected Stripe to a team of AI accounting agents, so they could work from live payment data.",
+        "big": "Stripe data for AI agents",
+        "lead": "I connected Stripe to a set of AI accounting agents, so they could work from live payment data.",
         "did": [
           "Built 12 tools the agents can use to look up charges, invoices, subscriptions and disputes.",
           "Built the part that checks each payment event is genuine and sends it to the right agent. It handles 12 types of event."
