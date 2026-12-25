@@ -63,7 +63,7 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
       return leap({ long: 0.45, high: 9 });
     }
     longer = Math.round((round(order) / round(shortest()) - 1) * 100);
-    told.textContent = longer ? `Done. Your trip is ${longer}% longer than the shortest one.` : 'That’s the shortest trip there is. Nicely planned.';
+    told.textContent = longer ? `Your trip is ${longer}% longer than the shortest one.` : 'You found the shortest trip. Nice.';
     show.hidden = !longer;
     leap({ long: 0.45, high: 9, land: () => {
       draw(at.length, i, -1);

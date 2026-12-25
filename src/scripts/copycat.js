@@ -1,6 +1,7 @@
 // A tune that gets one chord longer every time you play it back.
 export const copycat = ({ $, page, press, toss }) => {
   const told = $('.told', page.say), start = $('.copycat', page.say), names = ['G', 'D', 'Em', 'C'];
+  const ask = told.textContent;
   let tune = [], heard = 0, mode = null, timer = 0;
   const later = (go, wait) => (timer = setTimeout(go, wait));
 
@@ -47,12 +48,12 @@ export const copycat = ({ $, page, press, toss }) => {
       if (++heard < tune.length) return;
       if (tune.length === 8) {
         toss(120);
-        return stop('Eight in a row. We should start a band.');
+        return stop('Eight in a row. You’re better at this than me.');
       }
       mode = 'listen';
-      told.textContent = ['Yes.', 'That’s it.', 'Good ear.', 'Still with me.'][tune.length % 4];
+      told.textContent = ['Yep.', 'That’s it.', 'Nice.', 'Got it.'][tune.length % 4];
       later(more, 900);
     },
-    leave: () => mode && (press(null), stop('Pick a chord, or strum the strings yourself.')),
+    leave: () => mode && (press(null), stop(ask)),
   };
 };
