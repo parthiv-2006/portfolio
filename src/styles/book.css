@@ -319,6 +319,9 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .cutter::before,.snips i{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.6em dashed var(--ink);margin-left:-.3em}
 .snips i{bottom:19em}
 .snips svg{position:absolute;left:50%;bottom:0;width:14em;height:20em;margin-left:-7em}
+/* the handles sit over the thread, and here they matter more than plucking it */
+[data-leaf=line] .grab,.risk{pointer-events:none}
+.snips::after{content:"";position:absolute;inset:60% -5em -4em}
 .snips g{transition:transform .15s}.snips g:nth-child(1){transform:rotate(9deg)}.snips g:nth-child(2){transform:rotate(-9deg)}
 .snips:is(:hover,.held) g:nth-child(1){transform:rotate(-9deg)}.snips:is(:hover,.held) g:nth-child(2){transform:rotate(9deg)}
 .snips path{fill:var(--ink);stroke:var(--white);stroke-width:1;stroke-linejoin:round}

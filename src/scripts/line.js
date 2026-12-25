@@ -3,7 +3,7 @@ export const drawLine = ({ $, $$, page, clauses, wake, kick }) => {
   const stacks = $$('.pile', page.el), cutters = [$('.cutter', page.el), $('.snips', page.el)], slide = $('input', page.say), told = $('.told', page.say), why = $('.why', page.say);
   const reasons = JSON.parse(why.dataset.why), problems = clauses.filter((c) => c.problem), fair = clauses.filter((c) => !c.problem);
   const left = stacks.map((el) => parseFloat(el.style.left)), wide = left[1] - left[0];
-  let cut = Number(slide.value), held = false;
+  let cut = Number(slide.value), held = null;
   const x = () => left[cut - 1] - (wide - parseFloat(stacks[0].style.width)) / 2;
 
   const say = () => {
@@ -30,26 +30,36 @@ export const drawLine = ({ $, $$, page, clauses, wake, kick }) => {
   };
 
   // The paper is tilted, so the nearest gap is found from where the stacks are on the screen.
+  const gaps = () => stacks.map((el) => el.getBoundingClientRect().left);
   const nearest = (at) => {
-    const edges = stacks.map((el) => el.getBoundingClientRect().left);
+    const edges = gaps();
     return 1 + edges.reduce((best, edge, i) => (Math.abs(edge - at) < Math.abs(edges[best] - at) ? i : best), 0);
   };
-  const grip = (on) => {
-    held = on;
-    for (const el of cutters) el.classList.toggle('held', on);
+  const grip = (hold) => {
+    held = hold;
+    for (const el of cutters) el.classList.toggle('held', !!hold);
   };
   for (const el of cutters) {
     el.addEventListener('pointerdown', (e) => {
-      grip(true);
+      if (e.button) return;
+      // The scissors stay the same distance from the finger, so picking them up doesn't move them.
+      grip({ x: e.clientX, y: e.clientY, off: e.clientX - gaps()[cut - 1] });
       try { el.setPointerCapture(e.pointerId); } catch {}
     });
-    el.addEventListener('pointermove', (e) => held && set(nearest(e.clientX)));
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, () => grip(false));
+    el.addEventListener('pointermove', (e) => {
+      if (!held) return;
+      // Nothing moves until it's clearly sideways. Up and down is scrolling.
+      const far = Math.abs(e.clientX - held.x);
+      if (!held.going && (far < 6 || far < Math.abs(e.clientY - held.y))) return;
+      held.going = true;
+      set(nearest(e.clientX - held.off));
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(type, () => grip(null));
   }
   // Tapping a stack brings the scissors to it.
   stacks.forEach((el, i) => el.addEventListener('click', () => set(i + 1)));
   slide.addEventListener('input', () => set(Number(slide.value)));
   draw();
 
-  return { x, leave: () => grip(false) };
+  return { x, leave: () => grip(null) };
 };
