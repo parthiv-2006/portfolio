@@ -8,7 +8,8 @@ try {
 } catch {}
 document.querySelector(`[data-view="${view}"]`)?.setAttribute('aria-current', 'true');
 // Back to the page of the book they came from.
-const back = document.querySelector('.return');
+const back = document.querySelector('.return'), slug = location.pathname.match(/^\/work\/([^/.]+)/)?.[1];
+if (slug && view === 'plain') (back.href = `/#${slug}`), (back.textContent = 'Back to where you were');
 if (page && page !== 'name' && view !== 'plain') (back.href = `/#${page}`), (back.textContent = 'Back to where you were');
 if (who === 'hiring' || who === 'looking') dot.querySelector('use').setAttribute('href', `#${who}`);
 const walk = () => {
