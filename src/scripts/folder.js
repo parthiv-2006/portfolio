@@ -7,7 +7,7 @@ export const jobFiles = ({ $, folders, words, pick }) => {
   const box = document.createElement('dialog');
   box.className = 'file';
   document.body.append(box);
-  let moves = [], away = null, n = 0;
+  let moves = [], away = null, n = 0, opened = 0;
   const small = matchMedia('(max-width: 64em)');
   const paper = (i) => ['white', 'blue', 'green', 'dark'].find((c) => folders[i].classList.contains(c)) ?? 'pink';
 
@@ -15,9 +15,9 @@ export const jobFiles = ({ $, folders, words, pick }) => {
     const title = $('.who-when', words[i]).innerHTML, big = $('em', folders[i]).textContent, pic = $('.pic', words[i]).outerHTML, name = $('h3', words[i]).textContent;
     box.setAttribute('aria-label', `${name}, job file`);
     box.innerHTML = `<div class="folio" data-paper="${paper(i)}"><div class="rear"><b>${name}</b></div>
+      <div class="flap"><div class="front" aria-hidden="true"><em>${big}</em>${pic}</div><div class="inner">${pic}<p class="big">${big}</p><div>${title}</div></div></div>
       <div class="paper"><div class="top">${pic}<div>${title}</div></div><div class="body" tabindex="-1">${$('.story', words[i]).outerHTML}</div>
-      <p class="answers"><button data-turn="-1">Back</button><button data-turn="1">Next job</button><button data-turn="0">Close</button></p></div>
-      <div class="flap"><div class="front" aria-hidden="true"><em>${big}</em>${pic}</div><div class="inner">${pic}<p class="big">${big}</p><div>${title}</div></div></div></div>`;
+      <p class="answers"><button data-turn="-1">Back</button><button data-turn="1">Next job</button><button data-turn="0">Close</button></p></div></div>`;
     $('[data-turn="-1"]', box).disabled = !i;
     $('[data-turn="1"]', box).disabled = i === words.length - 1;
   };
@@ -48,12 +48,11 @@ export const jobFiles = ({ $, folders, words, pick }) => {
   };
   const show = (i) => {
     const turning = box.open;
-    // Taken before the folder is put back, because it's the one on screen.
     n = i;
     pick(i);
     drop();
     fill(i);
-    if (!turning) box.showModal();
+    if (!turning) (box.showModal(), (opened = performance.now()));
     away = folders[i];
     if (turning) $('.paper', box).animate([{ transform: 'translateY(60px) rotate(2deg)' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.3,1.4,.5,1)' });
     else moves = plan();
@@ -78,12 +77,19 @@ export const jobFiles = ({ $, folders, words, pick }) => {
   box.addEventListener('close', drop);
   box.addEventListener('cancel', (e) => (e.preventDefault(), hide()));
   box.addEventListener('click', (e) => {
+    // The raised folder opens on the first click, so the second half of a double click lands here.
+    if (e.detail && performance.now() - opened < 500) return;
     const by = e.target.closest('[data-turn]')?.dataset.turn;
     if (by === '0' || e.target === box || e.target.matches('.folio')) hide();
     else if (by) show(n + Number(by));
   });
-  // Scrolling beside the file would turn pages behind it.
-  box.addEventListener('wheel', (e) => e.target.closest('.body') || e.preventDefault(), { passive: false });
+  // Scrolling beside the file, or on one too short to scroll, would turn pages behind it.
+  const still = (e) => {
+    const body = e.target.closest('.body');
+    if (!body || body.scrollHeight <= body.clientHeight) e.preventDefault();
+  };
+  box.addEventListener('wheel', still, { passive: false });
+  box.addEventListener('touchmove', still, { passive: false });
 
   return { show, open: () => box.open, turn: (by) => words[n + by] && show(n + by) };
 };

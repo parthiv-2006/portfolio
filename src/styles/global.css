@@ -166,7 +166,7 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
 /* There's no book here, so there's nothing to switch to. */
 @media (prefers-reduced-motion:reduce),(max-height:479px){.views{display:none}header:has(.views){top:0}}
 @media print{
-  header,footer,.stroll,.nextcase,.pages,.skip,.crowd{display:none!important}
+  header,footer,.stroll,.nextcase,.pages,.skip,.crowd,.file{display:none!important}
   html,body,.green,.pink,.blue,html .say section{background:none!important;color:#000!important}
   h2,h3,dt{break-after:avoid}
   html .drawn.pairs path:not(.smile){stroke:#000}

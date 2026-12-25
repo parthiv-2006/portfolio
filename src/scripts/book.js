@@ -249,7 +249,7 @@ if (root.classList.contains('booked')) {
   $('.hill').setAttribute('d', `M0 25.6${hills.map(([x, y]) => `L${x} ${25 + y}`).join('')}V25.6Z`);
 
   // ---- the dot
-  const BALL = 2.5, LEG = 3, ROWS = [0.54, 0.055];
+  const BALL = 2.5, LEG = 3, ROW = 0.54;
   const pos = { x: 50, d: 0, h: 0, legs: 0, size: 1 }, fly = { vy: 0, air: false };
   let hop = null, stride = 0, facing = 1, pace = 0, along = 0, row = 0;
   const big = () => (small ? 1.75 : 1.15);
@@ -276,7 +276,7 @@ if (root.classList.contains('booked')) {
     if (s.key === 'read') {
       // Two rows of panels, right to left. It stops before the last one, so it isn't standing on the words.
       const part = (Math.min(0.9999, t) * 2) % 1, x = mix(end, row ? 50 : 8, clamp(part * 1.12));
-      return { x, d: row ? onThread(s) : D * (1 - ROWS[0]) + 4, h: floor(x), legs: 1, size: big() };
+      return { x, d: row ? onThread(s) : D * (1 - ROW) + 4, h: floor(x), legs: 1, size: big() };
     }
     const spot = s.key === 'plan' && planner?.stand();
     if (spot) return { x: spot.x, d: spot.d, h: 0.6, legs: 1, size: big() };
