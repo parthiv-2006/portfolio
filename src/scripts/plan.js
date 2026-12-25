@@ -105,8 +105,8 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
   });
 
   return {
-    // Where the dot stands once it has left the thread.
-    stand: () => (last === null ? null : { x: point(last)[0], d: point(last)[1] + 2.4 }),
+    // Where the dot stands once it has left the thread. Back at the truck, it waits beside it.
+    stand: () => (last === null ? null : { x: point(last)[0] + (last < 0 ? (view().small ? 14 : 11) : 0), d: point(last)[1] + 2.4 }),
     // Turning the page in the middle of the demonstration ends it.
     leave: () => showing && again.hidden && reset(),
   };
