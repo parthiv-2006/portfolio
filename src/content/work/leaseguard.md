@@ -28,17 +28,17 @@ Ontario law limits what a landlord can put in a lease, but leases still turn up 
 
 ## Reading the Act
 
-I read through the Residential Tenancies Act and the complaints tenants raise most often. The law is long, but the same kinds of problems keep coming up, so I didn’t have to cover all of it for a first version to be useful.
+I read through the Residential Tenancies Act and looked at what tenants complain about most. It’s a long law, but the same few problems keep coming up, so the first version didn’t have to cover all of it.
 
 ## What I built first
 
 ### 17 types of violation
 
-I picked the ones I could tie to a specific rule and left the rest out. A short list that’s right is more useful to a tenant than a long one they can’t trust.
+I picked the ones I could tie to a specific rule and left the rest out, because a tenant has to be able to trust whatever it flags.
 
 ### Why AI doesn’t set the score
 
-AI helps read the document and explain it, but the risk score comes from fixed rules. The same lease gets the same answer every time, and I can explain why.
+AI helps with reading the document and explaining it. The risk score comes from fixed rules, so the same lease always gets the same score and I can tell you why.
 
 ### Where each flag comes from
 
@@ -54,8 +54,8 @@ LeaseGuard is live, and a full report takes under 90 seconds. You get an overall
 
 I tested the scoring on the 45 clauses in the chart above, which I labelled myself. Flagged means LeaseGuard marks a clause as potentially unenforceable. The report’s red flags list is stricter and starts at a score of 6, so the two that scored 5 get the mark but aren’t on that list.
 
-It gives information and isn’t legal advice, and the site says so.
+It isn’t legal advice, and the site says so.
 
 ## What the tests don’t show
 
-I labelled the test cases myself, so all they show is that the rules work on those. I don’t know yet whether tenants understand the report or do anything with it. Before I add more types, I’d want to watch a few people use it on their own leases.
+I labelled the test clauses myself, so all this really shows is that the rules work on those 45. I don’t know yet whether tenants understand the report or do anything with it. Before I add more types, I’d want to watch a few people use it on their own leases.
