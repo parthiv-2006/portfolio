@@ -178,6 +178,6 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy takeaway text for-hiring book-only" data-copy={[...summary, ...foot].join('\n')} data-head={summary.join('\n')} data-foot={foot.join('\n')}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
     <p class="small angler">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
     <p class="small missed book-only">Missed one? Tap it to go back.</p>
-    <p class="small aside">{contact.aside} There’s also <a href="/?for=looking#run">a game with scissors</a>.</p>
+    <p class="small aside">{contact.aside} <span class="playable">There’s also <a href="/?for=looking#run">a game with scissors</a>.</span></p>
   </section>
 </div>

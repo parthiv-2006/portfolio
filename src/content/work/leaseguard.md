@@ -48,7 +48,7 @@ People agree before they upload anything, and they can delete their data.
 
 LeaseGuard is live, and a full report takes under 90 seconds. You get an overall score, the red flags, any missing protections and some points to negotiate.
 
-I tested the scoring on the 45 clauses in the chart above, which I labelled myself. LeaseGuard flags any clause that may not be enforceable. The report’s red flags list starts at a score of 6, so the two that scored 5 were flagged but aren’t on that list.
+I tested the scoring on the 45 clauses in the chart above, which I labelled myself. Flagged means LeaseGuard thinks a clause may not be enforceable. The report’s red flags list starts at a score of 6, so the two that scored 5 were flagged but aren’t on that list.
 
 It isn’t legal advice, and the site says so.
 
