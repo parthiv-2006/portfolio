@@ -24,7 +24,7 @@ if (root.classList.contains('booked')) {
     set: (key, value) => { try { sessionStorage.setItem(key, value); } catch {} },
   };
   const book = $('.book'), scroller = $('.scroller'), stage = $('.stage'), dot = $('.dot'), cover = $('.cover'), sticker = $('.sticker'), say = $('.say'), pages = $('.pages');
-  const legs = $('.legs'), clothes = $('.outfit-on');
+  const written = [...say.children], legs = $('.legs'), clothes = $('.outfit-on');
   const clauses = JSON.parse($('#clauses').textContent);
 
   // ---- the thread on each page
@@ -109,6 +109,8 @@ if (root.classList.contains('booked')) {
   // While the cover is shut there's nowhere to scroll to.
   let shut = arriving;
   const length = () => (scroller.style.height = shut ? '100svh' : `${(SUM + 1) * 100}svh`);
+  // Tab shouldn't reach pages nobody can see yet.
+  const hush = () => { for (const s of Object.values(spreads)) s.say.inert = shut && s.key !== 'name'; };
   const dots = document.createElement('span'), backward = document.createElement('a'), onward1 = document.createElement('a'), title = (s) => s.say.dataset.title ?? 'The start';
   dots.className = 'dots';
   backward.className = 'step back';
@@ -126,6 +128,7 @@ if (root.classList.contains('booked')) {
     // Pages this route doesn't use leave the book, words and all. Firefox layers the paper wrongly around hidden ones, and Tab would still stop at their buttons.
     for (const s of Object.values(spreads)) if (!order.includes(s)) for (const el of [s.el, s.wall, s.say]) el?.remove();
     root.dataset.who = who ?? 'nobody';
+    hush();
     SUM = order.reduce((n, s) => n + s.long, 0);
     length();
     dots.replaceChildren(...order.map((s) => {
@@ -455,7 +458,7 @@ if (root.classList.contains('booked')) {
   const change = (next) => {
     for (const game of games) game.leave();
     wear(next);
-    const old = order[cur].key;
+    const old = order[cur].key, had = document.activeElement;
     route();
     const here = order.some((s) => s.key === old) ? old : order[1].key;
     if (here !== old) along = 0.02;
@@ -466,6 +469,8 @@ if (root.classList.contains('booked')) {
     show();
     settle();
     if (cur) go(here, along);
+    // Putting the pages in order takes them out of the document for a moment, and the focus with them.
+    if (had?.isConnected && had !== document.activeElement) had.focus({ preventScroll: true });
   };
 
   // ---- things that lift as you go past: the folders in the drawer, and the cards for what someone needs
@@ -516,7 +521,7 @@ if (root.classList.contains('booked')) {
     else if (by) openFile(Number(file.dataset.n) + Number(by));
   });
   // Scrolling beside the sheet would turn pages behind it.
-  file.addEventListener('wheel', (e) => e.target === file && e.preventDefault(), { passive: false });
+  file.addEventListener('wheel', (e) => e.target.closest('.body') || e.preventDefault(), { passive: false });
 
   // The shortlist. What someone ticks goes into the note they can take with them.
   const folders = $$('.folder'), cards = $$('.need:not(.ship)'), wants = new Set((keep.get('wants') ?? '').split('|').filter(Boolean)), asks = $$('[data-want]'), note = $('.takeaway'), list = $('.list');
@@ -832,16 +837,24 @@ if (root.classList.contains('booked')) {
     for (const el of outfits) el.classList.toggle('worn', el.dataset.who === who);
     for (const el of looks) el.dataset.view === who ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
     turner.textContent = shut ? 'Open the book' : 'Turn the page';
-    hello.textContent = shut ? 'Or pick up the cover and lift it.' : who === 'hiring' ? 'Good to meet you. My work comes first.' : who ? 'Make yourself at home. There are seven things to catch on the way.' : unsure;
+    hello.textContent = shut ? 'Or pick up the cover and lift it.' : who === 'hiring' ? 'Good to meet you. My work comes first.' : who ? `Make yourself at home. There are ${ALL === 7 ? 'seven' : ALL} things to catch on the way.` : unsure;
     count();
   };
   const pick = (next) => {
-    if (cur || was >= 0 || opening || who === next) return;
+    if (opening) return wear(next), enter();
+    if (cur || was >= 0 || who === next) return;
     change(next);
     for (const el of outfits) el.classList.remove('worn');
     leap({ long: 0.6, high: small ? 26 : 18, land: () => (dress(), fit(), (fly.vy = 34), (fly.air = true), (pos.h += 0.1)) });
   };
-  turner.addEventListener('click', () => (shut ? openUp() : opening || go(order[1].key)));
+  turner.addEventListener('click', () => {
+    if (shut) return openUp();
+    if (opening) return;
+    go(order[1].key);
+    // The button stays behind on the first page, so whoever pressed it with a key moves on with the words.
+    order[1].say.tabIndex = -1;
+    order[1].say.focus({ preventScroll: true });
+  });
   // The three ways to see the site, along the top. Two of them are outfits. The third is a page of its own, opened at the same place.
   for (const el of looks)
     el.addEventListener('click', (e) => {
@@ -860,7 +873,8 @@ if (root.classList.contains('booked')) {
       if (next === who) return;
       if (!cur) return pick(next);
       change(next);
-      leap({ long: 0.5, high: 14, land: () => (dress(), (fly.air = true), (fly.vy = 30)) });
+      dress();
+      leap({ long: 0.5, high: 14, land: () => ((fly.air = true), (fly.vy = 30)) });
     });
   for (const el of outfits) el.addEventListener('click', () => pick(el.dataset.who));
   for (const el of $$('[data-pick]')) {
@@ -878,7 +892,7 @@ if (root.classList.contains('booked')) {
     skip.textContent = 'Skip';
     skip.addEventListener('click', () => (rate = 7));
     stage.append(skip);
-    opening = { skip, phase: 'gather', since: 0, dots: gather({ stage, sticker, words: say, small, W, H }) };
+    opening = { skip, eager: opening?.eager, phase: 'gather', since: 0, dots: gather({ stage, sticker, words: say, small, W, H }) };
   };
   const arrive = (dt) => {
     const o = opening;
@@ -895,7 +909,7 @@ if (root.classList.contains('booked')) {
     } else if (o.phase === 'out') {
       const t = clamp(o.since / OUT);
       pos.x = mix(o.from.x, small ? 87 : 84, smooth(t));
-      pos.d = mix(o.from.d, D + (small ? 11 : 6), smooth(t));
+      pos.d = mix(o.from.d, D + (small ? 15 : 9), smooth(t));
       pos.legs = t;
       pos.h = mix(o.from.h, 0, t) + Math.sin(t * Math.PI) * 16;
       pos.size = mix(0.3, big(), smooth(clamp(t * 2)));
@@ -933,6 +947,7 @@ if (root.classList.contains('booked')) {
     opening?.skip?.remove();
     root.classList.remove('arriving', 'shut');
     shut = false;
+    hush();
     length();
     measure();
     keep.set('opened', '1');
@@ -948,7 +963,7 @@ if (root.classList.contains('booked')) {
   const openUp = () => {
     const o = opening;
     if (o?.phase !== 'shut') {
-      if (o?.phase === 'gather' || o?.phase === 'out') (o.eager = true), (rate = 7);
+      if (o) (o.eager = true), (rate = 7);
       return;
     }
     grip = null;
@@ -996,6 +1011,7 @@ if (root.classList.contains('booked')) {
     opening?.dots?.stop();
     settleIn();
     opening = null;
+    rising = false;
     rate = 1;
     route();
     if (key) go(key);
@@ -1164,7 +1180,9 @@ if (root.classList.contains('booked')) {
   // Safari keeps the whole page in memory for Back, but not how far down it was.
   addEventListener('pageshow', (e) => {
     const [key, part] = (keep.get('place') ?? '').split(' ');
-    if (e.persisted && target(key)) go(key, Number(part));
+    if (!e.persisted) return;
+    try { sessionStorage.removeItem('view'); } catch {}
+    if (target(key)) go(key, Number(part));
   });
   // On paper it's the plain page, with every part of it.
   let printing = null;
@@ -1172,7 +1190,7 @@ if (root.classList.contains('booked')) {
     printing ??= [order[cur].key, along];
     root.classList.remove('booked');
     scroller.style.height = '';
-    for (const s of Object.values(spreads)) say.append(s.say);
+    say.append(...written);
   });
   addEventListener('afterprint', () => {
     if (!printing) return;
