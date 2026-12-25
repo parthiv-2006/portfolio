@@ -10,7 +10,8 @@ import Person from './Person.astro';
 
 interface Props { photo: string }
 const { photo } = Astro.props;
-const { leaseguard, foundry, experience, plan, first, needs, hobbies } = home;
+const { glance, short, line, leaseguard, foundry, experience, plan, first, needs, hobbies } = home;
+const SCORES = Array.from({ length: 10 }, (_, i) => i + 1);
 // The drawer. The three earliest jobs share a folder.
 const files = [...experience.items.filter((r) => r.group !== 'before'), { org: 'Before that', big: 'Three earlier roles', pic: 'papers', logo: undefined }];
 
@@ -74,6 +75,21 @@ const strings = [0, 1, 2, 3, 4, 5];
           </div>
         </>
       ))}
+    </div>
+
+    <div class="page leaf" data-leaf="line">
+      <div class="face ground pink">
+        {SCORES.map((n) => <b class="score-of" style={`left:${5.6 + (n - 1) * 9.1}em`}><span>{n}</span></b>)}
+        <div class="snips"><i></i><svg viewBox="-16 -26 32 46"><g><path d="M1.6 3-5-25Q2-20 4 0Z" /><circle cx="-6.6" cy="12" r="5" /><path class="arm" d="M1.4 0-3.8 8" /></g><g><path d="M-1.6 3 5-25Q-2-20-4 0Z" /><circle cx="6.6" cy="12" r="5" /><path class="arm" d="M-1.4 0 3.8 8" /></g><circle class="pin" r="1.4" /></svg></div>
+        <p class="risk"><span>Low risk</span><span>High risk</span></p>
+      </div>
+      {SCORES.map((n) => {
+        const slips = clauses.filter((c) => c.score === n);
+        return <div class="layer pile" style={`--at:.46;left:${5.6 + (n - 1) * 9.1}em;width:7.4em;--n:${slips.length}`}>{slips.map((c) => <i class:list={{ bad: c.problem }} />)}{slips.length > 0 && <b><span>{slips[0].problem ? 'Missed' : 'Fair'}</span></b>}</div>;
+      })}
+      <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
+      <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
+      <div class="layer cutter" style="--at:.46"></div>
     </div>
 
     <div class="page leaf" data-leaf="leaseguard">
@@ -260,6 +276,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     </div>
 
     <!-- The wall behind a page is the back of the page before it. -->
+    <div class="face under blue" data-wall="line"><p class="lined">{line.heading}</p></div>
     <div class="face under green" data-wall="leaseguard"><p>{leaseguard.heading}</p></div>
     <div class="face under dark" data-wall="foundry"><img src="/logos/foundry.svg" alt="" width="760" height="420" /></div>
     <div class="face under blue" data-wall="experience"><p class="short">{experience.heading}</p></div>

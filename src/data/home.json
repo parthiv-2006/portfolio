@@ -31,6 +31,24 @@
     "tabs": "The orange tabs are the problem clauses.",
     "text": "I labelled all 45 by hand, to see if the checker agreed with me."
   },
+  "line": {
+    "heading": "Where would you draw the line?",
+    "lead": "Drag the scissors to choose what gets flagged.",
+    "key": "These are my 45 test clauses, stacked by risk score. The orange ones are real problems.",
+    "start": 6,
+    "why": {
+      "1": "That’s every clause I tested.",
+      "2": "That’s a lot of fair clauses to argue about.",
+      "3": "That’s a lot of fair clauses to argue about.",
+      "4": "The false alarm is a fair clause about 48 hours’ notice.",
+      "5": "On this test, 5 gets everything right.",
+      "6": "LeaseGuard’s red flags list starts here. It’s only for the serious ones, and the report still shows the rest.",
+      "7": "It’s a shorter list to read, but real problems get left off it.",
+      "8": "It’s a shorter list to read, but real problems get left off it.",
+      "9": "It’s a shorter list to read, but real problems get left off it.",
+      "10": "It’s a shorter list to read, but real problems get left off it."
+    }
+  },
   "foundry": {
     "heading": "Harvard Business School Foundry",
     "text": "I led a team of seven on this for a UofT course. Foundry’s staff were matching founders with mentors in spreadsheets. I interviewed them and wrote the spec, then we built a tool that suggests matches for them to approve.",

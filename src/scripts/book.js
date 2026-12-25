@@ -7,6 +7,7 @@ import { pluck } from './sound.js';
 import { toss } from './confetti.js';
 import { planDay } from './plan.js';
 import { runner } from './run.js';
+import { drawLine } from './line.js';
 import { foldUp } from './fold.js';
 import { copycat } from './copycat.js';
 import { jobFiles } from './folder.js';
@@ -53,6 +54,7 @@ if (root.classList.contains('booked')) {
     leaseguard: { long: 1.25, ground: wavy, tilt: [48, 46], y: [0.11, 0.09], z: [60, 0], thing: [50, 16, 23] },
     foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [89, 16, 23], joined: 0 },
     experience: { long: 2.3, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0], thing: [62, 16, 23] },
+    line: { long: 0.8, ground: flat, tilt: [55, 52], y: [0.14, 0.11], z: [50, 0] },
     needs: { long: 1.5, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
     plan: { long: 1.1, ground: flat, tilt: [53, 50], y: [0.13, 0.1], z: [50, 0] },
     first: { long: 0.9, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
@@ -279,6 +281,7 @@ if (root.classList.contains('booked')) {
       const part = (Math.min(0.9999, t) * 2) % 1, x = mix(end, row ? 50 : 8, clamp(part * 1.12));
       return { x, d: row ? onThread(s) : D * (1 - ROW) + 4, h: floor(x), legs: 1, size: big() };
     }
+    if (s.key === 'line' && liner) return { x: liner.x() + (small ? 17 : 13) * (liner.x() < 23 ? 1 : -1), d: onThread(s), h: floor(pos.x), legs: 1, size: big() };
     const spot = s.key === 'plan' && planner?.stand();
     if (spot) return { x: spot.x, d: spot.d, h: 0.6, legs: 1, size: big() };
     let x = mix(9, end, smooth(t) * 0.35 + t * 0.65);
@@ -719,9 +722,10 @@ if (root.classList.contains('booked')) {
       toss(...middle(dot), 14);
     },
   });
+  const liner = spreads.line && drawLine({ $, $$, page: spreads.line, clauses, wake, kick });
   foldUp({ $, page: spreads.plan, wall: spreads.plan.wall, jump, done: () => burst(60) });
   const echo = copycat({ $, page: spreads.guitar, press: finger, toss: burst });
-  const games = [planner, race, echo];
+  const games = [planner, race, echo, liner].filter(Boolean);
   const middle = (el) => {
     const r = el.getBoundingClientRect();
     return [r.left + r.width / 2, r.top + r.height / 2];
@@ -1219,6 +1223,7 @@ if (root.classList.contains('booked')) {
       e.preventDefault();
       return e.repeat || race.ending() || jump();
     }
+    if (e.target.matches?.('input')) return;
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (files.open()) return by && files.turn(by);
     if (!by || opening || e.altKey || e.metaKey || e.ctrlKey || !order[cur + by]) return;

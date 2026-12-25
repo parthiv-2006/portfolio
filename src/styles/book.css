@@ -289,6 +289,40 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .sorted .ship.right .pull{transform:translateY(-1.6em) scale(1.06);background:var(--pink)}
 .need.focus .pull{outline:.8em solid var(--ink);outline-offset:-.8em}
 /* a day of trees */
+/* where would you draw the line */
+.pile{display:flex;flex-direction:column-reverse;gap:.35em;cursor:pointer}
+.pile i{height:2.3em;background:var(--white);box-shadow:inset 0 0 0 .22em var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pile i.bad{background:var(--orange)}
+.pile:not(.in) i{transform:scaleX(.72)}
+.pile:not(.in) i:not(.bad){background:#C9C6BD}
+.pile b{position:absolute;left:50%;bottom:calc(var(--n)*2.65em + .5em);display:none;transform:translateX(-50%)}
+.pile b span{display:block;padding:.25em .4em;background:var(--ink);color:var(--white);font-size:2.2em;line-height:1.1}
+.pile:not(.in) .bad~b,.pile.in i:not(.bad)~b{display:block}
+.down .pile b{visibility:hidden}
+.score-of,.risk{position:absolute;text-align:center;line-height:1}
+.score-of{width:7.4em;bottom:calc(var(--d)*.35)}
+.score-of span{display:block;font-size:3.6em;font-weight:800;transform:scaleY(1.25)}
+.risk{left:5.6em;right:3.1em;bottom:calc(var(--d)*.26);display:flex;justify-content:space-between}
+.risk span{font-size:2.4em;font-weight:650;transform:scaleY(1.25)}
+.cutter,.snips{width:12em;margin-left:-6em;cursor:ew-resize;touch-action:pan-y;transition:left .16s}
+.cutter.held,.snips.held{transition:none}
+.cutter{height:31em}
+.snips{position:absolute;bottom:calc(var(--d)*.07);height:calc(var(--d)*.39)}
+.cutter::before,.snips i{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.6em dashed var(--ink);margin-left:-.3em}
+.snips i{bottom:19em}
+.snips svg{position:absolute;left:50%;bottom:0;width:14em;height:20em;margin-left:-7em}
+.snips g{transition:transform .15s}.snips g:nth-child(1){transform:rotate(9deg)}.snips g:nth-child(2){transform:rotate(-9deg)}
+.snips:is(:hover,.held) g:nth-child(1){transform:rotate(-9deg)}.snips:is(:hover,.held) g:nth-child(2){transform:rotate(9deg)}
+.snips path{fill:var(--ink);stroke:var(--white);stroke-width:1;stroke-linejoin:round}
+.snips .arm{stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.snips circle{fill:none;stroke:var(--red);stroke-width:3.4}.snips .pin{fill:var(--white);stroke:none}
+.booked .say [type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:none;cursor:ew-resize;touch-action:pan-y}
+[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+[type=range]::-moz-range-track{height:3px;background:var(--ink)}
+[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;margin-top:-13.5px;border:0;border-radius:0;background:var(--red)}
+[type=range]::-moz-range-thumb{width:22px;height:30px;border:0;border-radius:0;background:var(--red)}
+.booked .say [data-spread=line] :is(.told,.why){min-height:4.3em}
+
 /* two hours, folded up */
 .strip{--wide:144em;position:absolute;left:50%;bottom:25em;height:10em;translate:-50%;cursor:pointer}
 .strip i{position:absolute;inset:0 50% 0 0;background:var(--blue);color:var(--white)}
@@ -612,6 +646,9 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .need{width:44em;height:19em;margin-left:-1.5em}
   .strip{--wide:184em;height:15em;bottom:23.5em}
   .strip .stay span{font-size:6em}.strip .turnover span{font-size:4.6em}.strip>span{font-size:5.2em}
+  .pile{gap:.5em}.pile i{height:3em}.pile b{bottom:calc(var(--n)*3.5em + .5em)}.pile b span{padding:.2em .15em;font-size:2.7em;letter-spacing:-.03em}
+  .cutter{height:46em}.score-of span{font-size:4.6em}.risk span{font-size:3.4em}
+  .snips svg{width:18em;height:26em;margin-left:-9em}.snips i{bottom:25em}
   .need .pull{padding:0 2em;gap:2em}
   .need b{font-size:4.5em}
   .need svg{width:8.4em;height:8.4em}
@@ -693,6 +730,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .under p.high{font-size:9.4em;bottom:3em}
   .under img{width:21em;padding:1.5em 2em}.under[data-wall=foundry]{padding-bottom:2em}
   .under p.high.need-wall{bottom:1.3em}
+  .booked .say [data-spread=line] .go{display:none}
 }
 @media (max-width:64em) and (max-height:37.5em){
   .under img{width:20em;padding:1.4em 2em}.under[data-wall=foundry]{padding-bottom:1.6em}
@@ -705,4 +743,5 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .booked .say [data-spread=guitar] .lead{display:none}
   .booked .say section>p:not(.lead){font-size:.9375rem}
   .booked [data-spread=contact] .angler,.booked .say .jobs .gist{display:none}
+  .booked .say [type=range]:not(:focus-visible){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

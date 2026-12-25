@@ -10,7 +10,7 @@ import Logo from './Logo.astro';
 import Person from './Person.astro';
 import { getWork } from '../data/work';
 
-const { hero, glance, leaseguard, foundry, angler, experience, plan, first, needs, hobbies, contact, summary } = home;
+const { hero, glance, short, line, leaseguard, foundry, angler, experience, plan, first, needs, hobbies, contact, summary } = home;
 const has = new Set((await getWork()).map(({ id }) => id));
 const live = (await getWork()).find(({ id }) => id === 'leaseguard')?.data.liveUrl;
 // A proof only links to a case study that's published.
@@ -120,6 +120,18 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
         <summary>Read the 23 problem clauses</summary>
         <ol>{problems.map((c) => <li><q set:html={c.text.replace(c.mark, `<mark>${c.mark}</mark>`)} /> <span>Risk {c.score} out of 10. {c.note}</span></li>)}</ol>
       </details>
+    </section>
+  )}
+
+  {has.has('leaseguard') && (
+    <section data-spread="line" data-title="Draw the line" class="book-only">
+      <h2>{line.heading}</h2>
+      <p class="lead">{line.lead}</p>
+      <p class="small">{line.key}</p>
+      <input type="range" min="1" max="10" value={line.start} aria-label="Lowest risk score that gets flagged" />
+      <p class="told" aria-live="polite"></p>
+      <p class="small why" data-why={JSON.stringify(line.why)}></p>
+      <p class="go"><a href="/work/leaseguard">How I tested it</a></p>
     </section>
   )}
 
