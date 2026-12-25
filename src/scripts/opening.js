@@ -5,7 +5,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const spring = (t) => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
 const GATHER = 1.65, PHOTO = 0.42;
 
-/** Call the returned function once a frame. It answers true when the photo is in place and the dots are gone. */
+/** Call `step` once a frame. It answers true when the photo is in place and the dots are gone. `stop` clears it all away at once. */
 export const gather = ({ stage, sticker, words, small, W, H }) => {
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), scale = Math.min(2, devicePixelRatio || 1);
   canvas.className = 'crowd';
@@ -29,15 +29,16 @@ export const gather = ({ stage, sticker, words, small, W, H }) => {
   const nudge = (e) => e.pointerType === 'mouse' && (mouse = { x: e.clientX, y: e.clientY });
   addEventListener('pointermove', nudge);
 
-  return (dt) => {
+  const stop = () => {
+    canvas.remove();
+    removeEventListener('pointermove', nudge);
+    sticker.style.opacity = sticker.style.transform = '';
+    return true;
+  };
+  const step = (dt) => {
     age += dt;
     const gathering = age < GATHER, since = clamp((age - GATHER) / PHOTO), grown = gathering ? big : mix(big, 1, spring(since)), rx = place.rx * grown, ry = place.ry * grown;
-    if (since >= 1) {
-      canvas.remove();
-      removeEventListener('pointermove', nudge);
-      sticker.style.opacity = sticker.style.transform = '';
-      return true;
-    }
+    if (since >= 1) return stop();
     if (gathering)
       for (const p of list) {
         const go = clamp((age - p.late) / 0.62), hold = 4 + go * go * 74, swirl = (1 - go) * 4.8;
@@ -74,4 +75,5 @@ export const gather = ({ stage, sticker, words, small, W, H }) => {
     sticker.style.transform = `scale(${grown.toFixed(3)})`;
     return false;
   };
+  return { step, stop };
 };

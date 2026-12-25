@@ -1,0 +1,63 @@
+---
+// A small cut-paper drawing for each job, with the dot doing the work. They're used in the job files and along the timeline on the plain page.
+// Each one can move once: folder.js and the plain page add `moves`. The moves are in book.css, and only say where things start from.
+import Person from './Person.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+
+<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">
+  {/* Interac: reading a spec, and finding the line that's missing something. */}
+  {id === 'spec' && <>
+    <path d="M5 4H32V44H5Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1.2" /><path d="M9.5 10H20M9.5 16H27.5M9.5 34H27.5M9.5 39H21" stroke="#15161C" stroke-width="2.2" /><path d="M9.5 22H27.5M9.5 28H16" stroke="#F6BFCB" stroke-width="2.2" />
+    <path class="ink" pathLength="1" d="M16.5 28.6q1.4-2.4 2.8 0t2.8 0 2.8 0 2.8 0" fill="none" stroke="#D43520" stroke-width="2.2" stroke-linecap="round" />
+    <g class="look"><path d="M28.4 31.4 34 36" stroke="#1D3FC0" stroke-width="3.4" stroke-linecap="round" /><circle cx="23" cy="26.4" r="7" style="fill:none" stroke="#1D3FC0" stroke-width="2.6" /><use href="#me" x="28" y="28" width="20" height="20" /></g>
+  </>}
+  {/* Foundry: a founder and a mentor shaking on it, once the match is stamped. */}
+  {id === 'pair' && <>
+    <path d="M8 1.4H40V19H8Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1" /><path d="M8 7.2H40M8 13H40M18.6 1.4V19M29.4 1.4V19" stroke="#BDB9B0" stroke-width=".8" />
+    <g class="hop"><Person id="f0" shake x="-5.4" y="19.4" width="27" height="25.6" /></g><g class="hop two"><Person id="m3" shake flip x="26.4" y="19.4" width="27" height="25.6" /></g>
+    <path d="M-4 45H52" stroke="#15161C" stroke-width="2.4" />
+    <g class="land"><circle cx="24" cy="10" r="6.8" style="fill:#D43520" stroke="#FFFDF8" stroke-width="1.2" /><path d="M20.8 10.2 23.2 12.6 27.6 7.4" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
+  </>}
+  {/* Velox: driving the short way round the trees. */}
+  {id === 'tree' && <>
+    <g class="sway"><path d="M9 22H12V36H9Z" fill="#15161C" stroke="#FFFDF8" stroke-width=".8" /><path d="M10.5 3Q18.4 4.4 17.8 11 20.6 16.4 15.4 20 10.5 23.4 5.6 20 .4 16.4 3.2 11 2.6 4.4 10.5 3Z" fill="#0D5A4C" stroke="#FFFDF8" stroke-width="1.4" /></g>
+    <g class="sway two"><path d="M35.6 17H38.4V34H35.6Z" fill="#15161C" stroke="#FFFDF8" stroke-width=".8" /><path d="M37 5Q43.4 6 43 11.4 45.2 15.8 41 18.6 37 21.4 33 18.6 28.8 15.8 31 11.4 30.6 6 37 5Z" fill="#0D5A4C" stroke="#FFFDF8" stroke-width="1.4" /></g>
+    <path d="M1 44.4H47" stroke="#FFFDF8" stroke-width="2.2" stroke-dasharray="4 3" />
+    <g class="drive"><use href="#me" x="25" y="17.6" width="17" height="17" /><path d="M7 25H25V39H7Z" fill="#D43520" stroke="#FFFDF8" stroke-width="1.4" /><path d="M25 31H41L43 34V39H25Z" fill="#F6BFCB" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round" /><circle cx="14" cy="40" r="4" style="fill:#15161C" stroke="#FFFDF8" stroke-width="1.4" /><circle cx="35" cy="40" r="4" style="fill:#15161C" stroke="#FFFDF8" stroke-width="1.4" /></g>
+  </>}
+  {/* Applied Optimal: every price rule, ticked off. */}
+  {id === 'tag' && <>
+    <path d="M4 27 20 11H40V31L24 47Z" fill="#F6BFCB" stroke="#FFFDF8" stroke-width="1.6" stroke-linejoin="round" /><circle cx="34" cy="17" r="2.6" style="fill:#15161C" />
+    <path class="ink" pathLength="1" d="M14 27.6 20 33.6 28.6 21.6" fill="none" stroke="#D43520" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+    <g class="land"><path d="M12.4 13.6 11.2 18.4M17.4 13.6 18.4 16.4" stroke="#15161C" stroke-width="1.8" stroke-linecap="round" /><use href="#me" x="5" y="-1" width="19" height="19" /></g>
+  </>}
+  {/* GenLedge: plugging the payments in. */}
+  {id === 'plug' && <>
+    <path d="M37 5H46V43H37Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1" /><path d="M40 16.4H43V20.6H40ZM40 26.4H43V30.6H40Z" fill="#15161C" />
+    <g class="push"><path d="M10 34Q12 44 22 42 30 40 24 34" fill="none" stroke="#FFFDF8" stroke-width="4.6" /><path d="M10 34Q12 44 22 42 30 40 24 34" fill="none" stroke="#15161C" stroke-width="2.4" /><path d="M30 17.4H39V19.6H30ZM30 27.4H39V29.6H30Z" fill="#F6BFCB" /><path d="M31 13V34H27Q19 32 19 23.5T27 13Z" fill="#D43520" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round" /><use href="#me" x="0" y="13" width="22" height="22" /></g>
+    <path class="spark" d="M31.6 9.4 28 4M34.4 7V1M32 37.4 28.6 42" stroke="#F6BFCB" stroke-width="2.4" stroke-linecap="round" />
+  </>}
+  {/* Blueprint: a ball for Canada Basketball, spun on one finger. */}
+  {id === 'ball' && <>
+    <path d="M24 27V31" stroke="#15161C" stroke-width="2.4" stroke-linecap="round" /><use href="#me" x="13" y="26" width="22" height="22" />
+    <g class="spin"><circle cx="24" cy="14.4" r="12.4" style="fill:#D43520" stroke="#FFFDF8" stroke-width="1.4" /><path d="M24 2V26.8M11.6 14.4H36.4M15.4 5.6Q20.8 14.4 15.4 23.2M32.6 5.6Q27.2 14.4 32.6 23.2" fill="none" stroke="#15161C" stroke-width="1.7" /></g>
+  </>}
+  {/* Google Developer Groups: on stage, with a full room. */}
+  {id === 'event' && <>
+    <path d="M3 4H45V29H3Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1" /><path d="M10 10 6.6 14 10 18M38 10 41.4 14 38 18" fill="none" stroke="#D43520" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M12 27H36V33H12Z" fill="#D43520" stroke="#FFFDF8" stroke-width="1" /><g class="land"><use href="#me" x="13" y="7" width="22" height="22" /><path d="M30.4 25.6 33.6 22.4" stroke="#15161C" stroke-width="2" stroke-linecap="round" /><circle cx="34.6" cy="21.4" r="2.4" style="fill:#0D5A4C" stroke="#FFFDF8" stroke-width=".8" /></g>
+    {[['#F6BFCB', 6, 40], ['#0D5A4C', 18, 41], ['#F6BFCB', 30, 41], ['#FFFDF8', 42, 40], ['#FFFDF8', 12, 45], ['#F6BFCB', 24, 46], ['#0D5A4C', 36, 45]].map(([fill, x, y], i) => <circle class="fan" cx={x} cy={y} r="5" style={`fill:${fill};--i:${i}`} stroke="#15161C" stroke-width="1" />)}
+  </>}
+  {/* UofT: the hat goes up. */}
+  {id === 'cap' && <>
+    <use href="#me" x="8" y="16" width="32" height="32" />
+    <g class="toss"><path d="M15 15V21Q24 26 33 21V15Z" fill="#1D3FC0" stroke="#FFFDF8" stroke-width="1.2" /><path d="M24 4 43 12.6 24 21 5 12.6Z" fill="#D43520" stroke="#FFFDF8" stroke-width="1.4" stroke-linejoin="round" /><path d="M24 12.6 38 15.4V24" fill="none" stroke="#F6BFCB" stroke-width="1.8" /><circle cx="38" cy="25" r="2.4" style="fill:#F6BFCB" /></g>
+  </>}
+  {/* The three earliest: a stack that's only just balanced. */}
+  {id === 'papers' && <>
+    <path d="M20.4 38 19 46M27.6 38 29 46" stroke="#15161C" stroke-width="2.6" stroke-linecap="round" /><use href="#me" x="12" y="19" width="24" height="24" />
+    <g class="stack"><path d="M9 15H40V21H9Z" fill="#1D3FC0" stroke="#FFFDF8" stroke-width="1" /><path d="M12 9H42V15H12Z" fill="#FFFDF8" stroke="#15161C" stroke-width=".8" /><path d="M7 3H36V9H7Z" fill="#F6BFCB" stroke="#FFFDF8" stroke-width="1" /></g>
+  </>}
+</svg>

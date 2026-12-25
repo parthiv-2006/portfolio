@@ -5,129 +5,370 @@
   },
   "hero": {
     "goal": "I’m looking for a product or business analyst internship for Summer 2027.",
-    "about": "Computer science at the University of Toronto. Joining Interac in January.",
+    "about": "I’m in third year of computer science at the University of Toronto, and I start at Interac in January.",
     "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater."
   },
+  "glance": [
+    {
+      "fact": "2 hours to under 20 minutes",
+      "what": "Daily crew planning at Velox Systems, once they had the route planner I built"
+    },
+    {
+      "fact": "7 people, 3 releases",
+      "what": "The team I led for Harvard Business School Foundry. Course staff nominated us as a top team"
+    },
+    {
+      "fact": "5 events, 2 hires",
+      "what": "Our fall at Google Developer Groups. I run the site and co-hired two associates from 88 applicants"
+    },
+    {
+      "fact": "23 of 23 problems found",
+      "what": "LeaseGuard, my lease checker, tested on 45 clauses I labelled"
+    }
+  ],
   "leaseguard": {
-    "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones."
+    "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
+    "tabs": "The orange tabs are the problem clauses.",
+    "text": "I labelled all 45 by hand, to see if the checker agreed with me."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",
-    "text": "I led a team of seven on a UofT course project. Staff were matching founders with mentors in spreadsheets, so I interviewed them, wrote the spec, and we built a tool that suggests matches.",
-    "note": "The drawing is an illustration, not the real tool."
+    "text": "I led a team of seven on this for a UofT course. Foundry’s staff were matching founders with mentors in spreadsheets. I interviewed them and wrote the spec, then we built a tool that suggests matches for them to approve.",
+    "note": "I drew this one. It isn’t a screenshot."
   },
   "angler": {
-    "text": "It helps decide which ad to make next.",
+    "text": "It helps you decide which ad to make next.",
     "url": "https://www.angler.software",
-    "lead": "by myself in 10 days."
+    "lead": "on my own in 10 days."
   },
   "experience": {
     "heading": "Experience",
+    "groups": [
+      [
+        "now",
+        "Now and recent"
+      ],
+      [
+        "campus",
+        "On campus"
+      ],
+      [
+        "before",
+        "Before that"
+      ]
+    ],
     "items": [
       {
         "org": "Interac",
-        "role": "Incoming Business Systems & AI Intern",
+        "group": "now",
+        "role": "Incoming Business Systems & AI Intern, Product Foundation",
         "dates": "Jan to Apr 2027",
-        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept."
+        "big": "Starting January 2027",
+        "lead": "I’m joining the Product Foundation team in Money Movement, where I’ll work on using AI to find gaps in API specs.",
+        "did": [
+          "Assess how API specs get reviewed today, working with business systems analysts, product partners and developers.",
+          "Build and evaluate an AI proof of concept that flags gaps in a spec, with a person checking everything it finds."
+        ],
+        "pic": "spec",
+        "logo": "interac"
       },
       {
         "org": "Harvard Business School Foundry",
+        "group": "now",
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
-      },
-      {
-        "org": "UofT Blueprint",
-        "role": "Senior Developer",
-        "dates": "Aug 2026 to present",
-        "detail": "On a student team building a box score tracker for Canada Basketball."
-      },
-      {
-        "org": "Google Developer Groups, UofT",
-        "role": "Technology Executive",
-        "dates": "Aug 2026 to present",
-        "detail": "Co-hired two associates from 88 applicants and manage their work."
-      },
-      {
-        "org": "Applied Optimal",
-        "role": "Full-Stack Developer, Contract",
-        "dates": "Jul to Sep 2026",
-        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
+        "big": "7 people, 3 releases",
+        "lead": "Led a team of seven that built a tool to replace the spreadsheets Foundry’s staff used to match founders with mentors.",
+        "did": [
+          "Interviewed the staff and mapped how they matched 30 to 60 founders with 40 to 80 mentors by hand.",
+          "Wrote the spec and user stories from those interviews, based on the three kinds of meetings staff already ran.",
+          "Ran the weekly client meeting, kept the backlog in priority order and decided what went into each of our three releases.",
+          "Shipped the third release on time with everything we’d planned, by giving every task an owner and acceptance criteria before anyone started it."
+        ],
+        "result": "Course staff nominated us as a top team for UofT’s CS Project Showcase.",
+        "href": "/work/foundry",
+        "link": "How we built it",
+        "pic": "pair",
+        "logo": "foundry"
       },
       {
         "org": "Velox Systems",
+        "group": "now",
         "role": "Software Engineer",
         "dates": "Jul to Sep 2026",
-        "detail": "Worked directly with the operations supervisor as the only developer on the project."
+        "big": "2 hours to under 20 minutes",
+        "lead": "Cut daily crew planning from about 2 hours to under 20 minutes by building a route planner, as the only developer on it.",
+        "did": [
+          "Replaced manual dispatch and an older tool, starting from requirements I gathered with the operations supervisor who planned each day.",
+          "Worked out the planning rules by analyzing a registry of several thousand city trees in Python and Excel.",
+          "Designed updates that work offline, so crews without signal can still use it."
+        ],
+        "result": "Crew leads were using it for daily scheduling within 3 weeks.",
+        "pic": "tree",
+        "logo": "velox"
+      },
+      {
+        "org": "Applied Optimal",
+        "group": "now",
+        "role": "Full-Stack Developer, Contract",
+        "dates": "Jul to Sep 2026",
+        "big": "Every pricing rule tested",
+        "lead": "Turned a non-technical client’s pricing rules into working software, from requirements to launch, and led several of the client meetings.",
+        "did": [
+          "Showed the client what we had working in twice-weekly meetings.",
+          "Wrote the requirements and Jira tickets for a team of three developers.",
+          "Built the step from free trial to paid plan, with fees based on member count, Stripe checkout and reminders, and covered it with 130 automated tests."
+        ],
+        "result": "Coordinated the launch after taking the client through acceptance testing for every pricing rule.",
+        "pic": "tag"
       },
       {
         "org": "GenLedge",
+        "group": "now",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data."
+        "big": "12 tools for AI agents",
+        "lead": "Connected a set of AI accounting agents to live Stripe data, so payment events turn into general ledger entries automatically.",
+        "did": [
+          "Built the 12 tools the agents use to look up charges, invoices, subscriptions and disputes.",
+          "Built the checkpoint every payment event goes through, which confirms it’s genuine and sends it to the right agent. It handles 12 types of event."
+        ],
+        "pic": "plug",
+        "logo": "genledge"
+      },
+      {
+        "org": "UofT Blueprint",
+        "group": "campus",
+        "role": "Senior Developer",
+        "dates": "Aug 2026 to present",
+        "big": "For Canada Basketball",
+        "lead": "Building a box score tracker for Canada Basketball, a non-profit, with a UofT student team.",
+        "did": [
+          "Built the form that records a game play by play.",
+          "Built the downloads that turn camp, player and game data into a spreadsheet.",
+          "Set up the form styles the rest of the app now uses, working in two-week sprints."
+        ],
+        "pic": "ball",
+        "logo": "blueprint"
+      },
+      {
+        "org": "Google Developer Groups",
+        "group": "campus",
+        "role": "Technology Executive, UofT",
+        "dates": "Aug 2026 to present",
+        "big": "5 events, 2 hires",
+        "lead": "Run the UofT chapter’s website and lead two associates I co-hired from 88 applicants. This fall we hosted or co-hosted five events.",
+        "did": [
+          "Rebuilt the home, events and team pages of the chapter’s website.",
+          "Write and prioritize the associates’ tickets, review their code and check in with them every week.",
+          "Wrote the setup and contributing guides, so someone new can get going without me.",
+          "Ran setup for our hackathon speaker night with Shipaton, which more than 90 students came to.",
+          "As a team we also hosted LARP Hacks, a resume night with speakers from KPMG, Microsoft and Bell, and a web app workshop with Coding Café."
+        ],
+        "result": "We finished the term co-hosting DevFest Toronto with the city’s other chapters, and it sold out.",
+        "href": "https://website-ten-kappa-60.vercel.app",
+        "link": "See the chapter’s website",
+        "pic": "event",
+        "logo": "gdg"
       },
       {
         "org": "University of Toronto",
-        "role": "Computer science",
-        "dates": "Graduating 2028",
-        "detail": "Dean’s List both years."
+        "group": "campus",
+        "role": "Honours BSc, Computer Science Specialist, Co-op",
+        "dates": "Sep 2024 to Apr 2028",
+        "big": "Dean’s List, both years",
+        "lead": "3.6 GPA and the J.S. McLean Scholarship, on top of the Dean’s List.",
+        "did": [
+          "Now in third year.",
+          "This fall I took databases, algorithms and software engineering."
+        ],
+        "pic": "cap",
+        "logo": "uoft"
+      },
+      {
+        "org": "Outamation",
+        "group": "before",
+        "role": "AI and Automation Extern",
+        "dates": "May to Aug 2025",
+        "lead": "Built a tool that answers questions about mortgage documents, and improved the relevance of what it finds by about 25% on a set of test questions.",
+        "logo": "outamation"
+      },
+      {
+        "org": "Chester-Hill Solutions",
+        "group": "before",
+        "role": "Software QA Tester, Intern",
+        "dates": "Jun to Nov 2024",
+        "lead": "Cut manual checking before each release by automating tests for more than 50 user flows.",
+        "logo": "chester"
+      },
+      {
+        "org": "Ontario Liberal Party",
+        "group": "before",
+        "role": "Front-End Developer",
+        "dates": "May to Sep 2023",
+        "lead": "Built parts of the party’s website in React, and brought pages up to accessibility standards (WCAG 2.1).",
+        "logo": "liberal"
       }
     ],
-    "skills": "I use Jira, Excel, SQL and Python."
+    "skills": "I use Jira, Excel, SQL and Python.",
+    "how": {
+      "mouse": "Double-click to open",
+      "touch": "Double-tap"
+    }
+  },
+  "plan": {
+    "heading": "This used to take about two hours a day.",
+    "lead": "My route planner got crew planning at Velox Systems down to under 20 minutes.",
+    "ask": "Try it yourself. Tap the seven trees in the order you’d visit them.",
+    "note": "This is a toy version. The real one worked from several thousand city trees.",
+    "stops": [
+      "far left",
+      "back left",
+      "middle",
+      "back right",
+      "far right",
+      "front right",
+      "front left"
+    ]
+  },
+  "first": {
+    "heading": "What ships first?",
+    "lead": "These are four things we were asked for on Foundry.",
+    "ask": "Which one would you do first?",
+    "right": "That’s the one I picked too. The other three need ratings to exist, so I moved them to a later release.",
+    "cards": [
+      {
+        "name": "Edit a rating",
+        "no": "Nobody has rated anything yet, so there’s nothing to edit. Try another."
+      },
+      {
+        "name": "Reminder emails",
+        "no": "There’s nothing to remind anyone about yet. Try another."
+      },
+      {
+        "name": "Private ratings",
+        "first": true
+      },
+      {
+        "name": "Mentor averages",
+        "no": "You can’t average ratings that don’t exist yet. Try another."
+      }
+    ]
   },
   "contact": {
     "email": "parthiv.paul@mail.utoronto.ca",
     "linkedin": "https://www.linkedin.com/in/parthiv-paul",
     "github": "https://github.com/parthiv-2006",
     "resume": "/parthiv-paul-resume.pdf",
-    "aside": "I also travel, hike, play guitar and read."
+    "aside": "Outside of work I hike, travel, and play acoustic guitar, which I taught myself. I read fantasy, sci-fi and manga, so if you like One Piece, please bring it up."
   },
   "needs": {
-    "heading": "What do you need?",
+    "heading": "What are you looking for?",
     "items": [
       {
-        "need": "Talks to users",
-        "proof": "I interviewed Foundry staff and mapped how a match was made from start to finish. Then I wrote the spec around how they already worked.",
+        "need": "Good with clients",
+        "proof": "At Applied Optimal we met the client twice a week, and I led several of those meetings. On Foundry I interviewed the staff first, then met with them every week.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
       {
-        "need": "Writes requirements",
-        "proof": "At Applied Optimal, I wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
-      },
-      {
-        "need": "Decides what waits",
-        "proof": "On Foundry, editing a rating and reminder emails were both reasonable requests. They needed ratings to exist first, so I scheduled them for a later release.",
+        "need": "Writes clear specs",
+        "proof": "I wrote the spec and user stories for Foundry. At Applied Optimal I wrote a client’s pricing rules up as requirements, then tested each one with the client.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
       {
-        "need": "Runs the team",
-        "proof": "I led a team of seven on Foundry and ran the weekly client meetings, the backlog and release planning. Our third release shipped on time.",
+        "need": "Can prioritize",
+        "proof": "On Foundry, editing a rating and reminder emails both needed ratings to exist first. I left them for a later release.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
       {
-        "need": "Tests the work",
-        "proof": "I labelled 45 lease clauses myself to test LeaseGuard. It flagged all 23 problems and none of the 22 fair ones.",
+        "need": "Has led a team",
+        "proof": "I led a team of seven on Foundry through three releases, and the last one went out on time with everything we’d planned. At Google Developer Groups I lead two associates I co-hired from 88 applicants.",
+        "href": "/work/foundry",
+        "link": "More on Foundry"
+      },
+      {
+        "need": "Checks their work",
+        "proof": "I labelled 45 lease clauses by hand to see if LeaseGuard could be trusted. It flagged all 23 problems and none of the 22 fair ones.",
         "href": "/work/leaseguard",
         "link": "More on LeaseGuard"
       },
       {
         "need": "Can build it too",
-        "proof": "I built LeaseGuard by myself, and Angler by myself in 10 days. I use Jira, Excel, SQL and Python.",
+        "proof": "I built LeaseGuard and Angler on my own, and Angler took 10 days. I also use Jira, Excel, SQL and Python.",
         "href": "https://www.angler.software",
         "link": "See Angler"
       }
     ]
   },
   "summary": [
-    "Parthiv Paul, computer science at the University of Toronto, graduating 2028.",
+    "Parthiv Paul, third-year computer science at the University of Toronto, graduating 2028.",
     "Looking for a product or business analyst internship for Summer 2027.",
     "",
-    "- Incoming Business Systems & AI Intern at Interac, Jan to Apr 2027",
-    "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and releases",
-    "- Built LeaseGuard, a lease checker for Ontario tenants, alone",
+    "- Starting at Interac in January as a Business Systems & AI Intern (Jan to Apr 2027)",
+    "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and three releases",
+    "- Cut daily crew planning at Velox Systems from about 2 hours to under 20 minutes with a route planner",
+    "- Runs the website and leads two associates at Google Developer Groups, UofT",
+    "- Built LeaseGuard, a lease checker for Ontario tenants, solo",
     "- Uses Jira, Excel, SQL and Python"
-  ]
+  ],
+  "hobbies": {
+    "hike": {
+      "wall": [
+        "I’m in it",
+        "for the view."
+      ],
+      "lead": "Around Toronto I do day hikes. The big mountains are for when I’m travelling.",
+      "ask": "Keep scrolling, it’s not far to the top.",
+      "top": "Made it. This is why I go.",
+      "signs": [
+        "Switzerland",
+        "Italy",
+        "France"
+      ]
+    },
+    "guitar": {
+      "wall": [
+        "Just",
+        "for me."
+      ],
+      "lead": "I taught myself. You can listen, though.",
+      "ask": "Pick a chord, or strum the strings."
+    },
+    "read": {
+      "wall": "One more chapter.",
+      "lead": "It’s manga, so start on the right.",
+      "ask": "Tell me your favourite arc",
+      "panels": [
+        "Fantasy, sci-fi, manga.",
+        "If you like One Piece,",
+        "we should talk."
+      ],
+      "poster": [
+        "Wanted",
+        "One Piece opinions"
+      ]
+    },
+    "travel": {
+      "wall": "I plan trips around food.",
+      "lead": "I usually go with family or friends, and I do the planning.",
+      "ask": "Get on, or tap a place and we’ll stop for a bite.",
+      "places": [
+        [
+          "Switzerland",
+          "the cheese"
+        ],
+        [
+          "Italy",
+          "the pizza"
+        ],
+        [
+          "France",
+          "the bread"
+        ]
+      ]
+    }
+  }
 }

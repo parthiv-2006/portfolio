@@ -10,7 +10,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--red);-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{font:500 1.0625rem/1.4 var(--sans);color:var(--white);overflow-x:clip;overflow-wrap:anywhere}
+body{font:500 1.0625rem/1.5 var(--sans);color:var(--white);overflow-x:clip;overflow-wrap:anywhere}
 img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
@@ -22,6 +22,8 @@ p,dd{text-wrap:pretty}
 [hidden]{display:none!important}
 mark{background:var(--orange);color:var(--ink);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pic{overflow:visible}
+.logo{display:block;box-sizing:content-box;width:auto;height:26px;max-width:calc(100% - 20px);padding:7px 10px;margin-bottom:12px;object-fit:contain;background:#fff;box-shadow:0 0 0 2px var(--ink)}
 .skip-link{position:absolute;left:-999px}
 .skip-link:focus{left:16px;top:16px;z-index:30;background:var(--white);color:var(--ink);padding:12px 16px}
 .lead{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.15;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
@@ -35,10 +37,21 @@ mark{background:var(--orange);color:var(--ink);padding:0 .1em;box-decoration-bre
 .blue{background:var(--blue)}.pink{background:var(--pink)}.green{background:var(--green)}.white{background:var(--white)}.dark{background:var(--ink)}
 q,.q{font:400 1.1875rem/1.4 var(--lease);quotes:none}
 
-header{position:relative;z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
+header{position:sticky;top:0;background:var(--red);z-index:9;display:flex;align-items:center;gap:16px;padding:20px clamp(16px,3vw,40px);font-weight:600}
 header a{text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
 header nav{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,28px);margin-left:auto}
+
+/* three ways to see the site. The one you're in is the solid one. */
+.views{gap:0;margin:0 auto 0 0}
+.views a{position:relative;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 7px;margin:-7px 0}
+.views a:last-child{padding-left:13px}
+.views svg{width:30px;height:30px;overflow:visible}
+.views circle{stroke:var(--white);stroke-width:1}
+.views .to-cover svg{width:21px;height:21px;margin:0 2px 0 4px}
+.views [aria-current]{background:var(--white);color:var(--ink);font-weight:750}
+.views+nav,header nav:first-of-type{order:1}
+.tally{font-size:.8125rem;font-weight:700}
 
 /* the dot, wherever it turns up */
 svg>circle{fill:var(--ink)}
@@ -84,8 +97,7 @@ main:has(.missing)~.stroll{display:none}
 .note{height:.42em;width:var(--w);background:#C9C6BD}
 .note:first-child{justify-self:end}
 .row .who{position:relative;z-index:1;width:var(--who);overflow:visible}
-.row .who circle{fill:var(--blue)}.row .who.m circle{fill:var(--green)}.row .who.m{grid-column:4}
-.row .who path{fill:none;stroke:var(--white);stroke-width:1.7;stroke-linecap:round}
+.row .who.m{grid-column:4}
 .joined{--in:calc((100% - 2*var(--who) - 4*clamp(10px,1.6vw,22px))/3.3 + var(--who)/2 + clamp(10px,1.6vw,22px));position:absolute;inset:3.2rem clamp(14px,3vw,44px) clamp(14px,2vw,28px);padding-inline:var(--in)}
 .joined svg{width:100%;height:100%;max-width:none;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .joined path{vector-effect:non-scaling-stroke}
@@ -133,19 +145,47 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
   .prose>*{margin-left:0}
   .shot img{max-width:299px}
 }
+@media (max-width:64em){
+  header{flex-wrap:wrap}
+  /* Scrolled down, only the switcher stays. */
+  header:has(.views){top:-44px}
+  header .views{order:2;flex:1 0 100%;margin:0;justify-content:center}
+}
 @media (max-width:43.75em){
   header{padding:14px 16px;gap:12px}
+  header .views{flex-wrap:nowrap;font-size:.9063rem;justify-content:space-between}
+  .views a{padding:5px 8px 5px 5px;gap:4px}
+  .views a:last-child{padding-left:12px;padding-right:12px;min-height:36px}
+  .views svg{width:26px;height:26px}
+  .views .to-cover svg{width:19px;height:19px;margin:0 1px 0 2px}
   header .me{display:none}
-  body:has(.stroll) header .me{display:block}
-  body:has(.stroll) nav a:nth-child(4){display:none}
 }
 @media (max-width:23.4em){
   header{font-size:.875rem;padding-inline:14px}
   header nav{column-gap:clamp(5px,2.4vw,12px)}
+  header:has(.views){top:-39px}
 }
+/* Four things and a score to fit in one row. */
+@media (max-width:26.5em){
+  .views .to-cover svg{display:none}
+  .views a{padding-right:6px;gap:3px;flex:none}
+  .views .to-cover,.views a:last-child{padding-inline:9px}
+}
+@media (max-width:24em){
+  header .views{font-size:.8751rem}
+  .views svg{width:18px;height:18px}
+  .views a{padding-left:4px;padding-right:4px}
+}
+@media (max-width:21.9em){.views svg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* There's no book here, so there's nothing to switch to. */
+@media (prefers-reduced-motion:reduce),(max-height:479px){.views{display:none}header:has(.views){top:0}}
 @media print{
-  header,footer,.stroll,.nextcase,.pages,.skip,.crowd{display:none!important}
-  html,body,.green,.pink,.blue{background:none!important;color:#000!important}
+  header,footer,.stroll,.nextcase,.pages,.skip,.crowd,.file{display:none!important}
+  html,body,.green,.pink,.blue,html .say section{background:none!important;color:#000!important}
+  h2,h3,dt{break-after:avoid}
+  html .drawn.pairs path:not(.smile){stroke:#000}
+  .say li,.say dl>div,.say article{break-inside:avoid}
+  .say section{padding-block:1.5rem!important;min-height:0!important}
   .line::before,.line::after,mark,.row .who{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

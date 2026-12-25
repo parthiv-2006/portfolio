@@ -5,6 +5,10 @@ import { write } from './letters.js';
 import { gather } from './opening.js';
 import { pluck } from './sound.js';
 import { toss } from './confetti.js';
+import { planDay } from './plan.js';
+import { runner } from './run.js';
+import { copycat } from './copycat.js';
+import { jobFiles } from './folder.js';
 
 const root = document.documentElement;
 if (root.classList.contains('booked')) {
@@ -21,7 +25,7 @@ if (root.classList.contains('booked')) {
     set: (key, value) => { try { sessionStorage.setItem(key, value); } catch {} },
   };
   const book = $('.book'), scroller = $('.scroller'), stage = $('.stage'), dot = $('.dot'), cover = $('.cover'), sticker = $('.sticker'), say = $('.say'), pages = $('.pages');
-  const legs = $('.legs'), clothes = $('.outfit-on');
+  const written = [...say.children], legs = $('.legs'), clothes = $('.outfit-on');
   const clauses = JSON.parse($('#clauses').textContent);
 
   // ---- the thread on each page
@@ -46,13 +50,16 @@ if (root.classList.contains('booked')) {
   const spreads = {
     name: { long: 0.75, ...word('Parthiv Paul', 4, 96), tilt: [56, 56], y: [0.155, 0.12], z: [60, 0] },
     leaseguard: { long: 1.25, ground: wavy, tilt: [48, 46], y: [0.11, 0.09], z: [60, 0], thing: [50, 16, 23] },
-    foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [81, 16, 23], joined: 0 },
-    experience: { long: 1.9, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0], thing: [62, 16, 23] },
+    foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [89, 16, 23], joined: 0 },
+    experience: { long: 2.3, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0], thing: [62, 16, 23] },
     needs: { long: 1.5, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
+    plan: { long: 1.1, ground: flat, tilt: [53, 50], y: [0.13, 0.1], z: [50, 0] },
+    first: { long: 0.9, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
+    run: { long: 0.9, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
     hike: { long: 1.2, ground: ridge, tilt: [66, 65], y: [0.2, 0.2], z: [30, 0], thing: [45, 16, 23], sway: 6 },
     guitar: { long: 1, ground: flat, tilt: [52, 49], y: [0.13, 0.1], z: [40, 0], thing: [14, 16, 23], sway: 3 },
-    read: { long: 1.3, ground: flat, tilt: [50, 47], y: [0.12, 0.13], z: [50, 0], thing: [92, 16, 23] },
-    travel: { long: 1.2, ground: flight, tilt: [61, 60], y: [0.17, 0.17], z: [50, 0], thing: [50, 7, 10], sway: 6 },
+    read: { long: 1.3, ground: flat, tilt: [50, 47], y: [0.12, 0.13], z: [50, 0], thing: [60, 16, 23] },
+    travel: { long: 1.2, ground: flight, tilt: [61, 60], y: [0.17, 0.17], z: [50, 0], thing: [77, 7, 10], sway: 6 },
     contact: { long: 0.6, ...word('hi', 50, 84), tilt: [54, 54], y: [0.15, 0.12], z: [60, 0] },
   };
   for (const [key, s] of Object.entries(spreads)) {
@@ -77,9 +84,9 @@ if (root.classList.contains('booked')) {
     if (s.thing) s.hung = $('.thing', s.el);
   }
   const routes = {
-    hiring: ['name', 'experience', 'needs', 'foundry', 'leaseguard', 'contact'],
-    looking: ['name', 'leaseguard', 'hike', 'foundry', 'guitar', 'experience', 'read', 'travel', 'contact'],
-    nobody: ['name', 'leaseguard', 'foundry', 'experience', 'hike', 'guitar', 'read', 'travel', 'contact'],
+    hiring: ['name', 'experience', 'plan', 'foundry', 'first', 'leaseguard', 'needs', 'contact'],
+    looking: ['name', 'hike', 'run', 'leaseguard', 'guitar', 'experience', 'plan', 'read', 'foundry', 'travel', 'contact'],
+    nobody: ['name', 'experience', 'hike', 'plan', 'leaseguard', 'run', 'foundry', 'guitar', 'read', 'travel', 'contact'],
   };
   const asked = new URLSearchParams(location.search).get('for'), arriving = root.classList.contains('arriving');
   // The outfit lasts for the visit, so coming back from a project page or reloading finds the book as you left it. A fresh opening starts undressed.
@@ -100,6 +107,16 @@ if (root.classList.contains('booked')) {
     room = scroller.offsetHeight - stage.offsetHeight;
     for (const s of Object.values(spreads)) if (s.hung) s.hung.style.cssText = `left:${s.thing[0] - 5}em;--h:${(s.thing[small ? 2 : 1] - s.ground(s.thing[0])).toFixed(1)}em`;
   };
+  // While the cover is shut there's nowhere to scroll to.
+  let shut = arriving;
+  const length = () => (scroller.style.height = shut ? '100svh' : `${(SUM + 1) * 100}svh`);
+  // Tab shouldn't reach pages nobody can see yet.
+  const hush = () => { for (const s of Object.values(spreads)) s.say.inert = shut && s.key !== 'name'; };
+  const dots = document.createElement('span'), backward = document.createElement('a'), onward1 = document.createElement('a'), title = (s) => s.say.dataset.title ?? 'The start';
+  dots.className = 'dots';
+  backward.className = 'step back';
+  onward1.className = 'step next';
+  pages.append(backward, dots, onward1);
   const route = () => {
     order = routes[who ?? 'nobody'].map((key) => spreads[key]).filter(Boolean);
     order.forEach((s, i) => {
@@ -112,12 +129,13 @@ if (root.classList.contains('booked')) {
     // Pages this route doesn't use leave the book, words and all. Firefox layers the paper wrongly around hidden ones, and Tab would still stop at their buttons.
     for (const s of Object.values(spreads)) if (!order.includes(s)) for (const el of [s.el, s.wall, s.say]) el?.remove();
     root.dataset.who = who ?? 'nobody';
+    hush();
     SUM = order.reduce((n, s) => n + s.long, 0);
-    scroller.style.height = `${(SUM + 1) * 100}svh`;
-    pages.replaceChildren(...order.map((s) => {
+    length();
+    dots.replaceChildren(...order.map((s) => {
       const link = document.createElement('a');
       link.href = s.key === 'name' ? '#top' : `#${s.key}`;
-      link.ariaLabel = link.title = s.say.dataset.title ?? 'The start';
+      link.ariaLabel = link.dataset.name = title(s);
       s.link = link;
       return link;
     }));
@@ -125,7 +143,7 @@ if (root.classList.contains('booked')) {
   };
 
   // ---- moving
-  let last = 0, frame = 0, rate = 1, clock = 0;
+  let last = 0, frame = 0, rate = 1, clock = 0, opening = null;
   const lid = { angle: 0, speed: 0, goal: 0 };
   let cur = 0, was = -1, turning = 0, rising = false;
   const M = 64, u = new Float32Array(M + 1), v = new Float32Array(M + 1);
@@ -165,21 +183,23 @@ if (root.classList.contains('booked')) {
     if (el.was !== value) el.style.transform = el.was = value;
   };
   const open = () => clamp(lid.angle / 97);
+  // Nothing stands up until there's room for it under the cover.
+  const folded = () => lid.angle < (opening ? 26 : 1.5);
   // A mouse turns the book a little on the table, so the paper shows its depth.
   const cam = { tilt: 0, y: 0, z: 0, yaw: 0, set: false };
   let lean = 0, top = 0;
-  // The first and last pages have a big line along the bottom, and on a phone or tablet the words sit right under it. This is the lowest the book can go
+  // The first and last pages have a big line along the bottom, the rest have the thread there, and on a phone or tablet the words sit right under it. This is the lowest the book can go
   // before they cover it: the same sum the browser does to draw the line, run backwards. The numbers match .scene and .ask in book.css.
   const clear = (s, { tilt, z }) => {
-    const tall = stage.offsetHeight - 210, eye = tall * 0.2, line = (D / 2 - 0.55 * (s.key === 'name' ? 10.5 : 8.6)) * em, near = z + line * Math.sin(tilt * rad);
+    const tall = stage.offsetHeight - 210, eye = tall * 0.2, line = (D / 2 - (s.i ? 0.55 * (s.key === 'name' ? 10.5 : 8.6) : 2)) * em, near = z + line * Math.sin(tilt * rad);
     return (eye + (top - 8 - eye) * (1 - near / 1100) - tall / 2 - line * Math.cos(tilt * rad)) / H;
   };
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
-    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0.02, experience: 0 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
+    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0, experience: -0.02, leaseguard: -0.075, first: -0.06, run: -0.075 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
     const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
-    if (small && s.i) to.y = Math.min(to.y, clear(s, to));
+    if (small) to.y = Math.min(to.y, clear(s, to));
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
     cam.set = true;
     cam.now = mix(small ? 6 : 14, cam.tilt, o);
@@ -203,19 +223,19 @@ if (root.classList.contains('booked')) {
   // Only the page being read, the wall behind it, and whatever is turning are drawn at all.
   const show = () =>
     order.forEach((s, i) => {
-      const moving = was >= 0, shut = lid.angle < 1.5;
+      const moving = was >= 0;
       s.off = !(i === cur || i === cur - 1 || (moving && (i === was || i === was - 1)));
       s.el.classList.toggle('off', s.off);
       s.el.style.visibility = 'visible';
-      const gone = shut || (!moving && i < cur);
+      const gone = folded() || (!moving && i < cur);
       for (const el of [...s.layers, ...s.shades]) if (el.gone !== gone) el.classList.toggle('off', (el.gone = gone));
     });
   const ink = () => {
     const s = order[cur];
     let d = '', pen = 'M';
-    const reach = s.key === 'foundry' ? mix(GAP[0], GAP[1], smooth(clamp(s.joined))) : 100;
+    const reach = s.key === 'foundry' ? mix(GAP[0], GAP[1], smooth(clamp(s.joined))) : 100, cut = s.key === 'run' && race?.cut();
     for (const [x, y] of s.line) {
-      if (s.key === 'foundry' && x > reach && x < GAP[1]) {
+      if ((s.key === 'foundry' && x > reach && x < GAP[1]) || (cut && x > cut[0] && x < cut[1])) {
         pen = 'M';
         continue;
       }
@@ -229,7 +249,7 @@ if (root.classList.contains('booked')) {
   $('.hill').setAttribute('d', `M0 25.6${hills.map(([x, y]) => `L${x} ${25 + y}`).join('')}V25.6Z`);
 
   // ---- the dot
-  const BALL = 2.5, LEG = 3, LINES = [0.8, 0.565, 0.33, 0.055];
+  const BALL = 2.5, LEG = 3, ROW = 0.54;
   const pos = { x: 50, d: 0, h: 0, legs: 0, size: 1 }, fly = { vy: 0, air: false };
   let hop = null, stride = 0, facing = 1, pace = 0, along = 0, row = 0;
   const big = () => (small ? 1.75 : 1.15);
@@ -237,7 +257,7 @@ if (root.classList.contains('booked')) {
   // Where the ground is under any point of this page.
   const floor = (x) => {
     const s = order[cur];
-    if (s.key === 'read' && row < 3) return 0.6;
+    if ((s.key === 'read' && !row) || (s.key === 'plan' && planner?.stand())) return 0.6;
     const leap = s.key === 'foundry' && s.joined < 1 && x > GAP[0] && x < GAP[1] ? Math.sin(((x - GAP[0]) / (GAP[1] - GAP[0])) * Math.PI) * 13 : 0;
     return 1 - s.ground(x) - bend(x) + leap;
   };
@@ -246,36 +266,50 @@ if (root.classList.contains('booked')) {
     const s = order[cur], t = clamp(along * 1.04), end = small ? 83 : 91;
     if (s.i) {
       if (s.key === 'name' && who) {
-        // It fills the outfit it was given.
-        const size = small ? 2.5 : 1.96, reach = (BALL + LEG) * size, tip = cam.now * rad;
-        return { x: who === 'hiring' ? 27 : small ? 72.5 : 73, d: D * (small ? 0.66 : 0.68) + 1.5 + reach * Math.cos(tip), h: (small ? 22.6 : 17) - reach * Math.sin(tip), legs: 1, size };
+        // It fills the outfit it was given, standing behind the sign.
+        const size = small ? 2.5 : 1.96, reach = BALL * size, tip = cam.now * rad;
+        return { x: who === 'hiring' ? 27 : small ? 72.5 : 73, d: D * (small ? 0.66 : 0.68) + 1.5 + reach * Math.cos(tip), h: (small ? 27 : 20) - reach * Math.sin(tip), legs: 0, size };
       }
       const up = spring(clamp((s.up - ((s.i.x - s.from) / (s.to - s.from)) * 0.55) / 0.42)), last = s.key === 'contact';
       return { x: s.i.x, d: onThread(s), h: s.i.h * up - bend(s.i.x) - 1, legs: 0, size: last ? (small ? 1.7 : 1.5) : small ? 0.72 : 0.62 };
     }
     if (s.key === 'read') {
-      const part = (Math.min(0.9999, t) * 4) % 1, x = mix(8, end, clamp(part * 1.12));
-      return { x, d: row < 3 ? D * (1 - LINES[row]) + 4 : onThread(s), h: floor(x), legs: 1, size: big() };
+      // Two rows of panels, right to left. It stops before the last one, so it isn't standing on the words.
+      const part = (Math.min(0.9999, t) * 2) % 1, x = mix(end, row ? 50 : 8, clamp(part * 1.12));
+      return { x, d: row ? onThread(s) : D * (1 - ROW) + 4, h: floor(x), legs: 1, size: big() };
     }
+    const spot = s.key === 'plan' && planner?.stand();
+    if (spot) return { x: spot.x, d: spot.d, h: 0.6, legs: 1, size: big() };
     let x = mix(9, end, smooth(t) * 0.35 + t * 0.65);
+    if (s.key === 'run' && race?.on()) x = race.x;
     if (s.key === 'travel') return { x: (x = mix(9, 91, t)), d: onThread(s), h: floor(x) + 0.6, legs: 0, size: big() };
     // Nobody stops in mid-air.
     if (s.key === 'foundry' && s.joined < 1 && x > GAP[0] - 3 && x < GAP[1] + 3) x = x < 50 ? GAP[0] - 3 : GAP[1] + 3;
     return { x, d: onThread(s), h: floor(x), legs: 1, size: big() };
   };
   const leap = (how = {}) => {
-    hop = { t: 0, from: { ...pos }, long: how.long ?? 0.62, over: how.over ?? false, high: how.high ?? 15, land: how.land, to: how.to };
+    hop = { t: 0, from: { ...pos }, long: how.long ?? 0.62, over: how.over ?? false, high: how.high ?? 15, land: how.land, to: how.to, ride: how.ride };
     fly.vy = 0;
     wake();
   };
   const jump = () => {
     if (hop || opening || order[cur].i || order[cur].key === 'travel') return;
-    fly.vy = small ? 68 : 58;
+    if (race?.on() && fly.air) {
+      // One more push off nothing, with a flip.
+      if (fly.twice) return;
+      fly.twice = true;
+      fly.spin = 1;
+      fly.vy = small ? 64 : 54;
+      return;
+    }
+    fly.twice = false;
+    fly.vy = (small ? 68 : 58) + (race?.on() ? 6 : 0);
     fly.air = true;
     pos.h += 0.1;
     kick(pos.x, 60);
   };
   const moveDot = (dt) => {
+    if (fly.spin) fly.spin = Math.max(0, fly.spin - dt / 0.5);
     const to = home(), before = pos.x, s = order[cur];
     if (hop) {
       hop.t = Math.min(1, hop.t + dt / hop.long);
@@ -287,7 +321,7 @@ if (root.classList.contains('booked')) {
       if (t >= 1) {
         const { land } = hop;
         hop = null;
-        if (!s.i || !who || s.key === 'contact') kick(pos.x, 95);
+        if ((!s.i || !who || s.key === 'contact') && !(s.key === 'plan' && planner.stand())) kick(pos.x, 95);
         land?.();
       }
       pace = 0;
@@ -300,6 +334,11 @@ if (root.classList.contains('booked')) {
       pace = (pos.x - before) / dt;
       if (Math.abs(pace) > 3) facing = Math.sign(pace);
       stride += Math.abs(pos.x - before) / (small ? 3 : 2.1);
+      if (s.key === 'run' && race.on() && !fly.air) {
+        pace = race.speed();
+        facing = 1;
+        stride += (pace * dt) / (small ? 5 : 3.6);
+      }
       const under = s.i ? to.h : floor(pos.x) + (s.key === 'travel' ? 0.6 : 0);
       if (s.key === 'travel') {
         pos.h = under;
@@ -324,10 +363,10 @@ if (root.classList.contains('booked')) {
   };
   const drawDot = () => {
     // It faces the camera, so it leans back from its feet. The feet are what stand on the thread.
-    const s = pos.size, reach = (BALL + LEG * pos.legs) * s, page = order[cur], riding = page.key === 'travel' && !hop;
-    const slope = riding ? Math.atan2(page.ground(pos.x + 0.6) - page.ground(pos.x - 0.6), 1.2) / rad : 0;
-    put(dot, `translate3d(${(pos.x - 50).toFixed(2)}em,${(pos.d - reach * Math.cos(cam.now * rad)).toFixed(2)}em,${(pos.h + reach * Math.sin(cam.now * rad)).toFixed(2)}em) rotateZ(${(-cam.yaw).toFixed(2)}deg) rotateX(${(-cam.now).toFixed(2)}deg) rotateZ(${(slope * 0.7).toFixed(1)}deg) scale(${(s * facing).toFixed(3)},${s.toFixed(3)})`);
-    dot.classList.toggle('alive', pos.legs > 0.5 || riding || (page.key === 'contact' && !hop));
+    const s = pos.size, reach = (BALL + LEG * pos.legs) * s, page = order[cur], riding = page.key === 'travel' && (!hop || hop.ride);
+    const slope = riding && !hop ? Math.atan2(page.ground(pos.x + 0.6) - page.ground(pos.x - 0.6), 1.2) / rad : 0;
+    put(dot, `translate3d(${(pos.x - 50).toFixed(2)}em,${(pos.d - reach * Math.cos(cam.now * rad)).toFixed(2)}em,${(pos.h + reach * Math.sin(cam.now * rad)).toFixed(2)}em) rotateZ(${(-cam.yaw).toFixed(2)}deg) rotateX(${(-cam.now).toFixed(2)}deg) rotateZ(${(slope * 0.7 - 360 * (fly.spin ?? 0) ** 2).toFixed(1)}deg) scale(${(s * facing).toFixed(3)},${s.toFixed(3)})`);
+    dot.classList.toggle('alive', pos.legs > 0.5 || riding || (page.key === 'contact' && !hop) || (page.key === 'name' && !!who && !opening));
     dot.classList.toggle('riding', riding);
     if (pos.legs < 0.05) return legs.removeAttribute('d');
     const go = clamp(Math.abs(pace) / 16), air = hop || fly.air, foot = 10 + 12 * pos.legs;
@@ -341,7 +380,7 @@ if (root.classList.contains('booked')) {
 
   // ---- the page you're on
   const where = () => {
-    let left = clamp(scrollY / room) * SUM;
+    let left = room > 1 ? clamp(scrollY / room) * SUM : 0;
     for (let i = 0; i < order.length; i++) {
       if (left < order[i].long || i === order.length - 1) return [i, clamp(left / order[i].long)];
       left -= order[i].long;
@@ -355,11 +394,21 @@ if (root.classList.contains('booked')) {
   };
   // The page just turned stands up as the wall. The ones before it, and the cover, lean back behind it.
   const rest = (i) => (i >= cur ? 0 : i === cur - 1 ? 95 : 101);
-  const back = () => (cur ? 105 : 97);
+  const back = () => (opening?.phase === 'closing' ? AJAR : cur ? 105 : 97);
+  const arrow = (word) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${word === 'Next' ? 'M3 10H16M10 4 16 10 10 16' : 'M17 10H4M10 4 4 10 10 16'}" /></svg>`;
   const settle = () => {
     stage.dataset.page = order[cur].key;
     for (const s of Object.values(spreads)) s.say.classList.toggle('on', s === order[cur]);
     order.forEach((s, i) => (i === cur ? s.link.setAttribute('aria-current', 'page') : s.link.removeAttribute('aria-current')));
+    for (const [el, s, word] of [[backward, order[cur - 1], 'Back'], [onward1, order[cur + 1], 'Next']]) {
+      el.hidden = !s && el !== backward;
+      // Back from the first page is the cover.
+      if (!s && el === backward) (el.href = '/?cover'), (el.ariaLabel = 'Back to the cover'), (el.innerHTML = `<b>Back to the cover</b>${arrow(word)}`);
+      if (!s) continue;
+      el.href = s.link.href;
+      el.ariaLabel = `${word}: ${title(s)}`;
+      el.innerHTML = `<b>${word}: ${title(s)}</b>${arrow(word)}`;
+    }
     fit();
     // The page goes in the browser's history too, so Back finds it even where the browser doesn't say it was Back.
     try { history.replaceState({ page: order[cur].key }, ''); } catch {}
@@ -367,19 +416,19 @@ if (root.classList.contains('booked')) {
   // With very large text the words can outgrow the space beside the book. Then they scroll.
   const fit = () => {
     say.classList.remove('tall');
-    say.classList.toggle('tall', say.getBoundingClientRect().top < 56);
+    say.classList.toggle('tall', say.getBoundingClientRect().top < (small ? 90 : 72));
     top = say.getBoundingClientRect().top;
   };
   const arriveOn = (s) => {
     if (s.key === 'leaseguard' && who === 'hiring') raise(100);
-    if (s.key === 'read') row = clamp(Math.floor(clamp(along * 1.04) * 4), 0, 3);
+    if (s.key === 'read') row = clamp(Math.floor(clamp(along * 1.04) * 2), 0, 1);
     if (s.key === 'contact') {
       count();
       s.up = 0;
       rising = true;
       if (bag.size === ALL && who !== 'hiring' && !cheered) {
         cheered = true;
-        setTimeout(() => toss(small ? W / 2 : W * 0.61, H * 0.55, 220), 900);
+        setTimeout(() => burst(220), 900);
       }
     }
   };
@@ -391,6 +440,7 @@ if (root.classList.contains('booked')) {
       rising = false;
       ink();
     }
+    for (const game of games) game.leave();
     was = cur;
     cur = to;
     turning = 0;
@@ -408,17 +458,25 @@ if (root.classList.contains('booked')) {
       lid.goal = back();
       wake();
     }, forward ? 90 : 0);
-    if (order[cur].key === 'read') hear();
     settle();
     close();
     dress();
   };
-  // A new outfit puts the pages in another order. The page you're on stays put.
-  const change = (next) => {
-    const here = order[cur].key;
+  const wear = (next) => {
     who = next;
     keep.set('outfit', who);
+    // The address says who's reading, so a copied link opens the same way.
+    try { history.replaceState(history.state, '', `?for=${who}`); } catch {}
+  };
+  // A new outfit puts the pages in another order. The page you're on stays put, unless the new order leaves it out.
+  const change = (next) => {
+    for (const game of games) game.leave();
+    for (const el of $$('.now')) el.classList.remove('now');
+    wear(next);
+    const old = order[cur].key, had = document.activeElement;
     route();
+    const here = target(`#${old}`) || order[1].key;
+    if (here !== old) along = 0.02;
     cur = Math.max(0, order.findIndex((s) => s.key === here));
     was = -1;
     order.forEach((s, i) => ((s.goal = s.angle = rest(i)), (s.speed = 0)));
@@ -426,31 +484,67 @@ if (root.classList.contains('booked')) {
     show();
     settle();
     if (cur) go(here, along);
+    // Putting the pages in order takes them out of the document for a moment, and the focus with them.
+    if (had?.isConnected && had !== document.activeElement) had.focus({ preventScroll: true });
   };
 
   // ---- things that lift as you go past: the folders in the drawer, and the cards for what someone needs
-  const lifter = (key, papers) => {
-    const words = $$('.roles li', spreads[key].say);
+  const lifter = (key, papers, tapped) => {
+    const words = $$('.roles > li', spreads[key].say);
     let now = -1, held = null;
     const pull = (n) => {
       if (n === now) return;
       now = n;
       for (const list of [papers, words]) list.forEach((el, i) => el.classList.toggle('on', i === n));
-      papers[n].classList.add('seen');
       fit();
     };
-    papers.forEach((el, i) => el.addEventListener('click', () => ((held = along), pull(i))));
+    papers.forEach((el, i) => el.addEventListener('click', () => {
+      const again = i === now;
+      held = along;
+      pull(i);
+      tapped?.(i, again);
+    }));
     // Tabbing to a link lifts the card it belongs to.
     words.forEach((el, i) => el.addEventListener('focusin', () => ((held = order[cur].key === key ? along : 0.02), pull(i))));
-    return () => {
+    const tick = () => {
       if (held !== null && Math.abs(along - held) > 0.05) held = null;
       if (held === null) pull(Math.min(papers.length - 1, Math.floor(along * papers.length)));
     };
+    return Object.assign(tick, { words, now: () => now, hold: (n) => ((held = along), pull(n)) });
   };
-  const lift = { experience: lifter('experience', $$('.folder')), needs: lifter('needs', $$('.need')) };
+
+  // The shortlist. What someone ticks goes into the note they can take with them.
+  const folders = $$('.folder'), cards = $$('.need:not(.ship)'), wants = new Set((keep.get('wants') ?? '').split('|').filter(Boolean)), asks = $$('[data-want]'), note = $('.takeaway'), list = $('.list');
+  const listed = () => {
+    asks.forEach((el, i) => {
+      const yes = wants.has(el.dataset.want);
+      el.setAttribute('aria-pressed', yes);
+      el.textContent = yes ? 'Ticked' : 'Tick this one';
+      cards[i].classList.toggle('wanted', yes);
+    });
+    const picked = asks.filter((el) => wants.has(el.dataset.want)), proof = (el) => $('h3+p', el.closest('li')).textContent;
+    note.dataset.copy = [note.dataset.head, ...(picked.length ? ['', 'What I was looking for:', ...picked.map((el) => `- ${el.dataset.want}: ${proof(el)}`)] : []), note.dataset.foot].join('\n');
+    note.dataset.label = note.textContent = picked.length ? 'Copy my list' : 'Copy a summary';
+    list.hidden = !picked.length;
+    list.textContent = picked.length ? `You ticked: ${picked.map((el) => el.dataset.want.toLowerCase()).join(', ')}.` : '';
+  };
+  const want = (i) => {
+    const { want: name } = asks[i].dataset;
+    if (!wants.delete(name)) wants.add(name);
+    keep.set('wants', [...wants].join('|'));
+    listed();
+    fit();
+  };
+  asks.forEach((el, i) => el.addEventListener('click', () => want(i)));
+
+  const lift = { experience: lifter('experience', folders, (i, again) => again && files.show(i)), needs: lifter('needs', cards, want) };
+  // The first click lifts a folder and the second opens it, so a double click does both.
+  const files = jobFiles({ $, folders, words: lift.experience.words, pick: lift.experience.hold });
+  $('.file-open').addEventListener('click', () => files.show(Math.max(0, lift.experience.now())));
+  listed();
 
   // ---- the lease
-  const tabs = $$('.tab'), card = $('.card'), about = $('.about');
+  const tabs = $$('.tab'), card = $('.card'), about = card?.parentElement.querySelector('.about');
   let game = null;
   const raise = (x) => {
     for (const el of tabs) if (!el.classList.contains('up') && el.dataset.x < x) el.classList.add('up');
@@ -473,7 +567,10 @@ if (root.classList.contains('booked')) {
     mark(null);
   }
   for (const el of tabs)
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      // A finger on the dot can land on the tab behind it.
+      const [x, y] = middle($('.dot circle'));
+      if (e.detail && Math.hypot(e.clientX - x, e.clientY - y) < (small ? 20 : 12)) return jump();
       if (game) return;
       const c = clauses.find(({ id }) => id === Number(el.dataset.id));
       if (el.classList.contains('on')) return close();
@@ -496,7 +593,7 @@ if (root.classList.contains('booked')) {
     // It jumps if you matched. Otherwise the thread gives a little.
     if (right) jump();
     else kick(pos.x, 160);
-    fill(`<p><strong>${right ? 'Same as my checker.' : 'My checker disagrees.'}</strong> It gave this ${c.score} out of 10 for risk${c.problem ? ', a problem' : ', which is fair'}.</p>${quote(c).replace('"q"', '"q again"')}<p>${c.note}</p><p class="answers"><button class="solid" data-say="next">${game.n < 5 ? 'Next' : 'How did I do?'}</button></p>`);
+    fill(`<p><strong>${right ? 'The checker agrees with you.' : 'The checker disagrees.'}</strong> It gave this one ${c.score} out of 10 for risk, so it’s ${c.problem ? 'a problem' : 'fair'}.</p>${quote(c).replace('"q"', '"q again"')}<p>${c.note}</p><p class="answers"><button class="solid" data-say="next">${game.n < 5 ? 'Next' : 'How did I do?'}</button></p>`);
     card.querySelector('[data-say]').focus({ preventScroll: true });
   };
   $('.play')?.addEventListener('click', () => {
@@ -516,28 +613,33 @@ if (root.classList.contains('booked')) {
     mark(null);
     if (game.n < 5) return ask();
     raise(100);
-    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>I picked five of the close calls, so they’re harder than most.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
+    fill(`<p class="lead">You matched it on ${game.right} of 5.</p><p>I picked five close calls on purpose.</p><p class="answers"><a class="button inked" href="/work/leaseguard">How I built it</a><button data-say="done">Close</button></p>`);
     $('a', card).focus({ preventScroll: true });
     if (game.right === 5) toss(card.getBoundingClientRect().left + card.offsetWidth / 2, card.getBoundingClientRect().top, 90);
     game = null;
   });
 
-  // ---- founders and mentors. The first match joins the thread, and the rest join across the spreadsheet.
+  // ---- founders and mentors. A stamp comes down on each match. The first one joins the thread and those two meet in the middle.
   const approve = $('.approve');
   let approved = 0;
   approve?.addEventListener('click', () => {
     const n = approved++, f = spreads.foundry;
     if (n > 3) return;
-    for (const el of $$(`[data-pair="${n}"]`, f.el)) el.classList.add('on');
-    if (!n) f.joined = 0.01;
-    approve.textContent = ['Approve the next one', 'Approve the next one', 'And the last one', 'All four approved'][n];
+    for (const el of $$(`[data-pair="${n}"]`, f.el)) {
+      el.classList.add('on', 'now');
+      setTimeout(() => el.classList.remove('now'), 1100);
+    }
+    // The stamp has to land first.
+    if (!n) setTimeout(() => ((f.joined = 0.01), wake()), 230);
+    approve.textContent = ['Approve the next', 'Approve the next', 'And the last one', 'All four approved'][n];
     approve.ariaDisabled = String(n === 3);
-    if (n === 3) jump();
+    fit();
+    if (n === 3) setTimeout(() => order[cur] === f && (jump(), burst(50)), 700);
     wake();
   });
 
   // ---- six strings. They run away from you, so a finger crosses them sideways and the page still scrolls.
-  const wires = $$('.strings path'), fingers = $$('.finger'), chords = $$('[data-chord]'), mute = $('.mute');
+  const wires = $$('.strings path'), fingers = $$('.finger'), chords = $$('[data-chord]'), mute = $('.mute'), door = $('.door');
   const APART = 6.6, OPEN = [82.41, 110, 146.83, 196, 246.94, 329.63];
   // Frets for each string, thickest first. -1 isn't played.
   const shapes = { G: [3, 2, 0, 0, 0, 3], D: [-1, -1, 0, 2, 3, 2], Em: [0, 2, 2, 0, 0, 0], C: [-1, 3, 2, 0, 1, 0] };
@@ -557,10 +659,10 @@ if (root.classList.contains('booked')) {
   const cross = (from, to, loud) => {
     for (let i = 0; i < 6; i++) if ((from < stringAt(i)) !== (to < stringAt(i))) play(i, loud);
   };
-  for (const b of chords)
-    b.addEventListener('click', () => {
-      held = shapes[b.dataset.chord];
-      for (const other of chords) other.setAttribute('aria-pressed', other === b);
+  const finger = (name) => {
+      for (const other of chords) other.setAttribute('aria-pressed', other.dataset.chord === name);
+      if (!name) return;
+      held = shapes[name];
       const down = held.flatMap((fret, i) => (fret > 0 ? [[i, fret]] : []));
       fingers.forEach((el, n) => {
         el.classList.toggle('on', !!down[n]);
@@ -568,11 +670,20 @@ if (root.classList.contains('booked')) {
       });
       held.forEach((fret, i) => (wires[i + 6].style.opacity = fret < 0 ? 0.35 : ''));
       for (let i = 0; i < 6; i++) play(i, true, i * 0.035);
+  };
+  for (const b of chords)
+    b.addEventListener('click', () => {
+      if (echo.busy()) return;
+      finger(b.dataset.chord);
+      echo.hear(b.dataset.chord);
     });
   mute.addEventListener('click', () => {
     quiet = !quiet;
-    mute.textContent = quiet ? 'Turn the sound on' : 'Mute it';
+    mute.textContent = quiet ? 'Open the door (sound on)' : 'Shut the door (mute)';
+    door.classList.toggle('shut', quiet);
   });
+  door.addEventListener('click', () => mute.click());
+  $('.laptop').addEventListener('click', () => $('.copycat').hidden || $('.copycat').click());
   const strum = $('.strum'), acrossIt = (e) => (e.offsetX / strum.offsetWidth) * 100;
   strum.addEventListener('pointerdown', (e) => {
     crossed = acrossIt(e);
@@ -586,6 +697,86 @@ if (root.classList.contains('booked')) {
   });
   for (const type of ['pointerleave', 'pointercancel', 'pointerup']) strum.addEventListener(type, (e) => (type !== 'pointerup' || e.pointerType !== 'mouse') && (crossed = null));
 
+  // ---- the games. Each knows its own page, and gets what it needs of the book from here.
+  const burst = (count) => toss(small ? W / 2 : W * 0.61, H * 0.55, count), view = () => ({ D, small });
+  const planner = planDay({ $, $$, page: spreads.plan, view, leap, toss: burst });
+  const race = runner({
+    $, $$, page: spreads.run, view, wake,
+    best: { get: () => Number(keep.get('run')) || 0, set: (n) => keep.set('run', n) },
+    trip: () => {
+      kick(pos.x, -170);
+      fly.vy = Math.max(fly.vy, 24);
+      fly.air = true;
+      dot.classList.remove('ouch');
+      void dot.offsetWidth;
+      dot.classList.add('ouch');
+    },
+    stumble: () => {
+      kick(pos.x, -300);
+      fly.vy = 66;
+      fly.air = true;
+      toss(...middle(dot), 14);
+    },
+  });
+  const echo = copycat({ $, page: spreads.guitar, press: finger, toss: burst });
+  const games = [planner, race, echo];
+  const middle = (el) => {
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+
+  // Which request ships first. The wrong ones fall over, because there's nothing under them yet. The right one stands the rest back up.
+  const ships = $$('.ship'), first = JSON.parse($('#first').textContent);
+  const ship = (i) => {
+    const told = $('.told', spreads.first.say), right = !!first.cards[i].first;
+    if (spreads.first.el.classList.contains('sorted')) return;
+    spreads.first.el.classList.toggle('sorted', right);
+    for (const el of ships) el.classList.toggle('fell', !right && (el.dataset.ship === String(i) || el.classList.contains('fell')));
+    told.textContent = right ? first.right : first.cards[i].no;
+    fit();
+    if (right) jump(), toss(...middle($('.pull', ships[i])), 40);
+    else kick(pos.x, 160);
+  };
+  if (spreads.first)
+    for (const el of [...ships, ...$$('button[data-ship]', spreads.first.say)]) {
+      const paper = ships.find((o) => o.dataset.ship === el.dataset.ship);
+      el.addEventListener('click', () => ship(Number(el.dataset.ship)));
+      el.addEventListener('focus', () => paper.classList.toggle('focus', el.matches(':focus-visible')));
+      el.addEventListener('blur', () => paper.classList.remove('focus'));
+    }
+
+  // Down goes the sun, and the stars come out.
+  const dusk = $('.dusk'), summit = $('.told', spreads.hike.say), night = () => {
+    const dark = spreads.hike.el.classList.toggle('night');
+    spreads.hike.wall.classList.toggle('night', dark);
+    dusk.textContent = dark ? 'Wait for morning' : 'Wait for sunset';
+  };
+  for (const el of [dusk, $('.sun'), $('.moon')]) el.addEventListener('click', night);
+
+  // Three places to stop on the way across.
+  const places = $$('.place').sort((a, b) => a.dataset.place - b.dataset.place), been = new Set();
+  const visit = (i) => {
+    if (hop || was >= 0) return;
+    const el = places[i], told = $('.told', spreads.travel.say), x = parseFloat(el.style.left) + parseFloat(el.style.width) / 2, d = D * (1 - parseFloat(el.style.getPropertyValue('--at')));
+    facing = x < pos.x ? -1 : 1;
+    leap({ ride: true, long: 0.95, high: 12, to: { x, d: d + 2, h: parseFloat(el.style.height) * 0.72 }, land: () => {
+      been.add(i);
+      el.classList.add('been');
+      told.textContent = `${el.textContent.trim()}, for ${stops[i].dataset.food}. ${['', 'Two', 'One'][been.size] ? `${['', 'Two', 'One'][been.size]} more to go.` : 'That’s the whole list.'}`;
+      if (been.size === 3 && !el.parentElement.classList.contains('toured')) el.parentElement.classList.add('toured'), burst(60);
+      const after = home();
+      facing = after.x < pos.x ? -1 : 1;
+      leap({ ride: true, long: 0.95, high: 10, land: () => (facing = 1) });
+    } });
+  };
+  const stops = $$('button[data-place]');
+  places.forEach((el, i) => el.addEventListener('click', () => visit(i)));
+  stops.forEach((el, i) => {
+    el.addEventListener('click', () => visit(i));
+    el.addEventListener('focus', () => places[i].classList.toggle('focus', el.matches(':focus-visible')));
+    el.addEventListener('blur', () => places[i].classList.remove('focus'));
+  });
+
   // ---- things hanging over the thread
   const bag = new Set((keep.get('bag') ?? '').split(' ').filter(Boolean)), kept = $$('.kept'), tally = $('.tally');
   const TELL = { key: 'leaseguard', leaf: 'hike', mug: 'foundry', pick: 'guitar', clip: 'experience', bookmark: 'read', stamp: 'travel' };
@@ -596,11 +787,11 @@ if (root.classList.contains('booked')) {
   const count = () => {
     for (const s of Object.values(spreads)) s.hung?.classList.toggle('caught', bag.has(s.hung.dataset.thing));
     for (const el of kept) el.classList.toggle('lost', !bag.has(el.dataset.kept));
-    tally.textContent = bag.size;
-    tally.hidden = !bag.size || who === 'hiring';
+    tally.textContent = `${bag.size}/${ALL}`;
+    tally.hidden = who === 'hiring' || (!who && !bag.size);
     root.classList.toggle('catching', bag.size > 0);
     root.classList.toggle('all', bag.size === ALL);
-    $('.ask', spreads.contact.el).textContent = who === 'hiring' ? 'Take these with you.' : bag.size === ALL ? `You caught all ${ALL === 7 ? 'seven' : ALL}!` : bag.size ? `You caught ${bag.size} of ${ALL}.` : `You missed ${ALL} things.`;
+    $('.ask', spreads.contact.el).textContent = who === 'hiring' ? 'Take these with you.' : bag.size === ALL ? `All ${ALL === 7 ? 'seven' : ALL}! Have a cape.` : bag.size ? `You caught ${bag.size} of ${ALL}.` : `${ALL} things are still out there.`;
   };
   const grab = (s) => {
     const r = s.hung.firstElementChild.getBoundingClientRect();
@@ -626,7 +817,7 @@ if (root.classList.contains('booked')) {
   };
 
   // ---- the last page
-  for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.for-hiring' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
+  for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.takeaway' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
   for (const b of $$('.copy')) {
     const label = b.textContent;
     b.addEventListener('click', async () => {
@@ -645,32 +836,63 @@ if (root.classList.contains('booked')) {
         b.focus({ preventScroll: true });
       }
       b.textContent = done ? 'Copied' : 'That didn’t copy';
-      setTimeout(() => (b.textContent = label), 1800);
+      setTimeout(() => (b.textContent = b.dataset.label ?? label), 1800);
     });
   }
-  $('.other').addEventListener('click', () => {
-    change('looking');
-    dress();
-    go('hike');
-  });
-
   // ---- getting dressed
-  const outfits = $$('.layer.outfit'), badge = $('.wearing');
+  const outfits = $$('.layer.outfit'), looks = $$('[data-view]'), lidLink = $('.to-cover'), turner = $('.turn'), hello = $('.choose p', spreads.name.say), unsure = hello.textContent;
   const dress = () => {
     clothes.setAttribute('href', who ? `#${who}` : '');
     for (const el of outfits) el.classList.toggle('worn', el.dataset.who === who);
-    badge.hidden = !who;
-    if (who) $('use', badge).setAttribute('href', `#${who}`);
+    for (const el of looks) el.dataset.view === who ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
+    shut ? lidLink.setAttribute('aria-current', 'true') : lidLink.removeAttribute('aria-current');
+    turner.textContent = shut ? 'Open the book' : 'Turn the page';
+    hello.textContent = shut ? 'Or grab the cover and lift it.' : who === 'hiring' ? 'Nice to meet you. I’ve put my work first.' : who ? `Take your time. There are ${ALL === 7 ? 'seven' : ALL} things to catch along the way.` : unsure;
     count();
   };
   const pick = (next) => {
-    if (cur || was >= 0 || opening) return;
-    const same = who === next, away = () => setTimeout(() => cur || go(order[1].key), same ? 0 : 420);
-    if (same) return hop || away();
+    if (opening) return wear(next), enter();
+    if (cur || was >= 0 || who === next) return;
     change(next);
     for (const el of outfits) el.classList.remove('worn');
-    leap({ long: 0.6, high: small ? 26 : 18, land: () => (dress(), (fly.vy = 34), (fly.air = true), (pos.h += 0.1), away()) });
+    leap({ long: 0.6, high: small ? 26 : 18, land: () => (dress(), fit(), (fly.vy = 34), (fly.air = true), (pos.h += 0.1)) });
   };
+  turner.addEventListener('click', () => {
+    if (shut) return openUp();
+    if (opening) return;
+    go(order[1].key);
+    // The button stays behind on the first page, so whoever pressed it with a key moves on with the words.
+    order[1].say.tabIndex = -1;
+    order[1].say.focus({ preventScroll: true });
+  });
+  // The three ways to see the site, along the top. Two of them are outfits. The third is a page of its own, opened at the same place.
+  for (const el of looks)
+    el.addEventListener('click', (e) => {
+      const next = el.dataset.view;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (next === 'plain') {
+        const { key } = order[cur];
+        // The hobbies are one line at the end of the plain page.
+        el.href = `/?plain${cur ? `#${['experience', 'needs', 'foundry', 'leaseguard'].includes(key) ? key : AKIN[key] ?? 'contact'}` : ''}`;
+        return;
+      }
+      e.preventDefault();
+      if (opening) {
+        wear(next);
+        return enter();
+      }
+      if (next === who) return;
+      if (!cur) return pick(next);
+      change(next);
+      dress();
+      leap({ long: 0.5, high: 14, land: () => ((fly.air = true), (fly.vy = 30)) });
+    });
+  for (const el of [lidLink, backward])
+    el.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || !el.href.endsWith('?cover')) return;
+      e.preventDefault();
+      closeUp();
+    });
   for (const el of outfits) el.addEventListener('click', () => pick(el.dataset.who));
   for (const el of $$('[data-pick]')) {
     const paper = outfits.find((o) => o.dataset.who === el.dataset.pick);
@@ -679,44 +901,62 @@ if (root.classList.contains('booked')) {
     el.addEventListener('blur', () => paper.classList.remove('focus'));
   }
 
-  // ---- the opening. Once the face has become the photo, one dot gets out and kicks the book open.
-  let opening = null;
+  // ---- the opening. Once the face has become the photo, one dot gets out and waits by the cover. The book opens when someone lifts it.
   const OUT = 0.44;
   const begin = () => {
     const skip = document.createElement('button');
     skip.className = 'skip';
     skip.textContent = 'Skip';
-    skip.addEventListener('click', rush);
+    skip.addEventListener('click', () => (rate = 7));
     stage.append(skip);
-    opening = { skip, phase: 'gather', since: 0, gather: gather({ stage, sticker, words: say, small, W, H }) };
+    opening = { skip, eager: opening?.eager, phase: 'gather', since: 0, dots: gather({ stage, sticker, words: say, small, W, H }) };
   };
   const arrive = (dt) => {
     const o = opening;
     if (!o) return;
     o.since += dt;
     if (o.phase === 'gather') {
-      if (!o.gather(dt)) return;
-      root.classList.remove('arriving');
+      if (!o.dots.step(dt)) return;
+      root.classList.replace('arriving', 'shut');
       o.from = { x: small ? 46 : 58, d: small ? 90 : 46, h: 2.2 };
       Object.assign(pos, o.from, { legs: 0, size: 0.2 });
       dot.style.visibility = 'visible';
       o.phase = 'out';
       o.since = 0;
     } else if (o.phase === 'out') {
-      const t = clamp(o.since / OUT), { i } = spreads.name;
-      pos.x = mix(o.from.x, i.x, smooth(t));
-      pos.d = mix(o.from.d, D + 7, smooth(t));
+      const t = clamp(o.since / OUT);
+      pos.x = mix(o.from.x, beside().x, smooth(t));
+      pos.d = mix(o.from.d, beside().d, smooth(t));
+      pos.legs = t;
       pos.h = mix(o.from.h, 0, t) + Math.sin(t * Math.PI) * 16;
       pos.size = mix(0.3, big(), smooth(clamp(t * 2)));
-      if (o.since < OUT + 0.16) return;
-      // Off goes the cover.
-      lid.goal = 97;
-      lid.speed = 60;
+      facing = -1;
+      if (t < 1) return;
       o.skip.remove();
-      rising = true;
-      o.phase = 'wait';
-      o.since = 0;
-      fly.vy = 0;
+      rate = 1;
+      waiting();
+      if (o.eager) openUp();
+    } else if (o.phase === 'closing') {
+      if (hop || was >= 0 || lid.angle > AJAR + 1.5) return;
+      // It's down. Undress, put the pages back the way they were, and wait to be opened again.
+      shut = true;
+      who = null;
+      for (const key of ['opened', 'outfit', 'place']) keep.set(key, '');
+      cur = along = 0;
+      route();
+      for (const s of order) s.goal = s.angle = s.speed = 0;
+      spreads.name.up = 0;
+      settle();
+      dress();
+      show();
+      ink();
+      try { history.replaceState(history.state, '', '/'); } catch {}
+      for (const type of hurriers) addEventListener(type, hurry, { capture: true, passive: true });
+      waiting();
+      turner.focus({ preventScroll: true });
+    } else if (o.phase === 'shut') {
+      if (pos.hop > 0) pos.hop = Math.max(0, pos.hop - dt * 2.6);
+      pos.h = Math.sin((pos.hop ?? 0) * Math.PI) * 6;
     } else if (o.phase === 'wait') {
       const t = clamp(o.since / 0.5);
       pos.h = Math.abs(Math.sin(t * Math.PI)) * 5;
@@ -725,15 +965,115 @@ if (root.classList.contains('booked')) {
       leap({ long: 0.6, high: small ? 30 : 22, land: opened });
     }
   };
+  // Where the dot waits while the cover is shut.
+  const beside = () => ({ x: small ? 87 : 84, d: D + (small ? 15 : 9), h: 0, legs: 1, size: big() });
+  // The cover comes up a little by itself, and that's all it does.
+  const waiting = () => {
+    const o = opening;
+    o.phase = 'shut';
+    o.at = performance.now();
+    fly.air = false;
+    pos.hop = 0;
+    root.classList.add('shut');
+    lid.goal = AJAR;
+    o.nudges = [600, 3600, 8600].map((wait) => setTimeout(() => {
+      if (grip !== null) return;
+      lid.speed += 88;
+      pos.hop = 1;
+      wake();
+    }, wait));
+  };
+  // Back to the closed cover, from any page.
+  const closeUp = () => {
+    if (opening) return;
+    if (cur) go('name');
+    opening = { phase: 'closing', since: 0 };
+    if (cur) turn(0);
+    lid.goal = AJAR;
+    rising = false;
+    facing = -1;
+    leap({ over: true, long: 0.8, high: small ? 34 : 24, to: beside() });
+  };
+  const AJAR = 9, hurriers = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  let grip = null;
+  const settleIn = () => {
+    for (const type of hurriers) removeEventListener(type, hurry, true);
+    opening?.nudges?.forEach(clearTimeout);
+    opening?.skip?.remove();
+    root.classList.remove('arriving', 'shut');
+    shut = false;
+    hush();
+    length();
+    measure();
+    keep.set('opened', '1');
+  };
   const opened = () => {
+    settleIn();
     opening = null;
     rate = 1;
-    for (const type of hurriers) removeEventListener(type, rush, true);
-    keep.set('opened', '1');
+    dress();
+    fit();
     wake();
   };
-  const hurriers = ['pointerdown', 'keydown', 'wheel', 'scroll'];
-  const rush = () => (rate = 7);
+  // Off goes the cover.
+  const openUp = () => {
+    const o = opening;
+    if (o?.phase !== 'shut') {
+      if (['load', 'gather', 'out'].includes(o?.phase)) (o.eager = true), (rate = 7);
+      return;
+    }
+    grip = null;
+    root.classList.remove('shut');
+    lid.goal = 97;
+    lid.speed += 60;
+    rising = true;
+    o.phase = 'wait';
+    o.since = 0;
+    fly.vy = 0;
+    wake();
+  };
+  // While it's still gathering, anything hurries it along. Once the cover is waiting, scrolling or a key opens it, the way it would turn any other page.
+  const hurry = (e) => {
+    const { phase } = opening ?? {}, keys = [' ', 'Enter', 'ArrowDown', 'ArrowRight', 'PageDown'];
+    const pressing = [' ', 'Enter'].includes(e.key) && e.target.closest('a, button');
+    const onward = e.type === 'wheel' ? e.deltaY > 0 : e.type === 'touchmove' ? grip === null : e.type === 'keydown' && keys.includes(e.key) && !pressing;
+    if (phase === 'gather' || phase === 'out') {
+      rate = 7;
+      if (onward) opening.eager = true;
+    } else if (phase === 'shut' && onward && performance.now() - opening.at > 700) openUp();
+  };
+  // The cover can be picked up by hand. Let go too soon and it drops.
+  const outside = $('.outside');
+  outside.addEventListener('pointerdown', (e) => {
+    if (opening?.phase !== 'shut') return;
+    grip = { y: e.clientY, far: 0 };
+    try { outside.setPointerCapture(e.pointerId); } catch {}
+  });
+  outside.addEventListener('pointermove', (e) => {
+    if (!grip) return;
+    grip.far = Math.max(grip.far, Math.abs(e.clientY - grip.y));
+    grip.angle = AJAR + clamp((grip.y - e.clientY) / (H * 0.42), 0, 1) * 82;
+    wake();
+  });
+  for (const type of ['pointerup', 'pointercancel'])
+    outside.addEventListener(type, () => {
+      if (!grip) return;
+      const { far, angle = 0 } = grip;
+      grip = null;
+      if (type === 'pointerup' && (far < 6 || angle > 30)) return openUp();
+      wake();
+    });
+  // Straight past the cover, for a menu link or someone who has already said who they are.
+  const enter = (key) => {
+    opening?.dots?.stop();
+    settleIn();
+    opening = hop = null;
+    rising = false;
+    rate = 1;
+    route();
+    if (key) go(key);
+    straightIn();
+  };
 
   // ---- every frame
   const step = (now) => {
@@ -746,19 +1086,25 @@ if (root.classList.contains('booked')) {
   };
   const tick = (dt, paint) => {
     clock += dt;
-    const closed = lid.angle < 1.5;
+    const closed = folded();
     arrive(dt);
-    let busy = !!opening;
+    let busy = !!opening && (opening.phase !== 'shut' || pos.hop > 0);
     const [k, part] = where();
     along = part;
     if (!opening && k !== cur) turn(k);
     for (const [hinge, stiff, loose] of [[lid, 30, 7.8], ...order.map((s) => [s, 62, 14.5])]) {
+      if (hinge === lid && grip?.angle) {
+        hinge.angle = mix(hinge.angle, grip.angle, 1 - Math.exp(-dt * 16));
+        hinge.speed = 0;
+        busy = true;
+        continue;
+      }
       hinge.speed += ((hinge.goal - hinge.angle) * stiff - hinge.speed * loose) * dt;
       hinge.angle = Math.max(0, hinge.angle + hinge.speed * dt);
       if (Math.abs(hinge.goal - hinge.angle) < 0.05 && Math.abs(hinge.speed) < 0.4) (hinge.angle = hinge.goal), (hinge.speed = 0);
       else busy = true;
     }
-    if (closed !== lid.angle < 1.5) show();
+    if (closed !== folded()) show();
     const s = order[cur];
     if (rising && s.i && lid.angle > 42 && (cur === 0 || order[cur - 1].angle > 42)) {
       s.up = Math.min(1.1, s.up + dt * 1.25);
@@ -775,7 +1121,7 @@ if (root.classList.contains('booked')) {
       swing(dt);
       busy = true;
     }
-    if (!opening || opening.phase === 'in') busy = moveDot(dt) || busy;
+    if (!opening || opening.phase === 'in' || (opening.phase === 'closing' && hop)) busy = moveDot(dt) || busy;
     if (was >= 0 && !hop && (turning += dt) > 0.12) {
       was = -1;
       show();
@@ -784,14 +1130,14 @@ if (root.classList.contains('booked')) {
     const calm = !hop && was < 0;
     lift[s.key]?.();
     if (s.key === 'leaseguard' && !game && calm) raise(who === 'hiring' ? 100 : pos.x + 4);
-    if (s.key === 'hike' && calm && pos.x > 64) s.el.classList.add('top');
+    if (s.key === 'hike' && calm && pos.x > 64 && !s.el.classList.contains('top')) s.el.classList.add('top'), (summit.textContent = summit.dataset.top);
     if (s.key === 'read') {
-      const next = clamp(Math.floor(clamp(along * 1.04) * 4), 0, 3);
+      const next = clamp(Math.floor(clamp(along * 1.04) * 2), 0, 1);
       if (next !== row && !hop) {
         row = next;
         leap({ long: 0.45, high: small ? 16 : 10 });
       }
-      if (calm || row) for (const w of spoken) if (w.k < row || (w.k === row && w.x < pos.x + 3 && calm)) w.w.classList.add('up');
+      for (const p of panels) if (p.row < row || (p.row === row && calm && pos.x < p.x + 27)) p.el.classList.add('up');
     }
     if (s.key === 'guitar') {
       if (calm) cross(passed, pos.x, false);
@@ -800,17 +1146,18 @@ if (root.classList.contains('booked')) {
         if (shake[i] > 0.03) (shake[i] *= Math.exp(-dt * 2.6)), (busy = true);
         else shake[i] = 0;
     }
+    if (s.key === 'run' && race.tick(dt, { x: pos.x, h: pos.h - floor(pos.x), wide: BALL * 2 * pos.size })) busy = true;
     if (!opening) reachFor(s);
     if (paint) {
-      if (ringing || rising || !cam.set) ink();
+      if (ringing || rising || !cam.set || (s.key === 'run' && race.cut())) ink();
       if (s.key === 'guitar') drawStrings();
       busy = pose(dt) || busy;
       if (dot.style.visibility === 'visible') drawDot();
     }
     return busy;
   };
-  let passed = 0, spoken = [];
-  const hear = () => (spoken = $$('.said').flatMap((el, k) => $$('span', el).map((w) => ({ w, k, x: w.offsetLeft / em + 6 }))));
+  let passed = 0;
+  const panels = $$('.panel').map((el) => ({ el, row: Number(el.dataset.row), x: parseFloat(el.style.left) + 22 }));
   function wake() {
     if (frame || printing) return;
     if (performance.now() - last > 100) last = performance.now() - 16;
@@ -824,7 +1171,7 @@ if (root.classList.contains('booked')) {
       return clamp((e.clientX - r.left) / r.width) * 100;
     };
     grab.addEventListener('pointerdown', (e) => {
-      if (!order[cur].i && Math.abs(at(e) - pos.x) < (small ? 9 : 5)) return jump();
+      if (race.on() || (!order[cur].i && Math.abs(at(e) - pos.x) < (small ? 9 : 5))) return jump();
       if (e.pointerType !== 'mouse') return (grab.finger = at(e)), kick(at(e), -150);
       grab.setPointerCapture(e.pointerId);
       drag = { x: at(e), from: e.clientY, y: 0 };
@@ -845,7 +1192,10 @@ if (root.classList.contains('booked')) {
         wake();
       });
   }
-  $('.dot circle').addEventListener('pointerdown', jump);
+  $('.dot circle').addEventListener('pointerdown', () => race.on() || jump());
+  // While it's running, a tap anywhere is a jump.
+  stage.addEventListener('pointerdown', (e) => race.on() && !e.target.closest('.pages, .grab') && jump());
+  $('.dash').addEventListener('click', (e) => race.on() && !e.detail && jump());
   stage.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || drag) return;
     lean = (0.5 - e.clientX / W) * 4;
@@ -853,7 +1203,13 @@ if (root.classList.contains('booked')) {
   });
   // Arrow keys turn pages, the way they would in a slideshow.
   addEventListener('keydown', (e) => {
+    // Space scrolls the page too, so it's held back until the score has been read.
+    if ((race.on() || race.ending()) && [' ', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      return e.repeat || race.ending() || jump();
+    }
     const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (files.open()) return by && files.turn(by);
     if (!by || opening || e.altKey || e.metaKey || e.ctrlKey || !order[cur + by]) return;
     e.preventDefault();
     go(order[cur + by].key);
@@ -867,9 +1223,9 @@ if (root.classList.contains('booked')) {
     seen = innerWidth;
     const here = order[cur].key;
     measure();
-    hear();
     fit();
     if (cur) go(here, along);
+    if (opening?.phase === 'shut') Object.assign(pos, beside());
     cam.set = false;
     wake();
   });
@@ -878,7 +1234,9 @@ if (root.classList.contains('booked')) {
   // Safari keeps the whole page in memory for Back, but not how far down it was.
   addEventListener('pageshow', (e) => {
     const [key, part] = (keep.get('place') ?? '').split(' ');
-    if (e.persisted && target(key)) go(key, Number(part));
+    if (!e.persisted) return;
+    try { sessionStorage.removeItem('view'); } catch {}
+    if (target(key)) go(key, Number(part));
   });
   // On paper it's the plain page, with every part of it.
   let printing = null;
@@ -886,28 +1244,30 @@ if (root.classList.contains('booked')) {
     printing ??= [order[cur].key, along];
     root.classList.remove('booked');
     scroller.style.height = '';
-    for (const s of Object.values(spreads)) say.append(s.say);
+    say.append(...written);
   });
   addEventListener('afterprint', () => {
     if (!printing) return;
     const [key, part] = printing;
     root.classList.add('booked');
-    scroller.style.height = `${(SUM + 1) * 100}svh`;
+    length();
     for (const s of Object.values(spreads)) s.say.remove();
     for (const s of order) say.append(s.say);
     printing = null;
     go(key, part);
   });
   // Links to a page of the book turn to it, whichever order the pages are in.
+  // A page the other route doesn't have goes to the nearest one it does.
+  const AKIN = { plan: 'experience', needs: 'experience', first: 'foundry' };
   const target = (hash) => {
     const key = { '#top': 'name', '#projects': order.find((s) => s.key === 'leaseguard' || s.key === 'foundry')?.key }[hash] ?? hash?.replace('#', '');
-    return order.some((s) => s.key === key) && key;
+    return [key, AKIN[key]].find((k) => order.some((s) => s.key === k));
   };
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="#"]'), key = link && link.pathname === location.pathname && target(link.hash);
+    const link = e.target.closest('a[href*="#"]'), key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);
     if (!key) return;
     e.preventDefault();
-    go(key);
+    opening ? enter(key) : go(key);
   });
   addEventListener('hashchange', () => target(location.hash) && go(target(location.hash)));
   // Tabbing into words that belong to another page turns to that page.
@@ -921,8 +1281,6 @@ if (root.classList.contains('booked')) {
   route();
   seen = innerWidth;
   ink();
-  hear();
-  document.fonts.ready.then(() => order[cur].key === 'read' && hear());
   // Straight to the open book.
   const straightIn = () => {
     keep.set('opened', '1');
@@ -936,7 +1294,6 @@ if (root.classList.contains('booked')) {
     show();
     ink();
     pose(0);
-    if (order[cur].key === 'read') hear();
     Object.assign(pos, home());
     dot.style.visibility = 'visible';
     wake();
@@ -954,14 +1311,11 @@ if (root.classList.contains('booked')) {
     Promise.race([Promise.allSettled([document.fonts.load('700 40px Figtree'), $('img', sticker).decode()]), new Promise((done) => setTimeout(done, 1500))]).then(() => {
       // Someone who has already moved on doesn't need the opening. A menu link tapped before this script ran is still in the address.
       const tapped = target(location.hash);
-      if (where()[0] || tapped) {
-        opening = null;
-        root.classList.remove('arriving');
-        if (tapped) go(tapped);
-        return straightIn();
-      }
+      if (tapped) return enter(tapped);
+      // Or they've already picked a way in.
+      if (!opening) return;
       begin();
-      for (const type of hurriers) addEventListener(type, rush, true);
+      for (const type of hurriers) addEventListener(type, hurry, { capture: true, passive: true });
       wake();
     });
   }

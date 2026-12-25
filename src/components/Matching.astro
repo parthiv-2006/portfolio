@@ -1,7 +1,7 @@
 ---
+import Person from './Person.astro';
 // An illustration of founders and mentors in a spreadsheet, joined up. None of it is Foundry's data.
 const mentorOf = [2, 0, 4, 1, 5, 3];
-const smiles = ['M-4 3.4Q0 7.4 4 3.4', 'M-4 3Q0 7.8 4 3.2', 'M-3.4 3.4Q0 6.6 3.6 3', 'M-4.2 3Q0 8 4.2 3', 'M-4 3.2Q1 7.6 4 2.8', 'M-3.8 3Q0 7 3.8 3'];
 const y = (row: number) => row * 10 + 5;
 ---
 
@@ -12,8 +12,8 @@ const y = (row: number) => row * 10 + 5;
       mentorOf.map((_, row) => (
         <div class="row">
           <span class="note" style={`--w:${[78, 96, 64, 88, 70, 92][row]}%`} />
-          <svg class="who f" viewBox="-11 -11 22 22"><circle r="10" /><path d="M-3.4-3V-.8M3.4-3V-.8" /><path d={smiles[row]} /></svg>
-          <svg class="who m" viewBox="-11 -11 22 22"><circle r="10" /><path d="M-3.4-3V-.8M3.4-3V-.8" /><path d={smiles[(row + 3) % 6]} /></svg>
+          <Person id={`f${row}`} class="who on" />
+          <Person id={`m${row}`} class="who on m" flip />
           <span class="note" style={`--w:${[84, 66, 94, 72, 90, 62][row]}%`} />
         </div>
       ))
@@ -22,5 +22,5 @@ const y = (row: number) => row * 10 + 5;
       {mentorOf.map((mentor, founder) => <path d={`M0 ${y(founder)}C45 ${y(founder)} 55 ${y(mentor)} 100 ${y(mentor)}`} />)}
     </svg></div>
   </div>
-  <figcaption>Each line is a match someone on staff approved. This is an illustration, not Foundry’s data.</figcaption>
+  <figcaption>An illustration with made-up rows. Each line is a match someone on staff approved.</figcaption>
 </figure>

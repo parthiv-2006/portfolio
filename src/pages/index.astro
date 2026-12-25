@@ -28,7 +28,22 @@ const schema = {
 <Base title={seo.title} description={seo.description} schema={schema} home>
   <script slot="head" is:inline>
     (() => {
-      const root = document.documentElement, plain = new URLSearchParams(location.search).has('plain');
+      const root = document.documentElement, query = new URLSearchParams(location.search);
+      let plain = query.has('plain');
+      // Back to the closed cover, as if they'd just arrived.
+      if (query.has('cover')) {
+        try { for (const key of ['view', 'opened', 'outfit', 'place']) sessionStorage.setItem(key, ''); } catch {}
+        history.replaceState(null, '', '/');
+        plain = false;
+      }
+      // Whoever picked the plain page keeps it until they pick something else.
+      try {
+        if (plain) sessionStorage.setItem('view', 'plain');
+        else if (query.has('for')) sessionStorage.removeItem('view');
+        // Back goes to whatever was there before, so an entry the book has written stays a book.
+        else if (history.state?.page) sessionStorage.removeItem('view');
+        else plain = sessionStorage.getItem('view') === 'plain';
+      } catch {}
       history.scrollRestoration = 'auto';
       if (plain) return root.classList.add('plain');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -43,7 +58,9 @@ const schema = {
       const how = performance.getEntriesByType('navigation')[0]?.type;
       let been = null, place = null;
       try { been = sessionStorage.getItem('opened'); place = sessionStorage.getItem('place'); } catch {}
-      if ((!been || (how === 'reload' && /^name/.test(place ?? 'name'))) && how !== 'back_forward' && !location.hash && !/[?&]for=/.test(location.search)) root.classList.add('arriving');
+      // Going back to a cover nobody had opened finds it shut.
+      const unopened = !been && /^(name|$)/.test(history.state?.page ?? '');
+      if ((!been || (how === 'reload' && /^name/.test(place ?? 'name'))) && (how !== 'back_forward' || unopened) && !location.hash && !/[?&]for=/.test(location.search)) root.classList.add('arriving');
       // If the script never arrives, the plain page is still a whole page.
       setTimeout(() => window.bookReady || root.classList.remove('booked', 'arriving'), 5000);
     })();
@@ -59,6 +76,41 @@ const schema = {
     window.crowd = { dots, ACROSS };
   </script>
   <script is:inline type="application/json" id="clauses" set:html={JSON.stringify(clauses)} />
+  <script is:inline type="application/json" id="first" set:html={JSON.stringify(home.first)} />
+  <script is:inline>
+    if (!document.documentElement.classList.contains('booked')) {
+      document.querySelector('[data-view=plain]').setAttribute('aria-current', 'true');
+      // Picking a view opens the book at whatever they were reading.
+      const reading = () => {
+        const end = scrollY + innerHeight > document.documentElement.scrollHeight - 8, ids = [...document.querySelectorAll('.say section[id]')].filter((el) => el.offsetHeight && el.getBoundingClientRect().top < innerHeight * 0.45).map((el) => el.id);
+        return end ? 'contact' : ids.pop();
+      };
+      // Tabbing up to the switcher scrolls the page to the top, so that doesn't count as reading.
+      let last = '', tabbing = false;
+      addEventListener('keydown', (e) => (tabbing = e.key === 'Tab' || e.key === 'Shift' || (tabbing && e.key === 'Enter')), true);
+      for (const type of ['wheel', 'touchstart', 'pointerdown']) addEventListener(type, () => (tabbing = false), { passive: true });
+      addEventListener('scroll', () => tabbing || (last = reading()), { passive: true });
+      for (const link of document.querySelectorAll('[data-view=hiring], [data-view=looking]'))
+        link.addEventListener('click', (e) => {
+          const at = e.detail ? reading() : last;
+          link.href = `/?for=${link.dataset.view}${at && at !== 'top' ? `#${at}` : ''}`;
+        });
+      // Each drawing on the timeline moves once as it comes up, and again if you point at it.
+      const seen = new IntersectionObserver((all) => {
+        for (const { isIntersecting, target } of all) if (isIntersecting) (seen.unobserve(target), target.classList.add('moves'));
+      }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+      for (const li of document.querySelectorAll('.jobs > li')) {
+        const pic = li.querySelector('.pic');
+        seen.observe(pic);
+        li.addEventListener('mouseenter', () => {
+          if (pic.getAnimations({ subtree: true }).some((a) => a.animationName && a.playState === 'running')) return;
+          pic.classList.remove('moves');
+          pic.getBoundingClientRect();
+          pic.classList.add('moves');
+        });
+      }
+    }
+  </script>
   <script>
     import '../scripts/book.js';
   </script>

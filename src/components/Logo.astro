@@ -1,0 +1,11 @@
+---
+// A real logo on its own piece of paper. The name is always written next to it, so it has no alt text.
+import { logos } from '../data/logos';
+interface Props { id?: string; mark?: boolean }
+const { id = '', mark = false } = Astro.props;
+const logo = logos[id], [w, h] = logo?.size ?? [1, 1];
+---
+
+{logo && (mark
+  ? logo.mark && <img class="logo mark" src={`/logos/${logo.mark}`} alt="" width="64" height="64" style={logo.back && `background-color:${logo.back}`} />
+  : <img class:list={['logo', { square: w / h < 1.5, mid: w / h > 1.5 && w / h < 3.5 }]} src={`/logos/${logo.wide}`} alt="" width={w} height={h} loading="lazy" style={logo.back && `background-color:${logo.back}`} />)}
