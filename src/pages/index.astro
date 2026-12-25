@@ -34,6 +34,8 @@ const schema = {
       try {
         if (plain) sessionStorage.setItem('view', 'plain');
         else if (query.has('for')) sessionStorage.removeItem('view');
+        // Back goes to whatever was there before, so an entry the book has written stays a book.
+        else if (history.state?.page) sessionStorage.removeItem('view');
         else plain = sessionStorage.getItem('view') === 'plain';
       } catch {}
       history.scrollRestoration = 'auto';
