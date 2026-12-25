@@ -828,7 +828,7 @@ if (root.classList.contains('booked')) {
   });
   for (const el of $$('[data-press]')) el.addEventListener('click', () => $(el.dataset.press === 'resume' ? '.go a[href$=".pdf"]' : el.dataset.press === 'summary' ? '.takeaway' : `a[href*="${el.dataset.press}.com"]`, spreads.contact.say).click());
   for (const b of $$('.copy')) {
-    const label = b.textContent;
+    const label = [...b.childNodes];
     b.addEventListener('click', async () => {
       let done = false;
       try {
@@ -845,7 +845,7 @@ if (root.classList.contains('booked')) {
         b.focus({ preventScroll: true });
       }
       b.textContent = done ? 'Copied' : 'That didn’t copy';
-      setTimeout(() => (b.textContent = b.dataset.label ?? label), 1800);
+      setTimeout(() => b.replaceChildren(...(b.dataset.label ? [b.dataset.label] : label)), 1800);
     });
   }
   // ---- getting dressed
