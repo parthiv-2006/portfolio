@@ -424,13 +424,13 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .inner .big{margin:auto 0 24px;font-size:clamp(2.2rem,4vw,3.5rem);line-height:.98;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
 .file h3{font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin-bottom:6px}
 .file .what{line-height:1.35}
-.file .body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(20px,2.6vw,36px);outline:0}
+.file .body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(20px,2.6vw,36px);outline:0}
 .file :is(p,li){font-size:1.0938rem;line-height:1.5}
 .file .gist{font-size:1.25rem;line-height:1.4;letter-spacing:-.01em}
-.file .did{margin-top:18px}
-.file .did li{margin-top:12px;padding-left:22px}
+.file .did{margin-top:14px}
+.file .did li{margin-top:9px;padding-left:22px}
 .file .did li::before{top:.52em;width:8px;height:8px;background:var(--red)}
-.file .came{margin-top:22px;padding-top:18px;border-top:3px solid var(--ink)}
+.file .came{margin-top:16px;padding-top:14px;border-top:3px solid var(--ink)}
 .file .earlier div+div{margin-top:24px}
 .file .earlier p:last-child{margin-top:6px}
 .file .inner .big{font-size:clamp(2.2rem,4vw,3.5rem);line-height:.98}
