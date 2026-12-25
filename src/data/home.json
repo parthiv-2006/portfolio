@@ -29,8 +29,7 @@
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
     "tabs": "The orange tabs are the problem clauses.",
-    "text": "I labelled all 45 by hand, then ran the checker to see if it agreed with me.",
-    "dare": "Think you can do better?"
+    "text": "I labelled all 45 by hand, then ran the checker to see if it agreed with me."
   },
   "foundry": {
     "heading": "Harvard Business School Foundry",

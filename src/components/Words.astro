@@ -127,7 +127,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
       {needs.items.map((n) => (
         <li>
           <h3>{n.need}</h3><p>{n.proof}</p>
-          <p class="go"><button class="button want book-only" data-want={n.need} aria-pressed="false">Add to my list</button> {shown(n.href) && <a href={n.href}>{n.link}</a>}</p>
+          <p class="go"><button class="button want book-only" data-want={n.need} aria-pressed="false">Tick this one</button> {shown(n.href) && <a href={n.href}>{n.link}</a>}</p>
         </li>
       ))}
     </ul>
