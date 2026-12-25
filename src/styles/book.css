@@ -593,7 +593,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .booked .say{padding-top:8px}
   .booked .say .go{margin-top:6px}
   .booked .say section>p.lead{font-size:1.0625rem}
-  .booked .say [data-spread=hike] .told{min-height:0}
+  .booked .say [data-spread=hike] .told,.booked .say [data-spread=guitar] .told{min-height:0}
+  .booked .say [data-spread=guitar] .lead{display:none}
   .booked .say section>p:not(.lead){font-size:.9375rem}
   .booked [data-spread=contact] .angler,.booked .say .jobs .gist{display:none}
 }
