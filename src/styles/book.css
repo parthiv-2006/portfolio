@@ -139,7 +139,9 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .book svg{max-width:none}
 .page,.face,.board{position:absolute;inset:0}
 .page{transform-style:preserve-3d;transform-origin:50% 0}
-.leaf{visibility:hidden}
+/* A page lies at the same depth as what's printed on it, and Safari sometimes taps the page instead. Only what's on it can be tapped. */
+.leaf{visibility:hidden;pointer-events:none}
+:where(.leaf>*){pointer-events:auto}
 .board{background:var(--white);box-shadow:0 0 0 .5em var(--ink)}
 .face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 /* Firefox only hides the back of a face that has a transform of its own. */
