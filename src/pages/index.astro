@@ -93,6 +93,20 @@ const schema = {
           const at = e.detail ? reading() : last;
           link.href = `/?for=${link.dataset.view}${at && at !== 'top' ? `#${at}` : ''}`;
         });
+      // Each drawing on the timeline moves once as it comes up, and again if you point at it.
+      const seen = new IntersectionObserver((all) => {
+        for (const { isIntersecting, target } of all) if (isIntersecting) (seen.unobserve(target), target.classList.add('moves'));
+      }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+      for (const li of document.querySelectorAll('.jobs > li')) {
+        const pic = li.querySelector('.pic');
+        seen.observe(pic);
+        li.addEventListener('mouseenter', () => {
+          if (pic.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
+          pic.classList.remove('moves');
+          pic.getBoundingClientRect();
+          pic.classList.add('moves');
+        });
+      }
     }
   </script>
   <script>

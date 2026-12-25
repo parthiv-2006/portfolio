@@ -12,12 +12,14 @@ export const jobFiles = ({ $, folders, words, pick }) => {
   const paper = (i) => ['white', 'blue', 'green', 'dark'].find((c) => folders[i].classList.contains(c)) ?? 'pink';
 
   const fill = (i) => {
-    const title = $('.who-when', words[i]).innerHTML, big = $('em', folders[i]).textContent, pic = $('.pic', words[i]).outerHTML, name = $('h3', words[i]).textContent;
+    const title = $('.who-when', words[i]).innerHTML, big = $('em', folders[i]).textContent, pic = $('.pic', words[i]).outerHTML, logo = $('.who-when .logo', words[i])?.outerHTML ?? '', name = $('h3', words[i]).textContent;
     box.setAttribute('aria-label', `${name}, job file`);
     box.innerHTML = `<div class="folio" data-paper="${paper(i)}"><div class="rear"><b>${name}</b></div>
-      <div class="flap"><div class="front" aria-hidden="true"><em>${big}</em>${pic}</div><div class="inner">${pic}<p class="big">${big}</p><div>${title}</div></div></div>
+      <div class="flap"><div class="front" aria-hidden="true"><em>${big}</em>${logo}${pic}</div><div class="inner">${pic}<p class="big">${big}</p><div>${title}</div></div></div>
       <div class="paper"><div class="top">${pic}<div>${title}</div></div><div class="body" tabindex="-1">${$('.story', words[i]).outerHTML}</div>
       <p class="answers"><button data-turn="-1">Back</button><button data-turn="1">Next job</button><button data-turn="0">Close</button></p></div></div>`;
+    // The drawing does its bit once the cover has swung out of the way.
+    for (const el of box.querySelectorAll('.inner .pic, .top .pic')) (el.style.setProperty('--wait', box.open ? '.15s' : '.85s'), el.classList.add('moves'));
     $('[data-turn="-1"]', box).disabled = !i;
     $('[data-turn="1"]', box).disabled = i === words.length - 1;
   };
