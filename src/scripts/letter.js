@@ -3,44 +3,79 @@
 const box = document.querySelector('.letter');
 if (box?.showModal) {
   const $ = (s) => box.querySelector(s);
-  const post = $('.desk'), form = $('.writing'), words = $('textarea'), from = $('[type=email]'), note = $('.reply'), dart = $('.darted'), { service, template, key, to } = box.dataset;
+  const post = $('.desk'), form = $('.writing'), words = $('textarea'), from = $('[type=email]'), note = $('.reply'), aloud = $('[role=status]'), dart = $('.darted'), { service, template, key, to } = box.dataset;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const keep = {
     get: () => { try { return JSON.parse(sessionStorage.getItem('letter')) ?? {}; } catch { return {}; } },
     set: (value) => { try { sessionStorage.setItem('letter', JSON.stringify(value)); } catch {} },
   };
-  let opener = null, sending = false, down = 0;
+  let opener = null, sending = false, down = 0, tall = 0, pressed = null;
+  // The note is on the letter, so it's folded away with it. Screen readers get the same words from a line that never is.
+  const say = (...words) => (note.replaceChildren(...words), (aloud.textContent = note.textContent));
 
   const open = (link) => {
     opener = link;
     down = scrollY;
+    tall = document.documentElement.scrollHeight;
     const draft = keep.get();
     words.value ||= draft.words || link.dataset.letter || '';
     from.value ||= draft.from || '';
-    note.textContent = '';
+    say(draft.going && words.value ? 'This one may have sent already.' : '');
     box.showModal();
+    fit();
     words.focus({ preventScroll: true });
     words.setSelectionRange(words.value.length, words.value.length);
   };
   // A phone may have scrolled the page to make room for its keyboard. In the book that would have turned pages.
   const shut = () => {
+    // A starter nobody added to shouldn't turn up in the next letter.
+    if (words.value === opener.dataset.letter) keep.set({ from: from.value }), (words.value = '');
     box.close();
     if (Math.abs(scrollY - down) > 1) scrollTo({ top: down, behavior: 'instant' });
   };
-  for (const link of document.querySelectorAll('[data-letter]'))
+  // Turning a phone or resizing the window lays the book out again, so there's a new place to go back to.
+  addEventListener('resize', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!box.open || document.documentElement.scrollHeight === tall) return;
+    tall = document.documentElement.scrollHeight;
+    down = scrollY;
+  })));
+  // A phone's keyboard covers the page without resizing it, so the letter keeps to the part that still shows.
+  const view = window.visualViewport;
+  const fit = () => {
+    if (!view || !box.open || view.scale > 1.01) return;
+    box.style.setProperty('--tall', `${view.height}px`);
+    box.style.top = `${view.offsetTop}px`;
+  };
+  view?.addEventListener('resize', fit);
+  view?.addEventListener('scroll', fit);
+
+  for (const link of document.querySelectorAll('[data-letter]')) {
+    const label = link.textContent;
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      link.textContent = label;
       open(link);
     });
+  }
   $('[data-shut]').addEventListener('click', shut);
-  box.addEventListener('click', (e) => e.target === box && !sending && shut());
+  // Selecting words and letting go beside the letter isn't a click beside it.
+  box.addEventListener('pointerdown', (e) => (pressed = e.target));
+  box.addEventListener('click', (e) => e.target === box && pressed === box && !sending && shut());
   box.addEventListener('cancel', (e) => (e.preventDefault(), sending || shut()));
+  // Some browsers let a few presses of Escape through whatever the page says. A letter on its way has to come back with an answer.
+  box.addEventListener('close', () => sending && (box.showModal(), post.focus({ preventScroll: true })));
   box.addEventListener('input', () => keep.set({ words: words.value, from: from.value }));
   // Arrow keys and space belong to the letter here, and scrolling beside it would turn pages behind it.
-  box.addEventListener('keydown', (e) => e.stopPropagation());
+  addEventListener('keydown', (e) => {
+    if (!box.open) return;
+    e.stopPropagation();
+    if (e.metaKey || e.ctrlKey || e.altKey || e.key === 'Tab') return;
+    if (sending || (e.key !== 'Escape' && !box.contains(e.target))) e.preventDefault();
+  }, true);
   const still = (e) => {
+    if (e.ctrlKey || e.touches?.length > 1) return;
     const inside = [e.target.closest('textarea'), e.target.closest('.writing')].some((el) => el && el.scrollHeight > el.clientHeight + 1);
     if (!inside) e.preventDefault();
   };
@@ -93,7 +128,7 @@ if (box?.showModal) {
   };
 
   const send = async () => {
-    const stop = new AbortController(), late = setTimeout(() => stop.abort(), 12000);
+    const stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000);
     try {
       const answer = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
@@ -101,9 +136,9 @@ if (box?.showModal) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ service_id: service, template_id: template, user_id: key, template_params: { from_email: from.value.trim(), reply_to: from.value.trim(), message: words.value.trim() } }),
       });
-      return answer.ok;
+      return answer.ok ? 'sent' : 'lost';
     } catch {
-      return false;
+      return stop.signal.aborted ? 'late' : 'lost';
     } finally {
       clearTimeout(late);
     }
@@ -125,28 +160,42 @@ if (box?.showModal) {
     e.preventDefault();
     if (sending) return;
     if (!words.value.trim()) return (words.value = ''), words.reportValidity();
-    sending = true;
-    note.textContent = 'Sending';
-    document.activeElement?.blur();
+    const lock = (on) => {
+      sending = on;
+      words.readOnly = from.readOnly = on;
+      for (const b of form.querySelectorAll('button')) b.disabled = on;
+    };
+    lock(true);
+    say('Sending');
+    keep.set({ words: words.value, from: from.value, going: true });
+    post.focus({ preventScroll: true });
     // Only a robot fills in the box nobody can see. A person whose browser did it for them still gets told.
-    const going = $('.trap').value ? wait(600).then(() => false) : send();
-    if (!calm.matches) await fold();
-    const sent = await going;
-    if (!sent) {
+    const going = $('.trap').value ? wait(600).then(() => 'lost') : send();
+    if (!calm.matches) {
+      // The paper changes size as a keyboard goes away, and the creases are measured from it.
+      if (view && innerHeight - view.height > 100) await wait(400);
+      await fold();
+    }
+    const answer = await going;
+    if (answer !== 'sent') {
       unfold();
-      sending = false;
-      const mail = Object.assign(document.createElement('a'), { href: `mailto:${to}?body=${encodeURIComponent(words.value)}`, textContent: 'open it in your email app' });
-      note.replaceChildren('That didn’t send. Try again, or ', mail, '.');
+      lock(false);
+      $('.trap').value = '';
+      keep.set({ words: words.value, from: from.value, going: answer === 'late' });
+      // Email apps can cut off a very long link, so a long letter gets the address instead.
+      const body = encodeURIComponent(words.value), long = body.length > 1800;
+      const mail = Object.assign(document.createElement('a'), { href: `mailto:${to}${long ? '' : `?body=${body}`}`, textContent: long ? to : 'open it in your email app' });
+      say(answer === 'late' ? 'That took too long, so it may not have sent. Try again, or ' : 'That didn’t send. Try again, or ', long ? 'copy it into an email to ' : '', mail, '.');
       return $('.button').focus({ preventScroll: true });
     }
     const seated = !calm.matches && (await fly());
     words.value = '';
     keep.set({ from: from.value });
     opener.textContent = 'On its way. Thank you!';
+    lock(false);
     shut();
     for (const a of dart.getAnimations()) a.cancel();
     unfold();
-    sending = false;
     if (seated) document.dispatchEvent(new Event('letter'));
   });
 }
