@@ -292,7 +292,7 @@ if (root.classList.contains('booked')) {
   };
   const jump = () => {
     if (hop || opening || order[cur].i || order[cur].key === 'travel' || (race?.on() && fly.air)) return;
-    fly.vy = small ? 68 : 58;
+    fly.vy = (small ? 68 : 58) + (race?.on() ? 6 : 0);
     fly.air = true;
     pos.h += 0.1;
     kick(pos.x, 60);
@@ -460,7 +460,7 @@ if (root.classList.contains('booked')) {
     wear(next);
     const old = order[cur].key, had = document.activeElement;
     route();
-    const here = order.some((s) => s.key === old) ? old : order[1].key;
+    const here = target(`#${old}`) || order[1].key;
     if (here !== old) along = 0.02;
     cur = Math.max(0, order.findIndex((s) => s.key === here));
     was = -1;
@@ -862,7 +862,8 @@ if (root.classList.contains('booked')) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       if (next === 'plain') {
         const { key } = order[cur];
-        el.href = `/?plain${['experience', 'needs', 'foundry', 'leaseguard', 'contact'].includes(key) ? `#${key}` : ''}`;
+        // The hobbies are one line at the end of the plain page.
+        el.href = `/?plain${cur ? `#${['experience', 'needs', 'foundry', 'leaseguard'].includes(key) ? key : AKIN[key] ?? 'contact'}` : ''}`;
         return;
       }
       e.preventDefault();
@@ -1203,9 +1204,11 @@ if (root.classList.contains('booked')) {
     go(key, part);
   });
   // Links to a page of the book turn to it, whichever order the pages are in.
+  // A page the other route doesn't have goes to the nearest one it does.
+  const AKIN = { plan: 'experience', needs: 'experience', first: 'foundry' };
   const target = (hash) => {
     const key = { '#top': 'name', '#projects': order.find((s) => s.key === 'leaseguard' || s.key === 'foundry')?.key }[hash] ?? hash?.replace('#', '');
-    return order.some((s) => s.key === key) && key;
+    return [key, AKIN[key]].find((k) => order.some((s) => s.key === k));
   };
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href*="#"]'), key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);

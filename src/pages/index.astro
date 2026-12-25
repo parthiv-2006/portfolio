@@ -70,7 +70,15 @@ const schema = {
   <script is:inline type="application/json" id="clauses" set:html={JSON.stringify(clauses)} />
   <script is:inline type="application/json" id="first" set:html={JSON.stringify(home.first)} />
   <script is:inline>
-    if (!document.documentElement.classList.contains('booked')) document.querySelector('[data-view=plain]').setAttribute('aria-current', 'true');
+    if (!document.documentElement.classList.contains('booked')) {
+      document.querySelector('[data-view=plain]').setAttribute('aria-current', 'true');
+      // Picking a view opens the book at whatever they were reading.
+      for (const link of document.querySelectorAll('[data-view=hiring], [data-view=looking]'))
+        link.addEventListener('click', () => {
+          const end = scrollY + innerHeight > document.documentElement.scrollHeight - 8, at = end ? 'contact' : [...document.querySelectorAll('.say section[id]')].filter((el) => el.offsetHeight && el.getBoundingClientRect().top < innerHeight * 0.45).pop()?.id;
+          link.href = `/?for=${link.dataset.view}${at && at !== 'top' ? `#${at}` : ''}`;
+        });
+    }
   </script>
   <script>
     import '../scripts/book.js';
