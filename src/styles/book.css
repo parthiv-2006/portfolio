@@ -48,7 +48,7 @@ html:not(.booked) .who-when .when{margin-top:2px}
 .logo.square{height:44px;padding:5px}.logo.mid{height:40px}
 html:not(.booked) .who-when .logo{margin-left:auto}
 /* The drawings move once and stop. Each move only says where it starts, so without it the drawing is already finished. */
-.pic *{transform-box:fill-box}
+.pic *{transform-box:fill-box}.pic svg *{transform-box:view-box}
 .moves :is(.ink,.look,.hop,.sway,.drive,.land,.push,.spark,.spin,.fan,.toss,.stack){animation:.9s cubic-bezier(.3,1.3,.5,1) var(--wait,0s) backwards}
 .moves .ink{stroke-dasharray:1;animation-name:drawn;animation-delay:calc(var(--wait,0s) + .45s);animation-timing-function:ease-out}
 .moves .look{animation-name:search;animation-timing-function:ease-in-out}
@@ -99,11 +99,10 @@ html:not(.booked) #foundry{background:var(--ink)}
   #foundry>*{grid-column:1}
   #foundry .drawn{grid-column:2;grid-row:1/6;align-self:center;margin:0}
 }
-.pairs{width:min(100%,560px)}
-.pairs path{fill:none;stroke:var(--white);stroke-width:5;stroke-linecap:round}
-.pairs circle{fill:var(--blue);stroke:var(--white);stroke-width:4}
-.pairs .mentor{fill:var(--green)}
-.pairs .smile{stroke-width:5}
+.pairs{position:relative;display:grid;grid-template-columns:96px 96px;justify-content:space-between;row-gap:14px;width:min(100%,560px)}
+.pairs svg{position:relative;z-index:1;width:96px;height:auto;overflow:visible}
+.pairs .strands{position:absolute;z-index:0;inset:0 88px;width:calc(100% - 176px);height:100%;fill:none;stroke:var(--white);stroke-width:5;stroke-linecap:round}
+.pairs .strands path{vector-effect:non-scaling-stroke}
 .bars{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 10px;max-width:60rem}
 .bars i{flex-basis:46px;height:6px;background:var(--white)}
 .bars .bad{height:30px;background:var(--orange)}
@@ -208,21 +207,33 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .tab:is(:hover,.on) i::before{background:#fff;box-shadow:0 1.3em #fff}
 
 /* founders and mentors */
-.sheet{position:absolute;left:4em;right:4em;top:3em;bottom:24%;background:var(--white) repeating-linear-gradient(#0000 0 calc(var(--d)*.105 - .25em),#DCD8CE calc(var(--d)*.105 - .25em) calc(var(--d)*.105));display:flex;justify-content:space-between;padding:.6em 3em}
+.sheet{position:absolute;left:4em;right:4em;top:3em;bottom:24%;background:repeating-linear-gradient(#0000 0 calc(var(--d)*.105 - .25em),#DCD8CE calc(var(--d)*.105 - .25em) calc(var(--d)*.105)),repeating-linear-gradient(90deg,#0000 0 11.25em,#DCD8CE 11.25em 11.5em) var(--white);display:flex;justify-content:space-between;padding:.6em 3em}
 .sheet b{font-size:3em;line-height:1;transform:scaleY(1.3)}
 .joins{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}
 .maybe{stroke:var(--ink);stroke-width:.5;stroke-dasharray:.2 2}
 .joins .yes{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .55s}
 .joins .yes.on{stroke-dashoffset:0}
-.who{width:11em;height:11em;margin-left:-5.5em}
-.founder circle{fill:var(--blue)}.mentor circle{fill:var(--green)}
-.who circle{stroke:var(--white);stroke-width:1}
-.who path{fill:none;stroke:var(--white);stroke-width:1.7;stroke-linecap:round}
-.who .feet{stroke:var(--ink);stroke-width:2.2}
+.okay{position:absolute;z-index:1;width:22em;margin:0 0 -3em -11em;text-align:center;font-style:normal}
+.okay b{display:inline-block;padding:.12em .4em;border:.12em solid;color:var(--red);font-size:3em;font-weight:800;line-height:1.1;letter-spacing:-.01em;transform:rotate(-7deg) scaleY(1.25);visibility:hidden;transition:visibility 0s .24s}
+.okay.on b{visibility:visible}
+.who{width:14em;height:13.3em;margin-left:-7em}
+.who.front{width:15em;height:23.25em;margin-left:-7.5em}
 .who svg{transition:transform .35s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 100%}
-.who .smile{opacity:0}
-.who.on .smile{opacity:1}.who.on .flat{opacity:0}
-.who.on svg{transform:scale(1.18)}
+.layer .sign path{transition:fill 0s .45s,stroke 0s .45s}
+.who.on .sign-back{fill:var(--blue)}.who.on .sign-ink{stroke:var(--white)}
+.stamp{width:16em;height:16em;margin-left:-8em;pointer-events:none}
+.stamp svg{visibility:hidden}
+.stamp.on svg{animation:press .62s linear}
+@keyframes press{0%{visibility:visible;transform:translateY(-34em);animation-timing-function:cubic-bezier(.6,0,.9,.6)}36%{visibility:visible;transform:none}56%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.3,0,.7,1)}99%{visibility:visible;transform:translateY(-40em)}to{visibility:hidden;transform:translateY(-40em)}}
+
+/* The first two walk over once the thread's joined, and shake on it. */
+.who.front svg{transition:transform .9s cubic-bezier(.4,0,.4,1) .55s}
+.who.front.on.founder svg{transform:translateX(16.4em)}.who.front.on.mentor svg{transform:translateX(-16.4em)}
+.who.front .arm{transition:visibility 0s 1.35s}.who.front .smile,.who.front .flat{transition:visibility 0s 1.3s}
+.who.on:not(.front) svg{animation:cheer .5s .42s}
+@keyframes cheer{40%{transform:translateY(-3em)}}
+.under[data-wall=foundry]{padding-bottom:6em}
+.under img{width:33em;height:auto;padding:2.4em 3em;box-sizing:content-box;background:#fff;transform:scaleY(1.18);transform-origin:50% 100%}
 
 /* the drawer, and what someone needs */
 .folder{left:4em;right:4em;height:11.5em;--p:var(--white);cursor:pointer}
@@ -292,9 +303,27 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 /* the run */
 .score{color:var(--red);bottom:3.4em}
 .booked .say section:focus{outline:0}
-.hazards{left:0;width:100em;height:22em;clip-path:inset(-9em 0 0);pointer-events:none}
-.hazards svg{position:absolute;left:-4em;bottom:-.6em;width:8em;height:10em;transform:translateX(200em)}
-.spool{width:16em;height:19em}
+.spread{position:absolute;inset:0;overflow:hidden}
+.cloth{position:absolute;inset:0;background:var(--white);transform:translateX(100%)}
+.cloth.dots{background:radial-gradient(circle,var(--white) 1em,#0000 1.05em) 0 0/7em 7em var(--pink)}
+.cloth.stripes{background:repeating-linear-gradient(90deg,#C9D3F5 0 3em,var(--white) 3em 9em)}
+.cloth.checks{background:repeating-linear-gradient(90deg,#F6BFCB99 0 4em,#0000 4em 8em),repeating-linear-gradient(#F6BFCB99 0 4em,#0000 4em 8em) var(--white)}
+.seam{position:absolute;z-index:2;left:0;width:108em;bottom:calc(var(--d)*.2);height:.5em;background:repeating-linear-gradient(90deg,var(--ink) 0 5em,#0000 5em 8em)}
+.score{z-index:3}
+.far{left:0;width:100em;height:19em;clip-path:inset(-2em 0 0);pointer-events:none}
+.far svg{position:absolute;left:0;bottom:0;width:16em;height:19em;transform:translateX(8em)}
+.far+.far svg{transform:translateX(74em)}
+.hazards{left:0;width:100em;height:34em;clip-path:inset(-9em 0 0);pointer-events:none}
+.hazards svg{position:absolute;left:0;bottom:-.3em;transform:translateX(200em)}
+.hazards .snag{width:8em;height:8em;margin-left:-4em;transform-origin:50% 100%}
+.snag use{transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,.6,.5,1)}
+.snag.hit use{transform:translate(14px,-4px) rotate(80deg)}
+.hazards .btn{width:6em;height:6em;margin:0 0 -3em -3em;color:var(--blue)}
+.btn:nth-of-type(3n) use{color:var(--red)}.btn:nth-of-type(3n+1) use{color:var(--green)}
+.btn.hit{visibility:hidden}
+.hazards .shears{left:-40em;width:40em;height:30em;transform:translateX(-40em)}
+.dot.ouch svg{animation:ouch .6s steps(1)}
+@keyframes ouch{0%,40%,80%{visibility:hidden}20%,60%,100%{visibility:visible}}
 .running~.dot circle{pointer-events:none!important}
 .running .grab{height:60em}
 .need b{font-size:3.1em;line-height:1.02;letter-spacing:-.025em}
@@ -489,7 +518,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .file .answers button:disabled{color:#6F6F76;background:none;cursor:default}
 .booked .about,.booked h2+p{margin:0}
 .booked .mail{font-size:clamp(1.05rem,1.45vw,1.35rem);overflow-wrap:anywhere}
-.approve[aria-disabled=true]{background:none;color:inherit;padding-inline:0;cursor:default;transform:none}
+.booked .say .approve[aria-disabled=true]{background:none;color:inherit;padding-inline:0;cursor:default;transform:none}
 .booked[data-who=hiring] .hint,.catching .hint{display:none}
 .booked .chords{display:flex;gap:8px;margin-top:16px}
 .chords button{min-width:52px;padding:12px 10px;font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
@@ -528,11 +557,11 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .folder em{font-size:6em}
   .folder:has(~.on) .pull{transform:translateY(-5.4em)}
   .folder.on .pull{transform:translateY(-10em)}
-  .hazards svg{left:-5.4em;width:10.8em;height:13.5em}
+  .hazards .snag{width:10.8em;height:10.8em;margin-left:-5.4em}.hazards .btn{width:8em;height:8em;margin:0 0 -4em -4em}.hazards .shears{left:-52em;width:52em;height:39em}
   :is(.sun,.moon) i{--down:66em}
   .stop{--big:1.35}.stop svg,.truck svg{scale:1.35;transform-origin:50% 100%}
   .stop b{font-size:calc(var(--tall)*.46);top:.05em}
-  .spool{scale:1.2}
+  .far{height:23em}.far svg{width:19em;height:23em}
   .booked .scene{perspective:1100px;perspective-origin:50% 20%;bottom:210px}
   .book{--w:min(88vw,54svh);--d:104em;left:50%;transform:translate3d(0,-3svh,-60px) rotateX(6deg)}
   .outside p{font-size:25em;left:.22em;top:.24em}
@@ -555,7 +584,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .tab{height:7.6em}
   .print{height:.6em}
   .sheet b{font-size:4.6em}
-  .who{width:15em;height:15em;margin-left:-7.5em}
+  .who{width:19em;height:18em;margin-left:-9.5em}.who.front{width:19em;height:29.4em;margin-left:-9.5em}.stamp{width:21em;height:21em;margin-left:-10.5em}
   .joins .yes{stroke-width:2.2}.maybe{stroke-width:.8}
   .folder{height:17em;left:2em;right:2em}
   .folder .pull i{inset:6em 0 0}

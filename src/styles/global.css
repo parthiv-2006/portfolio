@@ -97,8 +97,7 @@ main:has(.missing)~.stroll{display:none}
 .note{height:.42em;width:var(--w);background:#C9C6BD}
 .note:first-child{justify-self:end}
 .row .who{position:relative;z-index:1;width:var(--who);overflow:visible}
-.row .who circle{fill:var(--blue)}.row .who.m circle{fill:var(--green)}.row .who.m{grid-column:4}
-.row .who path{fill:none;stroke:var(--white);stroke-width:1.7;stroke-linecap:round}
+.row .who.m{grid-column:4}
 .joined{--in:calc((100% - 2*var(--who) - 4*clamp(10px,1.6vw,22px))/3.3 + var(--who)/2 + clamp(10px,1.6vw,22px));position:absolute;inset:3.2rem clamp(14px,3vw,44px) clamp(14px,2vw,28px);padding-inline:var(--in)}
 .joined svg{width:100%;height:100%;max-width:none;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .joined path{vector-effect:non-scaling-stroke}

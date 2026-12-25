@@ -1,0 +1,99 @@
+---
+// Cut-paper people for the Foundry drawings. They're made up: nobody here is a real founder or mentor.
+// Founders are f0 to f5 and mentors are m0 to m5. `full` has legs, `flip` faces the other way, and `card` is what they're holding.
+interface Props {
+  id: string;
+  full?: boolean;
+  flip?: boolean;
+  card?: string;
+  shake?: boolean;
+  [attr: string]: unknown;
+}
+const { id, full = false, flip = false, card, shake = false, ...rest } = Astro.props;
+
+const INK = '#15161C', WHITE = '#FFFDF8', BLUE = '#1D3FC0', GREEN = '#0D5A4C', PINK = '#F6BFCB', RED = '#D43520', GREY = '#BDB9B0';
+interface Look { skin: string; hair: string; shade?: string; top: string; jacket?: boolean; tie?: string; glasses?: boolean; beard?: string; stripe?: string }
+const cast: Record<string, Look> = {
+  f0: { skin: '#8D5A3B', hair: 'curly', top: BLUE },
+  f1: { skin: '#F0C8A4', hair: 'bob', shade: '#6B3F22', top: PINK, stripe: RED },
+  f2: { skin: '#C68E63', hair: 'short', top: BLUE, beard: INK, stripe: WHITE },
+  f3: { skin: '#5E3B28', hair: 'afro', top: RED },
+  f4: { skin: '#E3B083', hair: 'short', top: GREEN, glasses: true },
+  f5: { skin: '#C68E63', hair: 'bun', top: BLUE, stripe: PINK },
+  m0: { skin: '#F0C8A4', hair: 'short', shade: GREY, top: INK, jacket: true, tie: RED, glasses: true },
+  m1: { skin: '#C68E63', hair: 'scarf', shade: PINK, top: GREEN, jacket: true },
+  m2: { skin: '#8D5A3B', hair: 'none', top: GREEN, jacket: true, beard: GREY },
+  m3: { skin: '#E3B083', hair: 'bun', top: INK, jacket: true },
+  m4: { skin: '#5E3B28', hair: 'short', top: GREEN, jacket: true, tie: PINK },
+  m5: { skin: '#F0C8A4', hair: 'bob', shade: GREY, top: INK, jacket: true, glasses: true },
+};
+const p = cast[id], hair = p.shade ?? INK, dark = p.skin === '#5E3B28' || p.skin === '#8D5A3B';
+// Drawn twice: behind the head for the white edge, then over the forehead.
+const tops: Record<string, string> = {
+  short: 'M13.8 10.8Q12.4 2.4 20.4 2.2 27.8 2.6 26.2 10.8 25.6 7.8 24 7 19 7.6 16.4 6.6 14.4 7.8 13.8 10.8Z',
+  curly: 'M14 11Q11.4 10.4 12.6 7.6 12 4.6 15 4 16.4.8 19.4 2 22.6.4 24.4 3.4 27.8 4 27.2 7.2 28.6 10 26 11 25.8 8 23.8 7.2 21.6 8 19.8 6.6 17.8 8 16.2 7 14.4 8 14 11Z',
+  afro: 'M14 10.6Q14 4 20 4T26 10.6Q24.6 6.8 20 6.8T14 10.6Z',
+  bun: 'M14 11Q13 3 20 3T26 11Q25.4 7.4 20 5.6 14.6 7.4 14 11Z',
+  bob: 'M14 11.4Q13.4 3.8 20 3.8T26 11.4Q24.4 7 18 5.8 16.8 9.6 14 11.4Z',
+};
+const line = dark ? '#2B1A12' : '#5E3B28';
+// The hand that isn't doing anything, the one holding a card, and the one held out.
+const arms = { down: 'M11.8 24.4Q8.4 31 10.4 38', hold: 'M28.4 25Q31.4 34.6 36.4 28.6', idle: 'M28.2 24.4Q31.6 31 29.6 38', out: 'M28.2 25Q34 31.4 43 28.4' };
+const hands = { down: [10.6, 39.6], hold: [36.8, 27.6], idle: [29.4, 39.6], out: [44.6, 27.8] };
+const inner = card ? ['hold'] : shake ? ['out'] : full ? ['idle', 'out'] : ['idle'];
+---
+
+<svg overflow="visible" viewBox={full ? '0 0 40 62' : '0 0 40 38'} {...rest}>
+  <g transform={flip ? 'matrix(-1 0 0 1 40 0)' : undefined}>
+    {full && <><path d="M13.4 38H26.6L26 58H21.4L20 44 18.6 58H14Z" fill={p.jacket ? p.top : INK} stroke={WHITE} stroke-width=".9" /><path d="M11.6 61.4Q12 57.4 15 57.4H18.8V61.4ZM28.4 61.4Q28 57.4 25 57.4H21.2V61.4Z" fill={p.jacket ? INK : RED} stroke={WHITE} stroke-width=".7" /></>}
+    {p.hair === 'afro' && <circle cx="20" cy="8.6" r="9.6" fill={hair} stroke={WHITE} stroke-width=".8" />}
+    {p.hair === 'bun' && <circle cx="20" cy="1.4" r="3.6" fill={hair} stroke={WHITE} stroke-width=".8" />}
+    {p.hair === 'bob' && <path d="M12.4 19Q10.6 2.4 20 2.4T27.6 19Q20 22 12.4 19Z" fill={hair} stroke={WHITE} stroke-width=".8" />}
+    <path d={arms.down} class="edge" /><path d={arms.down} class="sleeve" stroke={p.top} />
+    {full && <circle cx={hands.down[0]} cy={hands.down[1]} r="2.1" fill={p.skin} />}
+    <path d={full ? 'M9.8 40V28Q9.8 21.6 16.4 20.4H23.6Q30.2 21.6 30.2 28V40Z' : 'M9.8 38V28Q9.8 21.6 16.4 20.4H23.6Q30.2 21.6 30.2 28V38Z'} fill={p.top} stroke={WHITE} stroke-width=".9" />
+    {p.stripe && <path d="M10 28.4H30M10 32.6H30" stroke={p.stripe} stroke-width="1.7" />}
+    {p.jacket && <><path d="M16 20.4H24L20 33Z" fill={WHITE} />{p.tie && <path d="M20 23 21.2 24.8 20.8 30.4 20 32 19.2 30.4 18.8 24.8Z" fill={p.tie} />}<path d="M16 20.4 13.8 24.8 16 26 20 34 24 26 26.2 24.8 24 20.4" fill="none" stroke={WHITE} stroke-width=".7" stroke-linejoin="round" /></>}
+    <path d="M17.6 15H22.4V20.6Q20 23.6 17.6 20.6Z" fill={p.skin} /><path d="M17.6 17.4Q20 19.6 22.4 17.4V18.8Q20 21 17.6 18.8Z" fill={line} opacity=".35" />
+    {p.hair === 'scarf' && <path d="M20 2.2Q28.8 2.6 28.2 12 28 18.4 31 22.6 25 27.6 20 26.4 13 26.8 9.4 22.6 12 18.4 11.8 12 11.2 2.6 20 2.2Z" fill={hair} stroke={WHITE} stroke-width=".9" />}
+    {tops[p.hair] && <path d={tops[p.hair]} fill={hair} stroke={WHITE} stroke-width="1.8" stroke-linejoin="round" />}
+    {p.hair !== 'scarf' && <path d="M14.4 9.8A1.5 1.7 0 0 0 14.4 13.4ZM25.6 9.8A1.5 1.7 0 0 1 25.6 13.4Z" fill={p.skin} />}
+    <path d={p.hair === 'scarf' ? 'M20 6Q25 6 25 11.4 24.8 17 20 17.4 15.2 17 15 11.4 15 6 20 6Z' : 'M20 4.2Q25.8 4.2 25.8 11 25.6 17.6 20 18 14.4 17.6 14.2 11 14.2 4.2 20 4.2Z'} fill={p.skin} />
+    {p.beard && <path d="M14.3 11.4Q14.4 18.8 20 19 25.6 18.8 25.7 11.4 24.6 14 22.6 13.7 20 12.9 17.4 13.7 15.4 14 14.3 11.4Z" fill={p.beard} />}
+    {tops[p.hair] && <path d={tops[p.hair]} fill={hair} />}
+    <path d="M16.6 8.9 18.6 8.7M21.4 8.7 23.4 8.9" stroke={p.beard ?? (p.shade === PINK ? INK : hair)} stroke-width=".7" stroke-linecap="round" />
+    <circle cx="17.7" cy="10.9" r=".85" fill={INK} /><circle cx="22.3" cy="10.9" r=".85" fill={INK} />
+    {p.glasses && <path d="M15.5 10.9A2.2 2.2 0 1 0 19.9 10.9 2.2 2.2 0 1 0 15.5 10.9M20.1 10.9A2.2 2.2 0 1 0 24.5 10.9 2.2 2.2 0 1 0 20.1 10.9" fill="none" stroke={INK} stroke-width=".6" />}
+    <path d="M20.1 11.6 19.5 13.3H20.6" fill="none" stroke={line} stroke-width=".55" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="flat" d="M18.3 15.4H21.7" stroke={p.beard === INK ? WHITE : line} stroke-width=".8" stroke-linecap="round" />
+    <path class="smile" d="M17.5 14.6Q20 17.6 22.5 14.6" fill="none" stroke={p.beard === INK ? WHITE : line} stroke-width="1" stroke-linecap="round" />
+    {inner.map((arm) => (
+      <g class={`arm ${arm}`}>
+        <path d={arms[arm as keyof typeof arms]} class="edge" /><path d={arms[arm as keyof typeof arms]} class="sleeve" stroke={p.top} />
+        {(full || arm !== 'idle') && <circle cx={hands[arm as keyof typeof hands][0]} cy={hands[arm as keyof typeof hands][1]} r="2.1" fill={p.skin} />}
+      </g>
+    ))}
+  </g>
+  {card && (
+    <g class="sign" transform={`translate(${flip ? 3.4 : 36.6} 19)`}>
+      <path class="sign-back" d="M-6.4-7H6.4V7H-6.4Z" />
+      {card === 'money' && <><circle r="4.4" class="sign-ink" /><path class="sign-ink" d="M1.7-1.6Q0-3 -1.5-1.7-2 0 0 0 2 .2 1.5 1.8 0 3-1.7 1.6M0-3.4V3.4" /></>}
+      {card === 'hiring' && <><circle cx="-2.2" cy="-1.8" r="1.7" class="sign-ink" /><circle cx="2.6" cy="-1.2" r="1.4" class="sign-ink" /><path class="sign-ink" d="M-5 4.4Q-4.8 1.2-2.2 1.2T.6 4.4M1.8 1.6Q4.8 1.2 5 4.4" /></>}
+      {card === 'sales' && <path class="sign-ink" d="M-4.4-4.4V4.4H4.4M-2.2 1.8 0-.8 1.6.6 4.2-3M1.8-3.2H4.4V-.6" />}
+      {card === 'product' && <path class="sign-ink" d="M0-4.6 4.4-2.2V2.4L0 4.8-4.4 2.4V-2.2ZM-4.4-2.2 0 .2 4.4-2.2M0 .2V4.8" />}
+    </g>
+  )}
+</svg>
+
+<style is:global>
+  /* The white edge of the paper, then the sleeve on top of it. */
+  .edge,.sleeve{fill:none;stroke-linecap:round}
+  .edge{stroke:#FFFDF8;stroke-width:6}
+  .sleeve{stroke-width:4.4}
+  .sign-back{fill:#FFFDF8;stroke:#15161C;stroke-width:.8}
+  .sign-ink{fill:none;stroke:#15161C;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  /* In the book they only smile, and only reach out, once a match is approved. */
+  .flat,.who.front:not(.on) .out,.who.front.on .idle{visibility:hidden}
+  .layer.who:not(.on) .flat{visibility:visible}
+  .layer.who:not(.on) .smile{visibility:hidden}
+</style>

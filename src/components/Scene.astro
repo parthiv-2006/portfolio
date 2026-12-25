@@ -6,6 +6,7 @@ import clauses from '../data/clauses.json';
 import { portrait } from '../data/face';
 import JobPic from './JobPic.astro';
 import Logo from './Logo.astro';
+import Person from './Person.astro';
 
 interface Props { photo: string }
 const { photo } = Astro.props;
@@ -46,12 +47,11 @@ const papers = ['next', 'white', 'blue', 'dark', 'green', 'white', 'blue', 'dark
 const trees = [[15, 0.56, 13], [30, 0.86, 11], [45, 0.6, 14], [64, 0.84, 11], [86, 0.6, 13], [76, 0.3, 15], [27, 0.27, 14]];
 const stars = [[8, 82], [17, 58], [24, 90], [33, 70], [41, 88], [49, 62], [56, 80], [63, 94], [71, 66], [78, 86], [86, 72], [93, 90], [12, 40], [90, 48]];
 
-// Four founders and four mentors. The front pair stands on the thread. Which mentor each founder gets:
-const pairs = [{ at: 0.055, to: 0 }, { at: 0.35, to: 2 }, { at: 0.56, to: 3 }, { at: 0.77, to: 1 }];
-const mouths = ['M-4 3.4Q0 7.4 4 3.4', 'M-4 3Q0 7.8 4 3.2', 'M-3.4 3.4Q0 6.6 3.6 3', 'M-4.2 3Q0 8 4.2 3'];
+// Four founders and four mentors. The front pair stands by the thread. Which mentor each founder gets, and what about:
+const pairs = [{ at: 0.075, to: 0, needs: 'product' }, { at: 0.35, to: 2, needs: 'money' }, { at: 0.56, to: 3, needs: 'hiring' }, { at: 0.77, to: 1, needs: 'sales' }];
 const across = (p: { at: number; to: number }) => {
   const a = (1 - p.at) * 100, b = (1 - pairs[p.to].at) * 100;
-  return `M22 ${a.toFixed(1)}C48 ${a.toFixed(1)} 52 ${b.toFixed(1)} 78 ${b.toFixed(1)}`;
+  return `M24 ${a.toFixed(1)}C48 ${a.toFixed(1)} 52 ${b.toFixed(1)} 76 ${b.toFixed(1)}`;
 };
 const things = ['key', 'leaf', 'mug', 'pick', 'clip', 'bookmark', 'stamp'];
 const strings = [0, 1, 2, 3, 4, 5];
@@ -87,15 +87,23 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="page leaf" data-leaf="foundry">
       <div class="face ground pink">
         <div class="sheet"><b>Founders</b><b>Mentors</b></div>
+        {pairs.slice(1).map((p, i) => <i class="okay" data-pair={i + 1} style={`left:${[46, 57, 47][i]}em;bottom:calc(var(--d)*${((p.at + pairs[p.to].at) / 2).toFixed(3)})`}><b>Approved</b></i>)}
         <svg class="joins" viewBox="0 0 100 100" preserveAspectRatio="none">{pairs.slice(1).map((p, i) => <><path class="maybe" d={across(p)} /><path class="yes" data-pair={i + 1} pathLength="1" d={across(p)} /></>)}</svg>
       </div>
       {pairs.toReversed().map((p) => {
         const i = pairs.indexOf(p);
-        return ['founder', 'mentor'].map((side) => (
-          <div class={`layer who ${side}`} data-pair={side === 'founder' ? i : pairs.findIndex(({ to }) => to === i)} style={`--at:${p.at};left:${(side === 'founder' ? [31, 14, 14, 14] : [69, 86, 86, 86])[i]}em`}>
-            <svg viewBox="-13 -13 26 26"><path class="feet" d="M-4 8V12.4M4 8V12.4" /><circle r="10" /><path d="M-3.4-3V-.8M3.4-3V-.8" /><path class="flat" d="M-3.4 4H3.4" /><path class="smile" d={mouths[(i + (side === 'mentor' ? 2 : 0)) % 4]} /></svg>
-          </div>
-        ));
+        return ['founder', 'mentor'].map((side) => {
+          const pair = side === 'founder' ? i : pairs.findIndex(({ to }) => to === i);
+          return (
+            <div class:list={['layer who', side, { front: !i }]} data-pair={pair} style={`--at:${p.at};left:${side === 'founder' ? (i ? 14 : 25) : i ? 86 : 75}em`}>
+              <Person id={`${side[0]}${i}`} full={!i} flip={side === 'mentor'} card={i ? pairs[pair].needs : undefined} />
+            </div>
+          );
+        });
+      })}
+      {pairs.toReversed().map((p) => {
+        const i = pairs.indexOf(p), at = i ? (p.at + pairs[p.to].at) / 2 - 0.012 : 0.05;
+        return <div class="layer stamp" data-pair={i} style={`--at:${at.toFixed(3)};left:${[50, 46, 57, 47][i]}em`}><svg viewBox="0 0 24 24"><use href="#stamper" width="24" height="24" /></svg></div>;
       })}
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
@@ -135,12 +143,19 @@ const strings = [0, 1, 2, 3, 4, 5];
     </div>
 
     <div class="page leaf" data-leaf="run">
-      <div class="face ground white"><p class="ask score"></p></div>
+      <div class="face ground white">
+        <div class="spread"><i class="cloth"></i><i class="cloth"></i><i class="seam"></i></div>
+        <p class="ask score"></p>
+      </div>
+      <div class="layer far" style="--at:.64"><svg viewBox="0 0 20 24"><path fill="#1D3FC0" d="M3 4H17V20H3Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M3 7.6 17 6.4M3 10.6 17 9.4M3 13.6 17 12.4M3 16.6 17 15.4M3 19.4 17 18.2" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M1 1H19V4.6H1ZM1 19.6H19V23.4H1Z" /></svg></div>
+      <div class="layer far" style="--at:.8"><svg viewBox="0 0 20 24"><path fill="#D43520" d="M3 4H17V20H3Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M3 7.6 17 6.4M3 10.6 17 9.4M3 13.6 17 12.4M3 16.6 17 15.4M3 19.4 17 18.2" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M1 1H19V4.6H1ZM1 19.6H19V23.4H1Z" /></svg></div>
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
-      <div class="layer hazards" style="--at:.055">{[0, 1, 2].map(() => <svg viewBox="0 0 16 20"><use href="#scissors" width="16" height="20" /></svg>)}</div>
-      <div class="layer spool" style="--at:.4;left:8em"><svg viewBox="0 0 20 24"><path fill="#1D3FC0" d="M3 4H17V20H3Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M3 7.6 17 6.4M3 10.6 17 9.4M3 13.6 17 12.4M3 16.6 17 15.4M3 19.4 17 18.2" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M1 1H19V4.6H1ZM1 19.6H19V23.4H1Z" /></svg></div>
-      <div class="layer spool" style="--at:.52;left:74em"><svg viewBox="0 0 20 24"><path fill="#D43520" d="M3 4H17V20H3Z" /><path fill="none" stroke="#FFFDF8" stroke-width=".7" d="M3 7.6 17 6.4M3 10.6 17 9.4M3 13.6 17 12.4M3 16.6 17 15.4M3 19.4 17 18.2" /><path fill="#F6BFCB" stroke="#15161C" stroke-width=".5" d="M1 1H19V4.6H1ZM1 19.6H19V23.4H1Z" /></svg></div>
+      <div class="layer hazards" style="--at:.055">
+        {[0, 1, 2].map(() => <svg class="snag" viewBox="0 0 16 16"><use href="#pins" width="16" height="16" /></svg>)}
+        {[0, 1, 2, 3, 4, 5].map(() => <svg class="btn" viewBox="-6 -6 12 12"><use href="#button" x="-6" y="-6" width="12" height="12" /></svg>)}
+        <svg class="shears" viewBox="0 0 40 30"><use href="#lower" width="40" height="30" /><g class="blade"><use href="#upper" width="40" height="30" /></g></svg>
+      </div>
     </div>
 
     <div class="page leaf" data-leaf="needs">
@@ -245,7 +260,7 @@ const strings = [0, 1, 2, 3, 4, 5];
 
     <!-- The wall behind a page is the back of the page before it. -->
     <div class="face under green" data-wall="leaseguard"><p>{leaseguard.heading}</p></div>
-    <div class="face under dark" data-wall="foundry"><p>{foundry.heading}</p></div>
+    <div class="face under dark" data-wall="foundry"><img src="/logos/foundry.svg" alt="" width="760" height="420" /></div>
     <div class="face under blue" data-wall="experience"><p class="short">{experience.heading}</p></div>
     <div class="face under pink" data-wall="needs"><p class="short need-wall">{needs.heading}</p></div>
     <div class="face under white" data-wall="plan"><p class="needy">{plan.heading}</p></div>

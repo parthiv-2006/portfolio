@@ -1,6 +1,7 @@
 ---
 // A small cut-paper drawing for each job, with the dot doing the work. They're used in the job files and along the timeline on the plain page.
 // Each one can move once: folder.js and the plain page add `moves`. The moves are in book.css, and only say where things start from.
+import Person from './Person.astro';
 interface Props { id: string }
 const { id } = Astro.props;
 ---
@@ -12,12 +13,12 @@ const { id } = Astro.props;
     <path class="ink" pathLength="1" d="M16.5 28.6q1.4-2.4 2.8 0t2.8 0 2.8 0 2.8 0" fill="none" stroke="#D43520" stroke-width="2.2" stroke-linecap="round" />
     <g class="look"><path d="M28.4 31.4 34 36" stroke="#1D3FC0" stroke-width="3.4" stroke-linecap="round" /><circle cx="23" cy="26.4" r="7" style="fill:none" stroke="#1D3FC0" stroke-width="2.6" /><use href="#me" x="28" y="28" width="20" height="20" /></g>
   </>}
-  {/* Foundry: a founder and a mentor, and the thread between them. */}
+  {/* Foundry: a founder and a mentor shaking on it, once the match is stamped. */}
   {id === 'pair' && <>
-    <path d="M11 20C14 0 34 0 37 20" fill="none" stroke="#FFFDF8" stroke-width="5" /><path class="ink" pathLength="1" d="M11 20C14 0 34 0 37 20" fill="none" stroke="#D43520" stroke-width="2.6" />
-    <g class="hop"><circle cx="11" cy="27" r="9.4" style="fill:#1D3FC0" stroke="#FFFDF8" stroke-width="1.4" /><path d="M8 24V26.2M14 24V26.2M7.4 29.8Q11 33.4 14.6 29.8" fill="none" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" /></g>
-    <g class="hop two"><circle cx="37" cy="27" r="9.4" style="fill:#0D5A4C" stroke="#FFFDF8" stroke-width="1.4" /><path d="M34 24V26.2M40 24V26.2M33.4 29.8Q37 33.4 40.6 29.8" fill="none" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" /></g>
-    <path d="M2 42H46" stroke="#15161C" stroke-width="2" stroke-dasharray="3 3" />
+    <path d="M8 1.4H40V19H8Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1" /><path d="M8 7.2H40M8 13H40M18.6 1.4V19M29.4 1.4V19" stroke="#BDB9B0" stroke-width=".8" />
+    <g class="hop"><Person id="f0" shake x="-5.4" y="19.4" width="27" height="25.6" /></g><g class="hop two"><Person id="m3" shake flip x="26.4" y="19.4" width="27" height="25.6" /></g>
+    <path d="M-4 45H52" stroke="#15161C" stroke-width="2.4" />
+    <g class="land"><circle cx="24" cy="10" r="6.8" style="fill:#D43520" stroke="#FFFDF8" stroke-width="1.2" /><path d="M20.8 10.2 23.2 12.6 27.6 7.4" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></g>
   </>}
   {/* Velox: driving the short way round the trees. */}
   {id === 'tree' && <>
