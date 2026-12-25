@@ -8,11 +8,13 @@ export const copycat = ({ $, page, press, toss }) => {
     const last = tune.at(-1), rest = names.filter((n) => n !== last);
     tune.push(rest[Math.floor(Math.random() * rest.length)]);
     mode = 'listen';
+    press(null);
     told.textContent = tune.length === 1 ? 'Listen, then play it back.' : `Listen. ${tune.length} chords this time.`;
     const say = (n) => {
       if (n < tune.length) {
         press(tune[n]);
-        return later(() => say(n + 1), 640);
+        // Letting go in between, so the same chord twice still looks like two.
+        return later(() => (press(null), later(() => say(n + 1), 130)), 510);
       }
       mode = 'answer';
       heard = 0;
