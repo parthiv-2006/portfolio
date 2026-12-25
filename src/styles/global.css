@@ -40,6 +40,16 @@ header a{text-decoration:none;white-space:nowrap}
 header a:hover{text-decoration:underline}
 header nav{display:flex;flex-wrap:wrap;gap:4px clamp(12px,2vw,28px);margin-left:auto}
 
+/* three ways to see the site. The one you're in is the solid one. */
+.views{gap:0;margin:0 auto 0 0}
+.views a{position:relative;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 7px;margin:-7px 0}
+.views a:last-child{padding-left:13px}
+.views svg{width:30px;height:30px;overflow:visible}
+.views circle{stroke:var(--white);stroke-width:1}
+.views [aria-current]{background:var(--white);color:var(--ink);font-weight:750}
+.views+nav,header nav:first-of-type{order:1}
+.tally{font-size:.8125rem;font-weight:700}
+
 /* the dot, wherever it turns up */
 svg>circle{fill:var(--ink)}
 .legs{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -133,8 +143,16 @@ footer h2,.missing h1{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spa
   .prose>*{margin-left:0}
   .shot img{max-width:299px}
 }
+@media (max-width:64em){
+  header{flex-wrap:wrap}
+  header .views{order:2;flex:1 0 100%;margin:0;justify-content:center}
+}
 @media (max-width:43.75em){
   header{padding:14px 16px;gap:12px}
+  header .views{flex-wrap:nowrap;font-size:.9063rem;justify-content:space-between}
+  .views a{padding:5px 8px 5px 5px;gap:4px}
+  .views a:last-child{padding-left:12px;padding-right:12px;min-height:36px}
+  .views svg{width:26px;height:26px}
   header .me{display:none}
   body:has(.stroll) header .me{display:block}
   body:has(.stroll) nav a:nth-child(4){display:none}

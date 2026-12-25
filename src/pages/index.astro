@@ -28,7 +28,14 @@ const schema = {
 <Base title={seo.title} description={seo.description} schema={schema} home>
   <script slot="head" is:inline>
     (() => {
-      const root = document.documentElement, plain = new URLSearchParams(location.search).has('plain');
+      const root = document.documentElement, query = new URLSearchParams(location.search);
+      let plain = query.has('plain');
+      // Whoever picked the plain page keeps it until they pick something else.
+      try {
+        if (plain) sessionStorage.setItem('view', 'plain');
+        else if (query.has('for')) sessionStorage.removeItem('view');
+        else plain = sessionStorage.getItem('view') === 'plain';
+      } catch {}
       history.scrollRestoration = 'auto';
       if (plain) return root.classList.add('plain');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -59,6 +66,10 @@ const schema = {
     window.crowd = { dots, ACROSS };
   </script>
   <script is:inline type="application/json" id="clauses" set:html={JSON.stringify(clauses)} />
+  <script is:inline type="application/json" id="first" set:html={JSON.stringify(home.first)} />
+  <script is:inline>
+    if (!document.documentElement.classList.contains('booked')) document.querySelector('[data-view=plain]').setAttribute('aria-current', 'true');
+  </script>
   <script>
     import '../scripts/book.js';
   </script>

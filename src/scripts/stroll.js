@@ -1,9 +1,15 @@
 // On the project pages the dot walks along the bottom as you read, still wearing what you picked.
 const dot = document.querySelector('.stroll svg'), legs = dot.querySelector('.legs');
-let who = null, waiting = false, before = 0;
+let who = null, view = null, page = '', waiting = false, before = 0;
 try {
   who = sessionStorage.getItem('outfit');
+  view = sessionStorage.getItem('view') ?? who;
+  [page] = (sessionStorage.getItem('place') ?? '').split(' ');
 } catch {}
+document.querySelector(`[data-view="${view}"]`)?.setAttribute('aria-current', 'true');
+// Back to the page of the book they came from.
+const back = document.querySelector('.return');
+if (page && page !== 'name' && view !== 'plain') (back.href = `/#${page}`), (back.textContent = 'Back to where you were');
 if (who === 'hiring' || who === 'looking') dot.querySelector('use').setAttribute('href', `#${who}`);
 const walk = () => {
   waiting = false;
