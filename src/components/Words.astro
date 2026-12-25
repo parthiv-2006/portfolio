@@ -5,15 +5,18 @@ import { Image } from 'astro:assets';
 import home from '../data/home.json';
 import clauses from '../data/clauses.json';
 import me from '../assets/parthiv.webp';
+import JobPic from './JobPic.astro';
 import { getWork } from '../data/work';
 
-const { hero, glance, leaseguard, foundry, angler, experience, plan, first, needs, contact, summary } = home;
+const { hero, glance, leaseguard, foundry, angler, experience, plan, first, needs, hobbies, contact, summary } = home;
 const has = new Set((await getWork()).map(({ id }) => id));
 const live = (await getWork()).find(({ id }) => id === 'leaseguard')?.data.liveUrl;
 // A proof only links to a case study that's published.
 const shown = (href?: string) => href && (!href.startsWith('/work/') || has.has(href.split('/').pop()!));
 const problems = clauses.filter((c) => c.problem);
 const jobs = experience.items.filter((r) => r.group !== 'before'), before = experience.items.filter((r) => r.group === 'before');
+// The same colours as the folders in the drawer.
+const papers = ['next', 'white', 'blue', 'dark', 'green', 'white', 'blue', 'dark'];
 const label = Object.fromEntries(experience.groups);
 const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${contact.email}`, `LinkedIn: ${contact.linkedin}`, `Site: ${Astro.site}`];
 ---
@@ -26,7 +29,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <p class="small">{hero.about}</p>
     <p class="go"><button class="button turn book-only">Open the book</button> <a class="flat-button" href={contact.resume}>See my resume</a> <a class="flat-only" href={`mailto:${contact.email}`}>Email me</a></p>
     <div class="choose book-only">
-      <p class="small">Tap an outfit on the book to say who’s reading.</p>
+      <p class="small">Who’s reading? Pick an outfit on the book.</p>
       <button data-pick="hiring">I’m hiring</button>
       <button data-pick="looking">I’m just looking</button>
     </div>
@@ -40,9 +43,10 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <h2>{experience.heading}</h2>
     <ul class="roles jobs">
       {jobs.map((r, i) => (
-        <li>
-          {i > 0 && r.group !== jobs[i - 1].group && <p class="flat-only group">{label[r.group]}</p>}
+        <li data-paper={papers[i]}>
+          {(!i || r.group !== jobs[i - 1].group) && <p class="flat-only group">{label[r.group]}</p>}
           <div class="who-when"><h3>{r.org}</h3><p class="what">{r.role}</p><p class="when">{r.dates}</p></div>
+          <span class="flat-only node"><JobPic id={r.pic!} /></span>
           <div class="story">
             <p class="gist">{r.lead}</p>
             <ul class="did">{r.did?.map((d) => <li>{d}</li>)}</ul>
@@ -51,15 +55,16 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
           </div>
         </li>
       ))}
-      <li>
+      <li data-paper="green">
         <p class="flat-only group">{label.before}</p>
         <div class="who-when book-only"><h3>{label.before}</h3><p class="what">Three earlier roles</p><p class="when">2023 to 2025</p></div>
+        <span class="flat-only node"><JobPic id="papers" /></span>
         <div class="story earlier">
-          {before.map((r) => <div><h4>{r.org}</h4><p class="what">{r.role}. {r.dates}.</p><p>{r.lead}</p></div>)}
+          {before.map((r) => <div><h4>{r.org}</h4><p class="what">{r.role}</p><p class="when">{r.dates}</p><p>{r.lead}</p></div>)}
         </div>
       </li>
     </ul>
-    <p class="flat-only gist">{experience.skills}</p>
+    <p class="flat-only skills">{experience.skills}</p>
     <p class="go"><button class="button file-open book-only">Open this file</button> <a href={contact.resume}>See my resume</a></p>
   </section>
 
@@ -103,9 +108,9 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
       <span id="projects"></span>
       <h2>{leaseguard.heading}</h2>
       <div class="about">
-        <p class="lead"><span class="book-only">Every orange tab is a problem clause.</span> I labelled all 45 clauses myself to test it.</p>
+        <p class="lead"><span class="book-only">{leaseguard.tabs}</span> {leaseguard.text}</p>
         <p class="go"><button class="button play book-only">Try to beat it</button> <a class="flat-button" href="/work/leaseguard">How I built it</a> <a class="flat-only" href={live}>Try LeaseGuard</a></p>
-        <p class="small hint book-only">See the key? Tap the dot to jump for it.</p>
+        <p class="small hint book-only">There’s a key up there. Tap the dot and it’ll jump.</p>
       </div>
       <div class="card book-only" aria-live="polite" hidden></div>
       <p class="flat-only drawn bars" aria-hidden="true">{clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)).map((c) => <i class:list={{ bad: c.problem }} style={`flex-grow:${c.text.length}`} />)}</p>
@@ -116,7 +121,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     </section>
   )}
 
-  <section id="needs" data-spread="needs" data-title="What do you need?">
+  <section id="needs" data-spread="needs" data-title={needs.heading}>
     <h2>{needs.heading}</h2>
     <ul class="roles proofs">
       {needs.items.map((n) => (
@@ -129,9 +134,10 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
   </section>
 
   <section data-spread="hike" data-title="Hiking" class="book-only">
-    <h2>I hike.</h2>
-    <p class="lead">Keep scrolling and we’ll get to the top.</p>
-    <p class="go"><button class="button dusk">Pull the sun down</button></p>
+    <h2>{hobbies.hike.wall.join(' ')}</h2>
+    <p class="lead">{hobbies.hike.lead}</p>
+    <p class="small told" aria-live="polite" data-top={hobbies.hike.top}>{hobbies.hike.ask}</p>
+    <p class="go"><button class="button dusk">Wait for sunset</button></p>
   </section>
 
   <section data-spread="run" data-title="Mind the scissors" class="book-only">
@@ -142,22 +148,25 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
   </section>
 
   <section data-spread="guitar" data-title="Guitar" class="book-only">
-    <h2>I play guitar.</h2>
-    <p class="lead told" aria-live="polite">Pick a chord, or strum the strings yourself.</p>
+    <h2>I play guitar. {hobbies.guitar.wall.join(' ')}</h2>
+    <p class="lead">{hobbies.guitar.lead}</p>
+    <p class="small told" aria-live="polite">{hobbies.guitar.ask}</p>
     <p class="chords">{['G', 'D', 'Em', 'C'].map((c) => <button data-chord={c} aria-pressed="false">{c}</button>)}</p>
-    <p class="go"><button class="button copycat">Play it back to me</button> <button class="text mute">Mute it</button></p>
+    <p class="go"><button class="button copycat">Teach me a tune</button> <button class="text mute">Shut the door (mute)</button></p>
   </section>
 
   <section data-spread="read" data-title="Reading" class="book-only">
-    <h2>I read. You’ve read this far, so I think we’d get along.</h2>
-    <p class="lead">Read it out one line at a time.</p>
+    <h2>{hobbies.read.wall}</h2>
+    <p class="lead">{hobbies.read.lead}</p>
+    <p class="sr">{hobbies.read.panels.join(' ')}</p>
+    <p class="go"><a class="button arc" href={`mailto:${contact.email}?subject=${encodeURIComponent('My favourite One Piece arc')}`}>{hobbies.read.ask}</a></p>
   </section>
 
   <section data-spread="travel" data-title="Travel" class="book-only">
-    <h2>I travel.</h2>
-    <p class="lead">Get on. It’s three hops to the other side.</p>
-    <p class="small told" aria-live="polite">Or tap a place and we’ll stop there on the way.</p>
-    <div class="choose">{['the island', 'the campsite', 'the city'].map((p, i) => <button data-place={i}>Fly to {p}</button>)}</div>
+    <h2>{hobbies.travel.wall}</h2>
+    <p class="lead">{hobbies.travel.lead}</p>
+    <p class="small told" aria-live="polite">{hobbies.travel.ask}</p>
+    <div class="choose">{hobbies.travel.places.map(([name, food], i) => <button data-place={i} data-food={food}>Fly to {name}</button>)}</div>
   </section>
 
   <section id="contact" data-spread="contact" data-title="Say hi">
@@ -166,7 +175,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy takeaway text for-hiring book-only" data-copy={[...summary, ...foot].join('\n')} data-head={summary.join('\n')} data-foot={foot.join('\n')}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
     <p class="small angler">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
-    <p class="small missed book-only">Tap one you missed to go back for it.</p>
+    <p class="small missed book-only">Missed one? Tap it to go back.</p>
     <p class="small aside">{contact.aside}</p>
   </section>
 </div>
