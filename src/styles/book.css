@@ -1,26 +1,68 @@
 /* ---- the plain page. Also what shows without JavaScript and with reduced motion. */
-.book-only,.scene,.to-book{display:none}
-.plain .to-book{display:block}
+.book-only,.scene{display:none}
 .say section{padding:clamp(48px,7vw,96px) var(--side)}
 .say section:nth-of-type(1){padding-top:clamp(24px,4vw,56px)}
-.flat-photo{float:right;width:min(34vw,300px);aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 14%;border-radius:50%;margin:0 0 20px 28px}
+.flat-photo{float:right;width:min(34vw,300px);aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 14%;border-radius:50%;box-shadow:0 0 0 clamp(5px,.8vw,9px) var(--white);margin:6px 6px 20px 28px}
 h1{font-size:clamp(min(3rem,12.5vw),9vw,7.5rem);line-height:.9;letter-spacing:-.05em;font-weight:800;margin-bottom:24px}
 h2{font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:750;max-width:18em}
 h2+p{margin-top:16px;max-width:38em}
 .small{margin-top:8px}
-.roles li{margin-top:28px;max-width:38em}
 .roles h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.015em}
 .about{margin-top:20px;max-width:34em}
 .what{font-weight:650}
+.did li{position:relative;padding-left:18px;margin-top:8px}
+.did li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:currentColor}
+.gist{font-weight:650}
+.came{margin-top:12px;font-weight:650}
+.more{margin-top:10px}
 details{margin-top:24px;max-width:40em}
 summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
 details li{margin-top:22px}
 details span{display:block;margin-top:4px}
+.flat-button{display:inline-block;background:var(--white);color:var(--ink);text-decoration:none;font-weight:650}
+.go a.flat-button{padding:12px 22px}
+html:not(.booked) .say section>:not(.flat-photo){position:relative}
+html:not(.booked) .glance{background:var(--white);color:var(--ink);padding-block:clamp(28px,4vw,52px)}
+.glance dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,48px)}
+.glance div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.glance dd{font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;color:var(--red);text-wrap:balance}
+.glance dt{margin-top:8px}
 html:not(.booked) #experience{background:var(--blue)}
+html:not(.booked) .jobs{max-width:70rem;margin-top:clamp(24px,3vw,40px)}
+html:not(.booked) .jobs>li{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:0 clamp(32px,6vw,96px);padding-block:clamp(26px,3vw,40px);border-top:3px solid var(--white)}
+html:not(.booked) .jobs>li:has(>.group){margin-top:clamp(36px,5vw,64px);border:0;padding-top:0}
+.group{grid-column:1/-1;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:750;letter-spacing:-.03em;line-height:1.1;padding-bottom:18px;margin-bottom:26px;border-bottom:3px solid var(--white)}
+html:not(.booked) .story{max-width:40rem}
+html:not(.booked) .story.earlier{max-width:none}
+html:not(.booked) .earlier{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,48px)}
+.earlier h4{font-size:1.1875rem;line-height:1.2}
+.earlier p:last-child{margin-top:6px}
 html:not(.booked) #needs{background:var(--pink);color:var(--ink)}
+html:not(.booked) .proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,64px);margin-top:32px;max-width:72rem}
+.proofs h3+p{margin-top:8px}
+html:not(.booked) .proofs .go{margin-top:4px}
 html:not(.booked) #leaseguard{background:var(--green)}
 html:not(.booked) #foundry{background:var(--ink)}
-html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spacing:-.05em;font-weight:800}
+.drawn{margin-top:32px}
+@media (min-width:56.25em){
+  html:not(.booked) #foundry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,100px)}
+  #foundry>*{grid-column:1}
+  #foundry .drawn{grid-column:2;grid-row:1/6;align-self:center;margin:0}
+}
+.pairs{width:min(100%,560px)}
+.pairs path{fill:none;stroke:var(--white);stroke-width:5;stroke-linecap:round}
+.pairs circle{fill:var(--blue);stroke:var(--white);stroke-width:4}
+.pairs .mentor{fill:var(--green)}
+.pairs .smile{stroke-width:5}
+.bars{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 10px;max-width:60rem}
+.bars i{flex-basis:46px;height:6px;background:var(--white)}
+.bars .bad{height:30px;background:var(--orange)}
+html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem);line-height:.9;letter-spacing:-.05em;font-weight:800}
+@media (max-width:56.25em){
+  .glance dl{grid-template-columns:1fr 1fr}
+  html:not(.booked) .jobs>li{grid-template-columns:minmax(0,1fr);gap:14px}
+  html:not(.booked) :is(.proofs,.earlier){grid-template-columns:minmax(0,1fr)}
+}
 
 /* ---- the book */
 /* Chrome leaves out part of the tilted paper behind anything fully solid, so whatever sits over the book is very slightly see-through. */
@@ -31,7 +73,8 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .booked .book-only{display:block}
 .booked :is(span,a,button).book-only{display:inline-block}
 .booked .about span.book-only{display:inline}
-.booked .flat-only,.booked .flat-photo{display:none}
+.booked .flat-only,.booked .flat-photo,.booked .group{display:none}
+.booked .flat-button{background:none;color:inherit;text-decoration:underline;padding:8px 0!important}
 .book{--w:min(58vw,92svh,1000px);--d:72em;--near:calc(var(--d)*.055);position:absolute;left:61%;top:50%;width:100em;height:var(--d);margin:calc(var(--d)/-2) 0 0 -50em;font-size:calc(var(--w)/100);color:var(--ink);transform-style:preserve-3d;transform:translate3d(0,-3svh,-260px) rotateX(14deg)}
 .booked .break{flex-basis:100%}
 .book{overflow-wrap:normal}
@@ -48,6 +91,7 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .under:not(.pink,.white){color:var(--white)}
 .under p{font-size:6.4em;line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 .under p.short{font-size:13em;letter-spacing:-.05em;line-height:.9}
+.under[data-wall=experience] p{padding-bottom:.5em}
 .under p.high{position:absolute;left:0;right:0;bottom:2.7em}
 .under p.need-wall{color:var(--red)}
 .under p.say-wall{position:absolute;left:.62em;bottom:.12em;line-height:1.15;font-size:21em;color:var(--red)}
@@ -59,6 +103,12 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .sticker{position:absolute;right:5em;bottom:9em;width:46em;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 .9em var(--white)}
 .sticker img{position:absolute;width:139.13%;max-width:none;left:-19.28%;top:-19.28%}
 .corner{position:absolute;left:0;bottom:0;width:12em;height:12em;background:linear-gradient(225deg,var(--pink) 50%,var(--blue) 50.5%)}
+.tag{position:absolute;left:15em;bottom:-5.6em;display:flex;align-items:center;gap:1.6em;height:11em;padding:0 2.6em;background:var(--white);box-shadow:0 0 0 .3em var(--ink)}
+.tag b{font-size:4em;font-weight:750;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.tag svg{width:4.6em;height:4.6em;fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.shut .outside{cursor:grab;touch-action:none}
+.shut .outside:active{cursor:grabbing}
+.shut .outside:hover .tag{background:var(--ink);color:var(--white)}
 .arriving .sticker{opacity:0}
 
 .layer,.shade{position:absolute;bottom:calc(var(--d)*var(--at));transform-origin:50% 100%}
@@ -122,21 +172,70 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .folder .pull b{position:absolute;z-index:1;top:0;height:2.05em;display:flex;align-items:center;padding:0 1.4em;background:var(--p);clip-path:polygon(.5em 0,calc(100% - .5em) 0,100% 100%,0 100%);font-weight:680;letter-spacing:-.01em;white-space:nowrap;font-size:1.95em;border-top:.14em solid #fff}
 .pos0 b{left:2%}.pos1 b{left:35%}.pos2 b{right:2%}
 .folder:hover .pull,.need:hover .pull{transform:translateY(-1.6em)}
-.folder.on .pull{transform:translateY(-5em)}
-.next .pull i,.next .pull b{background:var(--pink);box-shadow:none;border:.22em dashed var(--ink)}
+.folder.on .pull{transform:translateY(-8em)}
+.folder em{position:absolute;left:.7em;right:.5em;top:.42em;font-style:normal;font-size:4.1em;line-height:1;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.folder:not(.on) em,.down .folder em{visibility:hidden}
+.next .pull :is(i,b){background:var(--pink);box-shadow:none;border:.22em dashed var(--ink)}
 .next .pull b{border-width:.12em;border-bottom:0;clip-path:none}
 .need{width:41em;height:13em;cursor:pointer}
 .need .pull{background:var(--white);display:flex;align-items:center;gap:1.6em;padding:0 2em}
 .need svg{flex:none;width:6em;height:6em}
 .need path{fill:none;stroke:var(--ink);stroke-width:2}
 .need .tick{stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .35s .12s}
-.need.seen .tick{stroke-dashoffset:0;opacity:1}
+.need.wanted .tick{stroke-dashoffset:0;opacity:1}
+/* which one ships first */
+.ship .pull{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.5,0,.6,1)}
+.ship u{position:absolute;right:0;top:-1.5em;padding:.35em .7em;background:var(--ink);color:var(--white);font-size:2.3em;line-height:1;font-weight:700;text-decoration:none;visibility:hidden}
+.ship.right u{background:var(--red)}
+.sorted .ship u{visibility:visible}
+.ship.fell .pull{transform:translateY(3.4em) rotate(-8deg);background:#C9C6BD}
+.ship.fell:nth-of-type(odd) .pull{transform:translateY(3.4em) rotate(8deg)}
+.sorted .ship .pull{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.sorted .ship.right .pull{transform:translateY(-1.6em) scale(1.06);background:var(--pink)}
+.need.focus .pull{outline:.8em solid var(--ink);outline-offset:-.8em}
+/* a day of trees */
+.streets,.route{position:absolute;inset:0;width:100%;height:100%}
+.streets{fill:none;stroke:#4A67D6;stroke-width:3.4}
+.route{fill:none;stroke:var(--white);stroke-width:1.2;stroke-linecap:round}
+.route path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;opacity:0}
+.route .on{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .42s linear}
+.stop{width:calc(var(--tall)*.7);height:var(--tall);margin-left:calc(var(--tall)*-.35);cursor:pointer}
+.stop .trunk{fill:var(--ink)}
+.stop .crown{fill:var(--green);stroke:var(--white);stroke-width:.7;transition:fill .15s}
+.stop svg{transition:transform .25s cubic-bezier(.3,1.7,.5,1);transform-origin:50% 100%}
+.stop:is(:hover,.focus) svg{transform:scale(1.13)}
+.stop.focus .crown{stroke:var(--ink);stroke-width:1.4}
+.stop b{position:absolute;left:0;right:0;top:calc(var(--tall)*.17);display:none;text-align:center;font-size:calc(var(--tall)*.36);line-height:1.15;top:.45em;font-weight:800}
+.stop.done .crown{fill:var(--pink)}
+.stop.done b{display:block}
+.down .stop b{color:transparent}
+.truck{width:13em;height:8em;margin-left:-6.5em}
+/* the run */
+.score{color:var(--red)}
+.hazards{left:0;width:100em;height:22em;clip-path:inset(-9em 0 0);pointer-events:none}
+.hazards svg{position:absolute;left:-4em;bottom:-.6em;width:8em;height:10em;transform:translateX(200em)}
+.spool{width:16em;height:19em}
+.running~.dot circle{pointer-events:none!important}
+.running .grab{height:60em}
 .need b{font-size:3.1em;line-height:1.02;letter-spacing:-.025em}
 .need.on .pull{background:var(--pink);transform:translateY(-3.4em)}
 
 /* the ridge */
-.sun{left:70em;width:17em;height:50em}
-.sun::before{content:"";position:absolute;top:0;left:0;width:17em;height:17em;border-radius:50%;background:var(--red)}
+:is(.sun,.moon){width:17em;height:50em;clip-path:inset(-9em -9em 0);cursor:pointer}
+.sun{left:70em}.moon{left:10em}
+:is(.sun,.moon) i{--down:52em;position:absolute;top:0;left:0;width:17em;height:17em;border-radius:50%;transition:transform .9s cubic-bezier(.4,0,.3,1)}
+.sun i{background:var(--red)}
+.moon i{box-shadow:inset 5em -1.6em 0 0 var(--white);transform:translateY(var(--down))}
+.night .sun i{transform:translateY(var(--down))}
+.night .moon i{transform:none}
+[data-wall=hike]{transition:background .7s}
+[data-wall=hike].night{background:var(--ink)}
+.star{position:absolute;width:2.4em;height:2.4em;background:var(--white);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);transform:scale(0)}
+.night .star{transform:none;transition:transform .4s calc(.35s + var(--i)*.06s) cubic-bezier(.3,1.9,.5,1)}
+.cape,.beam{display:none}
+.beam{fill:var(--pink)}
+[data-page=hike] .night~.dot .beam{display:block}
+.all:not([data-who=hiring]) .cape{display:block}
 .ridge{left:-4em;width:108em;height:36em}
 .trail .hill{fill:var(--green);stroke:var(--white);stroke-width:.7}
 .trail .line{stroke:var(--ink)}
@@ -172,6 +271,12 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 
 /* the crossing */
 .sea i{position:absolute;aspect-ratio:3.8;border-radius:50%;background:var(--white);box-shadow:0 0 0 1em #4A67D6}
+.place{cursor:pointer}
+.place svg{transition:transform .25s cubic-bezier(.3,1.7,.5,1);transform-origin:50% 100%}
+.place:is(:hover,.focus) svg{transform:scale(1.07)}
+.place::after{content:"";position:absolute;left:50%;top:-6em;width:.6em;height:8em;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .25s}
+.place::before{content:"";position:absolute;left:calc(50% + .6em);top:-6em;width:6.4em;height:4em;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s .15s}
+.place.been::after,.place.been::before{transform:none}
 .cloud{position:absolute;left:10em;bottom:30em;width:20em;height:6em;border-radius:6em;background:var(--white)}
 .cloud::before{content:"";position:absolute;left:4em;bottom:2em;width:9em;height:9em;border-radius:50%;background:inherit}
 .cloud.two{left:auto;right:8em;bottom:16em;scale:.8}
@@ -200,29 +305,50 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .dot svg{width:100%;height:100%;overflow:visible}
 .dot circle{stroke:var(--white);stroke-width:0}
 .stage:not([data-page=name]) .dot circle{pointer-events:auto;cursor:pointer}
-.dot.alive circle,.wearing circle{stroke:var(--white);stroke-width:1}
+.dot.alive circle{stroke:var(--white);stroke-width:1}
 .dot .eyes{opacity:0}
 .dot.alive .eyes{opacity:1}
 .plane{display:none}
 .riding .plane{display:block}
-.wearing{position:relative;flex:none;width:44px;height:44px;margin:-10px 0}
-.wearing svg{width:100%;overflow:visible}
-.tally{position:absolute;right:-7px;bottom:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--white);color:var(--ink);font-size:.8125rem;line-height:20px;text-align:center}
 .crowd{position:absolute;inset:0;z-index:3;pointer-events:none}
 .skip{position:absolute;z-index:6;right:20px;bottom:18px;padding:10px 14px;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
 
 /* what the book is saying */
-.booked .say{position:absolute;z-index:5;left:clamp(20px,3vw,44px);bottom:clamp(64px,10svh,96px);width:min(25vw,21rem)}
+.booked .say{position:absolute;z-index:5;left:clamp(20px,3vw,44px);bottom:clamp(108px,14svh,132px);width:min(25vw,21rem)}
 .booked .say section{padding:0}
-.booked .say section:not(.on),.booked .roles li:not(.on),.booked .say :is(h1,h2),.booked .choose button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.booked .say section:not(.on),.booked .roles>li:not(.on),.booked .say :is(h1,h2),.booked .choose button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .booked .choose{margin-top:14px;text-wrap:balance}
-.booked .roles li{margin:0}
 .booked .say.tall{max-height:calc(100svh - 150px);overflow-y:auto}
 .booked .roles h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .booked .roles p{margin-top:8px}
+.booked .roles .what{margin-top:4px}.booked .roles .when{margin:0}
+.booked .story{margin-top:10px}
+.booked .say .story :is(p,li){font-size:.9375rem;line-height:1.36}
+.booked .say .story :is(.did li,.did+p){margin-top:6px}
+.booked .say .earlier div+div{margin-top:12px}
+.booked .say :is(.earlier h4,.earlier p){margin-top:0;font-size:1rem}
+.told{min-height:1.4em}
+/* a job's file */
+.file{width:min(100% - 24px,44rem);max-height:min(100% - 24px,54rem);margin:auto;border:0;background:var(--white);color:var(--ink);overflow:hidden}
+.file[open]{display:flex;flex-direction:column}
+.file::backdrop{background:rgb(21 22 28/.72)}
+.file .top{padding:24px clamp(18px,4vw,36px) 20px}
+.file .top:is(.blue,.green,.dark){color:var(--white)}
+.file .top.white{border-bottom:3px solid var(--ink)}
+.file h3{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin-bottom:8px}
+.file .body{overflow-y:auto;overscroll-behavior:contain;padding:20px clamp(18px,4vw,36px) 24px;outline:0}
+.file .gist{font-size:1.25rem;line-height:1.3;letter-spacing:-.01em}
+.file .did{margin-top:14px}
+.file .did li{margin-top:10px}
+.file .came{margin-top:18px;padding-top:16px;border-top:3px solid var(--ink)}
+.file .earlier div+div{margin-top:20px}
+.file .answers{display:flex;flex:none;border-top:3px solid var(--ink)}
+.file .answers button{flex:1;padding:15px 8px;font-weight:700}
+.file .answers button+button{border-left:3px solid var(--ink)}
+.file .answers button:hover{background:var(--ink);color:var(--white)}
+.file .answers button:disabled{color:#8A8A90;background:none;cursor:default}
 .booked .about,.booked h2+p{margin:0}
 .booked .mail{font-size:clamp(1.05rem,1.45vw,1.35rem);overflow-wrap:anywhere}
-.play{font-weight:650;text-decoration:underline;padding:10px 0;text-underline-offset:.2em}
 .approve[aria-disabled=true]{background:none;color:inherit;padding-inline:0;cursor:default;transform:none}
 .booked[data-who=hiring] .hint,.catching .hint{display:none}
 .booked .chords{display:flex;gap:8px;margin-top:16px}
@@ -235,19 +361,38 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
 .card .answers{display:flex;gap:10px;margin-top:14px}
 .card .answers button{flex:1;padding:12px 10px;font-weight:650;box-shadow:inset 0 0 0 2px var(--ink)}
 .card .answers button:hover,.card .answers .solid{background:var(--ink);color:var(--white)}
-.booked .pages{position:absolute;z-index:5;left:clamp(8px,calc(3vw - 12px),32px);bottom:clamp(16px,3.4svh,34px);display:flex}
-.pages a{position:relative;width:30px;height:30px}
-.pages a::before{content:"";position:absolute;inset:9px;border-radius:50%;box-shadow:0 0 0 2px var(--white);transition:transform .2s}
-.pages a::after{content:"";position:absolute;left:23px;right:-7px;top:14px;height:2px;background:var(--white)}
-.pages a:last-child::after{display:none}
-.pages a:hover::before{transform:scale(1.35)}
+.booked .pages{position:absolute;z-index:5;left:clamp(8px,calc(3vw - 12px),32px);bottom:clamp(12px,2.6svh,28px);display:grid;grid-template:"back next" "dots dots"/auto 1fr;justify-items:start;align-items:center}
+.arriving .pages,.shut .pages{visibility:hidden}
+.dots{grid-area:dots;display:flex;margin-left:2px}
+.step.back{grid-area:back}.step.next{grid-area:next}
+.dots a{position:relative;width:26px;height:36px}
+.dots a::before{content:"";position:absolute;left:calc(50% - 6px);top:12px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--white);transition:transform .2s}
+.dots a::after{content:"";position:absolute;left:calc(50% + 8px);right:calc(8px - 50%);top:17px;height:2px;background:var(--white)}
+.dots a:last-child::after{display:none}
+.dots a:hover::before{transform:scale(1.35)}
+.dots a:is(:hover,:focus-visible):not([aria-current]) b{display:block}
+.step{display:flex;align-items:center;gap:8px;min-width:44px;height:44px;justify-content:center;text-decoration:none}
+.step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.step.back b{display:none}
+.step.next{padding:0 10px 0 9px;font-weight:700}
+.step.next:hover svg{transform:translateX(4px)}
+.step.back:hover svg{transform:translateX(-4px)}
 .pages [aria-current]::before{background:var(--white)}
 
+@media (max-height:52em){.booked .say .did{display:none}}
 @media (max-width:64em){
-  .booked header{padding:14px 16px;gap:clamp(8px,3vw,12px);font-size:clamp(.8125rem,4.1vw,.9688rem)}
-  .wearing{width:36px;height:36px;margin:-8px 0 -8px -4px}
+  .booked header{padding:12px 16px 7px;gap:14px clamp(8px,3vw,12px);font-size:clamp(.8125rem,4.1vw,.9688rem)}
+  .tag{height:16em;bottom:-8em;left:12em;padding:0 3.2em;gap:2.2em}
+  .tag b{font-size:6.6em}.tag svg{width:7.4em;height:7.4em}
   .booked .me{display:none}
-  .booked header nav{flex:1;justify-content:space-between}
+  .booked header nav:not(.views){flex:1;justify-content:space-between}
+  .folder em{font-size:6em}
+  .folder.on .pull{transform:translateY(-10em)}
+  .hazards svg{left:-5.4em;width:10.8em;height:13.5em}
+  :is(.sun,.moon) i{--down:66em}
+  .stop{--big:1.35}.stop svg,.truck svg{scale:1.35;transform-origin:50% 100%}
+  .stop b{font-size:calc(var(--tall)*.46);top:.05em}
+  .spool{scale:1.2}
   .booked .scene{perspective:1100px;perspective-origin:50% 20%;bottom:210px}
   .book{--w:min(88vw,54svh);--d:104em;left:50%;transform:translate3d(0,-3svh,-60px) rotateX(6deg)}
   .outside p{font-size:25em;left:.22em;top:.24em}
@@ -276,7 +421,6 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .folder .pull i{inset:6em 0 0}
   .folder .pull b{font-size:3.35em;padding:0 .8em}
   .folder:nth-of-type(odd) b{left:2%;right:auto}.folder:nth-of-type(even) b{left:auto;right:2%}
-  .folder.on .pull{transform:translateY(-6em)}
   .need{width:44em;height:19em;margin-left:-1.5em}
   .need .pull{padding:0 2em;gap:2em}
   .need b{font-size:4.5em}
@@ -292,10 +436,14 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .sheet-of b{font-size:4.1em}
   .layer.thing svg{width:11em;height:11em;left:-.5em;bottom:calc(var(--h) - 5.5em)}
   .thing::before{width:.6em}
-  .booked .say{left:0;right:0;bottom:0;width:auto;padding:12px 18px calc(max(8px,1.4svh) + 32px);background:rgb(212 53 32/.99);text-align:center}
+  .booked .say{left:0;right:0;bottom:0;width:auto;padding:12px 18px calc(max(8px,1.4svh) + 38px);background:rgb(212 53 32/.99);text-align:center}
   .booked .say .on{min-height:104px;display:grid;align-content:center;justify-items:center}
   .booked .say .lead{font-size:1.1875rem}
   .booked .say section>p,.booked .say .small,.booked .roles p{font-size:.9375rem;margin-top:5px}
+  .booked .say .jobs :is(.did,.came,.more,.earlier){display:none}
+  .booked .say .story{margin-top:0}
+  .booked .say .gist{font-weight:500;margin-top:6px;max-width:34em}
+  .told{min-height:2.8em}
   .booked .say section>p.lead{font-size:1.1875rem}
   .booked .say .go{justify-content:center;margin-top:10px;gap:2px 16px}
   .booked .go a:not(.button){font-size:.9375rem}
@@ -304,12 +452,17 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .booked .roles h3{font-size:1.1875rem}
   .booked .chords{justify-content:center;margin-top:10px}
   .booked .card{margin:-12px -18px 0;justify-self:stretch;text-align:left}
-  .booked .skip{bottom:auto;top:52px;right:8px}
+  .booked .skip{bottom:236px;right:8px}
   .booked .choose{margin-top:6px}
   .booked .pages{left:0;right:0;justify-content:center;bottom:max(4px,1svh)}
-  .pages a{width:34px}
-  .pages a::before{inset:9px 11px}
-  .pages a::after{left:25px;right:-9px}
+  .booked .pages{display:flex;gap:2px}
+  .dots{margin:0}
+  .step.back[hidden]{display:flex!important;visibility:hidden}.step.next[hidden]{display:flex!important;visibility:hidden}
+  .dots a{width:min(34px,calc((100vw - 104px)/11));height:38px}
+  .dots a::before{top:13px}.dots a::after{top:18px}
+  .step{height:38px}
+  .step.next{padding:0}
+  .step.next b{display:none}
   .card .again{display:none}
   .card .q{font-size:1.0938rem}
 }
@@ -326,9 +479,9 @@ html:not(.booked) #contact h2{font-size:clamp(3rem,9vw,7.5rem);line-height:.9;le
   .under p.high.need-wall{bottom:1.3em}
 }
 @media (max-width:64em) and (max-height:37.5em){
-  .book{--w:min(88vw,47svh)}
+  .book{--w:min(88vw,43svh)}
   .inside svg{width:32em;height:32em}
   .booked .say{padding-top:8px}
   .booked .say .go{margin-top:6px}
-  .booked [data-spread=contact] .angler{display:none}
+  .booked [data-spread=contact] .angler,.booked .say .jobs .gist{display:none}
 }
