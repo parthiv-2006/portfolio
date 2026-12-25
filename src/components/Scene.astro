@@ -77,6 +77,15 @@ const strings = [0, 1, 2, 3, 4, 5];
       ))}
     </div>
 
+    <div class="page leaf" data-leaf="numbers">
+      <div class="face ground green"></div>
+      {glance.map((g, i) => (
+        <div class="layer need num" style={`--at:${0.6 - (i >> 1) * 0.35};left:${i % 2 ? 52 : 7}em`}><div class="pull"><small>{g.org}</small><b><span>{g.fact}</span></b></div></div>
+      ))}
+      <svg class="shade thread" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
+      <div class="layer thread" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
+    </div>
+
     <div class="page leaf" data-leaf="line">
       <div class="face ground pink">
         {SCORES.map((n) => <b class="score-of" style={`left:${5.6 + (n - 1) * 9.1}em`}><span>{n}</span></b>)}
@@ -276,6 +285,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     </div>
 
     <!-- The wall behind a page is the back of the page before it. -->
+    <div class="face under pink" data-wall="numbers"><p class="short need-wall">{short.heading}</p></div>
     <div class="face under blue" data-wall="line"><p class="lined">{line.heading}</p></div>
     <div class="face under green" data-wall="leaseguard"><p>{leaseguard.heading}</p></div>
     <div class="face under dark" data-wall="foundry"><img src="/logos/foundry.svg" alt="" width="760" height="420" /></div>

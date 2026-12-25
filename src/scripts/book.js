@@ -54,6 +54,7 @@ if (root.classList.contains('booked')) {
     leaseguard: { long: 1.25, ground: wavy, tilt: [48, 46], y: [0.11, 0.09], z: [60, 0], thing: [50, 16, 23] },
     foundry: { long: 1.15, ground: flat, tilt: [49, 47], y: [0.115, 0.095], z: [50, 0], thing: [89, 16, 23], joined: 0 },
     experience: { long: 2.3, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0], thing: [62, 16, 23] },
+    numbers: { long: 1.3, ground: flat, tilt: [50, 47], y: [0.12, 0.17], z: [50, 0] },
     line: { long: 0.8, ground: flat, tilt: [55, 52], y: [0.14, 0.11], z: [50, 0] },
     needs: { long: 1.5, ground: flat, tilt: [50, 47], y: [0.12, 0.095], z: [50, 0] },
     plan: { long: 1.1, ground: flat, tilt: [53, 50], y: [0.13, 0.1], z: [50, 0] },
@@ -87,17 +88,20 @@ if (root.classList.contains('booked')) {
     if (s.thing) s.hung = $('.thing', s.el);
   }
   const routes = {
-    hiring: ['name', 'experience', 'plan', 'foundry', 'first', 'leaseguard', 'needs', 'contact'],
+    hiring: ['name', 'numbers', 'experience', 'plan', 'foundry', 'first', 'leaseguard', 'line', 'needs', 'contact'],
+    // For someone with two minutes.
+    short: ['name', 'numbers', 'experience', 'contact'],
     looking: ['name', 'hike', 'run', 'leaseguard', 'guitar', 'experience', 'plan', 'read', 'foundry', 'travel', 'contact'],
     nobody: ['name', 'experience', 'hike', 'plan', 'leaseguard', 'run', 'foundry', 'guitar', 'read', 'travel', 'contact'],
   };
-  const asked = new URLSearchParams(location.search).get('for'), arriving = root.classList.contains('arriving');
+  const query = new URLSearchParams(location.search), asked = query.get('for'), arriving = root.classList.contains('arriving');
   // The outfit lasts for the visit, so coming back from a project page or reloading finds the book as you left it. A fresh opening starts undressed.
   const left = history.state?.page, again = !arriving && (!!left || ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type));
   let place = again ? (keep.get('place') ?? '').split(' ') : [];
   if (left && place[0] !== left) place = [left];
   let who = arriving ? null : (again && keep.get('outfit')) || asked || keep.get('outfit'), order = [];
-  if (!routes[who] || who === 'nobody') who = null;
+  if (!['hiring', 'looking'].includes(who)) who = null;
+  let brief = who === 'hiring' && (query.has('short') || (!asked && !!keep.get('short')));
   keep.set('outfit', who ?? '');
 
   let W, H, em, D, small, room, SUM;
@@ -121,7 +125,7 @@ if (root.classList.contains('booked')) {
   onward1.className = 'step next';
   pages.append(backward, dots, onward1);
   const route = () => {
-    order = routes[who ?? 'nobody'].map((key) => spreads[key]).filter(Boolean);
+    order = routes[brief ? 'short' : who ?? 'nobody'].map((key) => spreads[key]).filter(Boolean);
     order.forEach((s, i) => {
       s.lift = (order.length - i) * 0.14;
       if (i) order[i - 1].el.append(s.wall);
@@ -132,6 +136,8 @@ if (root.classList.contains('booked')) {
     // Pages this route doesn't use leave the book, words and all. Firefox layers the paper wrongly around hidden ones, and Tab would still stop at their buttons.
     for (const s of Object.values(spreads)) if (!order.includes(s)) for (const el of [s.el, s.wall, s.say]) el?.remove();
     root.dataset.who = who ?? 'nobody';
+    root.classList.toggle('twomin', brief);
+    keep.set('short', brief ? '1' : '');
     hush();
     SUM = order.reduce((n, s) => n + s.long, 0);
     length();
@@ -200,7 +206,7 @@ if (root.classList.contains('booked')) {
   const pose = (dt) => {
     const o = smooth(clamp(open())), n = small ? 1 : 0, s = order[cur];
     // On a short phone the words need more of the screen, so the first and last pages move up. On the shortest, the book is smaller and the rest move down.
-    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0, experience: -0.02, leaseguard: -0.075, first: -0.06, run: -0.075 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
+    const lift = !small || H >= 740 ? 0 : H < 600 ? { name: 0.05, contact: 0.03, foundry: 0, experience: -0.02, leaseguard: -0.075, first: -0.06, numbers: -0.06, line: -0.075, run: -0.075 }[s.key] ?? -0.035 : ({ name: H < 670 ? 0.065 : 0.03, foundry: H < 670 ? 0.03 : 0, contact: 0.08 }[s.key] ?? 0);
     const to = { tilt: s.tilt[n], y: s.y[n] - lift, z: s.z[n], yaw: ((0.5 - along) * (s.sway ?? 0) + lean) * o }, ease = cam.set ? 1 - Math.exp(-dt * 6.5) : 1;
     if (small) to.y = Math.min(to.y, clear(s, to));
     for (const key in to) cam[key] = mix(cam[key], to[key], ease);
@@ -425,6 +431,11 @@ if (root.classList.contains('booked')) {
   };
   const arriveOn = (s) => {
     if (s.key === 'leaseguard' && who === 'hiring') raise(100);
+    if (s.key === 'numbers') {
+      // The thread comes in slack and pulls itself tight.
+      for (let i = 1; i < M; i++) u[i] = 5 * Math.sin((i / M) * Math.PI * 5) * Math.sin((i / M) * Math.PI);
+      ringing = true;
+    }
     if (s.key === 'read') row = clamp(Math.floor(clamp(along * 1.04) * 2), 0, 1);
     if (s.key === 'contact') {
       count();
@@ -466,17 +477,18 @@ if (root.classList.contains('booked')) {
     close();
     dress();
   };
-  const wear = (next) => {
+  const wear = (next, short = false) => {
     who = next;
+    brief = short;
     keep.set('outfit', who);
     // The address says who's reading, so a copied link opens the same way.
-    try { history.replaceState(history.state, '', `?for=${who}`); } catch {}
+    try { history.replaceState(history.state, '', `?for=${who}${brief ? '&short' : ''}`); } catch {}
   };
   // A new outfit puts the pages in another order. The page you're on stays put, unless the new order leaves it out.
-  const change = (next) => {
+  const change = (next, short) => {
     for (const game of games) game.leave();
     for (const el of $$('.now')) el.classList.remove('now');
-    wear(next);
+    wear(next, short);
     const old = order[cur].key, had = document.activeElement;
     route();
     const here = target(`#${old}`) || order[1].key;
@@ -518,7 +530,7 @@ if (root.classList.contains('booked')) {
   };
 
   // The shortlist. What someone ticks goes into the note they can take with them.
-  const folders = $$('.folder'), cards = $$('.need:not(.ship)'), wants = new Set((keep.get('wants') ?? '').split('|').filter(Boolean)), asks = $$('[data-want]'), note = $('.takeaway'), list = $('.list');
+  const folders = $$('.folder'), cards = $$('.need:not(.ship,.num)'), facts = $$('.num'), wants = new Set((keep.get('wants') ?? '').split('|').filter(Boolean)), asks = $$('[data-want]'), note = $('.takeaway'), list = $('.list');
   const listed = () => {
     asks.forEach((el, i) => {
       const yes = wants.has(el.dataset.want);
@@ -541,7 +553,7 @@ if (root.classList.contains('booked')) {
   };
   asks.forEach((el, i) => el.addEventListener('click', () => want(i)));
 
-  const lift = { experience: lifter('experience', folders, (i, again) => again && files.show(i)), needs: lifter('needs', cards, want) };
+  const lift = { experience: lifter('experience', folders, (i, again) => again && files.show(i)), needs: lifter('needs', cards, want), numbers: lifter('numbers', facts) };
   // The first click lifts a folder and the second opens it, so a double click does both.
   const files = jobFiles({ $, folders, words: lift.experience.words, pick: lift.experience.hold });
   $('.file-open').addEventListener('click', () => files.show(Math.max(0, lift.experience.now())));
@@ -880,6 +892,20 @@ if (root.classList.contains('booked')) {
     order[1].say.tabIndex = -1;
     order[1].say.focus({ preventScroll: true });
   });
+  // Two minutes, or the whole thing. The page you're on stays put if both have it.
+  for (const el of $$('.shorter, .entire'))
+    el.addEventListener('click', () => {
+      const short = el.classList.contains('shorter');
+      if (opening) return;
+      change('hiring', short);
+      dress();
+      if (short) {
+        go('numbers');
+        order[1].say.tabIndex = -1;
+        order[1].say.focus({ preventScroll: true });
+      } else if (cur) go('plan');
+      else fit();
+    });
   // The three ways to see the site, along the top. Two of them are outfits. The third is a page of its own, opened at the same place.
   for (const el of looks)
     el.addEventListener('click', (e) => {
@@ -956,6 +982,7 @@ if (root.classList.contains('booked')) {
       // It's down. Undress, put the pages back the way they were, and wait to be opened again.
       shut = true;
       who = null;
+      brief = false;
       for (const key of ['opened', 'outfit', 'place']) keep.set(key, '');
       cur = along = 0;
       route();
@@ -1274,13 +1301,16 @@ if (root.classList.contains('booked')) {
   });
   // Links to a page of the book turn to it, whichever order the pages are in.
   // A page the other route doesn't have goes to the nearest one it does.
-  const AKIN = { plan: 'experience', needs: 'experience', first: 'foundry' };
+  const AKIN = { plan: 'experience', needs: 'experience', numbers: 'experience', first: 'foundry', line: 'leaseguard' };
   const target = (hash) => {
     const key = { '#top': 'name', '#projects': order.find((s) => s.key === 'leaseguard' || s.key === 'foundry')?.key }[hash] ?? hash?.replace('#', '');
     return [key, AKIN[key]].find((k) => order.some((s) => s.key === k));
   };
   document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href*="#"]'), key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);
+    const link = e.target.closest('a[href*="#"]'), full = link?.hash.slice(1);
+    // The short version only has four pages. A link to any other brings the rest of the book back.
+    if (brief && !opening && link && !link.dataset.view && link.pathname === location.pathname && (full === 'projects' || (routes.hiring.includes(full) && !routes.short.includes(full)))) change('hiring'), dress();
+    const key = link && !link.dataset.view && link.pathname === location.pathname && target(link.hash);
     if (!key) return;
     e.preventDefault();
     opening ? enter(key) : go(key);

@@ -11,25 +11,42 @@
   "glance": [
     {
       "fact": "2 hours to under 20 minutes",
-      "what": "Daily crew planning at Velox Systems, once they had the route planner I built"
+      "what": "Daily crew planning at Velox Systems, once they had the route planner I built",
+      "org": "Velox Systems",
+      "to": "plan",
+      "link": "Try planning a day"
     },
     {
       "fact": "7 people, 3 releases",
-      "what": "The team I led for Harvard Business School Foundry. Course staff nominated us as a top team"
+      "what": "The team I led for Harvard Business School Foundry. Course staff nominated us as a top team",
+      "org": "Harvard Business School Foundry",
+      "to": "foundry",
+      "link": "More on Foundry"
     },
     {
       "fact": "5 events, 2 hires",
-      "what": "Our fall at Google Developer Groups. I run the site and co-hired two associates from 88 applicants"
+      "what": "Our fall at Google Developer Groups. I run the site and co-hired two associates from 88 applicants",
+      "org": "Google Developer Groups",
+      "to": "experience",
+      "link": "See all my jobs"
     },
     {
       "fact": "23 of 23 problems found",
-      "what": "LeaseGuard, my lease checker, tested on 45 clauses I labelled"
+      "what": "LeaseGuard, my lease checker, tested on 45 clauses I labelled",
+      "org": "LeaseGuard",
+      "to": "leaseguard",
+      "link": "More on LeaseGuard"
     }
   ],
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones.",
     "tabs": "The orange tabs are the problem clauses.",
     "text": "I labelled all 45 by hand, to see if the checker agreed with me."
+  },
+  "short": {
+    "heading": "The short version.",
+    "offer": "Got two minutes? Read the short version",
+    "whole": "Read the whole book"
   },
   "line": {
     "heading": "Where would you draw the line?",
