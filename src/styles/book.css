@@ -206,6 +206,10 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .tab:is(:hover,.on) i{background:var(--ink)}
 .tab:is(:hover,.on) i::before{background:#fff;box-shadow:0 1.3em #fff}
 
+/* Only where the book can open. */
+.playable{display:none}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:480px){.playable{display:inline}}
+
 /* founders and mentors */
 .sheet{position:absolute;left:4em;right:4em;top:3em;bottom:24%;background:repeating-linear-gradient(#0000 0 calc(var(--d)*.105 - .25em),#DCD8CE calc(var(--d)*.105 - .25em) calc(var(--d)*.105)),repeating-linear-gradient(90deg,#0000 0 11.25em,#DCD8CE 11.25em 11.5em) var(--white);display:flex;justify-content:space-between;padding:.6em 3em}
 .sheet b{font-size:3em;line-height:1;transform:scaleY(1.3)}
@@ -223,14 +227,14 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .who.on .sign-back{fill:var(--blue)}.who.on .sign-ink{stroke:var(--white)}
 .stamp{width:16em;height:16em;margin-left:-8em;pointer-events:none}
 .stamp svg{visibility:hidden}
-.stamp.on svg{animation:press .62s linear}
+.stamp.now svg{animation:press .62s linear}
 @keyframes press{0%{visibility:visible;transform:translateY(-34em);animation-timing-function:cubic-bezier(.6,0,.9,.6)}36%{visibility:visible;transform:none}56%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.3,0,.7,1)}99%{visibility:visible;transform:translateY(-40em)}to{visibility:hidden;transform:translateY(-40em)}}
 
 /* The first two walk over once the thread's joined, and shake on it. */
 .who.front svg{transition:transform .9s cubic-bezier(.4,0,.4,1) .55s}
 .who.front.on.founder svg{transform:translateX(16.4em)}.who.front.on.mentor svg{transform:translateX(-16.4em)}
 .who.front .arm{transition:visibility 0s 1.35s}.who.front .smile,.who.front .flat{transition:visibility 0s 1.3s}
-.who.on:not(.front) svg{animation:cheer .5s .42s}
+.who.now:not(.front) svg{animation:cheer .5s .42s}
 @keyframes cheer{40%{transform:translateY(-3em)}}
 .under[data-wall=foundry]{padding-bottom:6em}
 .under img{width:33em;height:auto;padding:2.4em 3em;box-sizing:content-box;background:#fff;transform:scaleY(1.18);transform-origin:50% 100%}
@@ -670,9 +674,11 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 @media (max-width:64em) and (max-height:46em){
   .inside svg{width:38em;height:38em;bottom:12em}
   .under p.high{font-size:9.4em;bottom:3em}
+  .under img{width:21em;padding:1.5em 2em}.under[data-wall=foundry]{padding-bottom:2em}
   .under p.high.need-wall{bottom:1.3em}
 }
 @media (max-width:64em) and (max-height:37.5em){
+  .under img{width:20em;padding:1.4em 2em}.under[data-wall=foundry]{padding-bottom:1.6em}
   .book{--w:min(88vw,43svh)}
   .inside svg{width:32em;height:32em}
   .booked .say{padding-top:8px}

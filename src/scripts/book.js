@@ -624,11 +624,15 @@ if (root.classList.contains('booked')) {
   approve?.addEventListener('click', () => {
     const n = approved++, f = spreads.foundry;
     if (n > 3) return;
-    for (const el of $$(`[data-pair="${n}"]`, f.el)) el.classList.add('on');
+    for (const el of $$(`[data-pair="${n}"]`, f.el)) {
+      el.classList.add('on', 'now');
+      setTimeout(() => el.classList.remove('now'), 1100);
+    }
     // The stamp has to land first.
     if (!n) setTimeout(() => ((f.joined = 0.01), wake()), 230);
-    approve.textContent = ['Approve the next one', 'Approve the next one', 'And the last one', 'All four approved'][n];
+    approve.textContent = ['Approve the next', 'Approve the next', 'And the last one', 'All four approved'][n];
     approve.ariaDisabled = String(n === 3);
+    fit();
     if (n === 3) setTimeout(() => order[cur] === f && (jump(), burst(50)), 700);
     wake();
   });
