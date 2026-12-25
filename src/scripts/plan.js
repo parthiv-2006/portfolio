@@ -76,6 +76,9 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
     const mine = longer, best = shortest();
     wipe();
     showing = true;
+    // The button is about to go, so whoever pressed it with a key waits on the page itself.
+    page.say.tabIndex = -1;
+    if (page.say.contains(document.activeElement)) page.say.focus({ preventScroll: true });
     show.hidden = again.hidden = true;
     told.textContent = 'Watch the dot.';
     const next = (n) => {
@@ -101,6 +104,7 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
   show.addEventListener('click', demo);
   again.addEventListener('click', () => {
     reset();
+    show.focus({ preventScroll: true });
     leap({ long: 0.45, high: 9 });
   });
 

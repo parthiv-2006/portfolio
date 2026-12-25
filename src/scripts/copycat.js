@@ -53,6 +53,6 @@ export const copycat = ({ $, page, press, toss }) => {
       told.textContent = ['Yes.', 'That’s it.', 'Good ear.', 'Still with me.'][tune.length % 4];
       later(more, 900);
     },
-    leave: () => mode && stop('Pick a chord, or strum the strings yourself.'),
+    leave: () => mode && (press(null), stop('Pick a chord, or strum the strings yourself.')),
   };
 };
