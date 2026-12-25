@@ -11,15 +11,15 @@
   "glance": [
     {
       "fact": "2 hours to under 20 minutes",
-      "what": "Planning a day’s crews at Velox Systems, before and after the tool I built"
+      "what": "Daily crew planning at Velox Systems, once they had the route planner I built"
     },
     {
-      "fact": "7 people",
-      "what": "The team I led on a project for Harvard Business School Foundry"
+      "fact": "7 people, 3 releases",
+      "what": "The team I led for Harvard Business School Foundry. Course staff nominated us as a top team"
     },
     {
-      "fact": "88 applicants, 2 hires",
-      "what": "I co-hired them at Google Developer Groups"
+      "fact": "5 events, 2 hires, 1 website",
+      "what": "This fall at Google Developer Groups, where I run the site and co-hired two associates from 88 applicants"
     },
     {
       "fact": "23 of 23 problems found",
@@ -63,13 +63,14 @@
         "group": "now",
         "role": "Incoming Business Systems & AI Intern, Product Foundation",
         "dates": "Jan to Apr 2027",
-        "big": "Starting in January",
-        "lead": "I start here in January, on the Product Foundation team in Money Movement.",
+        "big": "Starting January 2027",
+        "lead": "I’m joining the Product Foundation team in Money Movement, where I’ll work on using AI to find gaps in API specs.",
         "did": [
-          "First I’ll work with business systems analysts, product partners and developers to find out how API specs get reviewed today.",
-          "Then I’ll build and test an AI proof of concept that points out gaps in a spec. People will still check whatever it finds."
+          "Assess how API specs get reviewed today, working with business systems analysts, product partners and developers.",
+          "Build and evaluate an AI proof of concept that flags gaps in a spec, with a person checking everything it finds."
         ],
-        "pic": "calendar"
+        "pic": "spec",
+        "logo": "interac"
       },
       {
         "org": "Harvard Business School Foundry",
@@ -77,15 +78,14 @@
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
         "big": "7 people, 3 releases",
-        "lead": "I led a team of seven. Foundry’s staff were matching founders with mentors in spreadsheets, and we built them a tool to use instead.",
+        "lead": "Led a team of seven to build the tool Foundry’s staff can use, in place of spreadsheets, to match founders with mentors.",
         "did": [
-          "I interviewed the staff to learn how they matched 30 to 60 founders with 40 to 80 mentors by hand.",
-          "They already ran three kinds of meetings (office hours, recurring matches and one-off requests), so I wrote the spec and user stories around those.",
-          "I ran the client meeting every week, and turned what came up into a backlog in order of priority.",
-          "We had three releases. I decided what went into each one and what had to wait.",
-          "For the third release, nobody started a task until it had an owner and acceptance criteria."
+          "Mapped how staff matched 30 to 60 founders with 40 to 80 mentors by hand, by interviewing the people who did it.",
+          "Turned those interviews into the spec and user stories, built around the three kinds of meetings they already ran.",
+          "Ran the client meeting every week and kept the backlog in priority order, deciding what went into each of our three releases and what had to wait.",
+          "Shipped the third release on time with everything we’d planned, by giving every task an owner and acceptance criteria before anyone started it."
         ],
-        "result": "The third release shipped on time with everything we’d planned. Course staff nominated us as a top team for UofT’s CS Project Showcase.",
+        "result": "Course staff nominated us as a top team for UofT’s CS Project Showcase.",
         "href": "/work/foundry",
         "link": "How we built it",
         "pic": "pair"
@@ -96,15 +96,15 @@
         "role": "Software Engineer",
         "dates": "Jul to Sep 2026",
         "big": "2 hours to under 20 minutes",
-        "lead": "An operations supervisor was spending about two hours a day planning crews. I built the route planner that took that over, and I was the only developer on it.",
+        "lead": "Cut daily crew planning from about 2 hours to under 20 minutes by building a route planner, as the only developer on it.",
         "did": [
-          "I started with how the supervisor planned each day, partly by hand and partly in an older tool, and turned that into requirements.",
-          "I went through a registry of several thousand city trees in Python and Excel to work out the planning rules.",
-          "The planner replaced the older tool as well as the manual work.",
-          "Crews often don’t have signal, so I designed updates that work offline."
+          "Replaced manual dispatch and an older tool, starting from requirements I gathered with the operations supervisor who planned each day.",
+          "Worked out the planning rules by analyzing a registry of several thousand city trees in Python and Excel.",
+          "Designed updates that work offline, so crews without signal can still use it."
         ],
-        "result": "Planning went from about 2 hours a day to under 20 minutes. Within 3 weeks, crew leads were using it for daily scheduling.",
-        "pic": "tree"
+        "result": "Crew leads were using it for daily scheduling within 3 weeks.",
+        "pic": "tree",
+        "logo": "velox"
       },
       {
         "org": "Applied Optimal",
@@ -112,14 +112,13 @@
         "role": "Full-Stack Developer, Contract",
         "dates": "Jul to Sep 2026",
         "big": "Every pricing rule, tested",
-        "lead": "The client wasn’t technical and had pricing rules they needed turned into software. I led several of our meetings with them.",
+        "lead": "Turned a non-technical client’s pricing rules into working software, from requirements to launch, and led several of the client meetings.",
         "did": [
-          "We met twice a week, and I’d show them what was working so far.",
-          "I wrote their pricing rules up as requirements and Jira tickets for a team of three developers.",
-          "I built the step from free trial to paid plan: fees based on member count, Stripe checkout and reminders. It has 130 automated tests.",
-          "I coordinated the launch."
+          "Kept the client involved twice a week by showing them what was already working.",
+          "Turned their pricing rules into the requirements and Jira tickets that a team of three developers built from.",
+          "Built the step from free trial to paid plan, with fees based on member count, Stripe checkout and reminders, and covered it with 130 automated tests."
         ],
-        "result": "Before we launched, I took the client through acceptance testing for every pricing rule.",
+        "result": "Coordinated the launch, after taking the client through acceptance testing for every single pricing rule.",
         "pic": "tag"
       },
       {
@@ -127,14 +126,14 @@
         "group": "now",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "big": "Stripe data for AI agents",
-        "lead": "GenLedge has a set of AI agents that do accounting. I connected them to Stripe so they could work from live payment data.",
+        "big": "12 tools for AI agents",
+        "lead": "Connected a set of AI accounting agents to live Stripe data, so payment events turn into general ledger entries automatically.",
         "did": [
-          "I built 12 tools the agents use to look up charges, invoices, subscriptions and disputes.",
-          "I also built the part that checks a payment event is genuine and sends it to the right agent. It handles 12 types of event."
+          "Built the 12 tools the agents use to look up charges, invoices, subscriptions and disputes.",
+          "Built the checkpoint every payment event goes through, which confirms it’s genuine and sends it to the right agent. It handles 12 types of event."
         ],
-        "result": "After that, payment events turned into general ledger entries automatically.",
-        "pic": "plug"
+        "pic": "plug",
+        "logo": "genledge"
       },
       {
         "org": "UofT Blueprint",
@@ -142,28 +141,34 @@
         "role": "Senior Developer",
         "dates": "Aug 2026 to present",
         "big": "For Canada Basketball",
-        "lead": "I’m on a student team making a box score tracker for Canada Basketball, which is a non-profit.",
+        "lead": "Building a box score tracker for Canada Basketball, a non-profit, with a UofT student team.",
         "did": [
-          "I built the form people use to record a game, play by play.",
-          "I built the downloads too, so camp, player and game data can be opened in a spreadsheet.",
-          "I set up the form styles the rest of the app uses. We work in two-week sprints."
+          "Built the form that records a game play by play.",
+          "Built the downloads that turn camp, player and game data into a spreadsheet.",
+          "Set up the form styles the rest of the app now uses, working in two-week sprints."
         ],
-        "pic": "ball"
+        "pic": "ball",
+        "logo": "blueprint"
       },
       {
         "org": "Google Developer Groups",
         "group": "campus",
         "role": "Technology Executive, UofT",
         "dates": "Aug 2026 to present",
-        "big": "88 applicants, 2 hires",
-        "lead": "88 people applied to be associates. I co-hired the two we took on, and now I manage their work.",
+        "big": "5 events, 2 hires, 1 website",
+        "lead": "I’m in charge of the UofT chapter’s website, and I lead two associates I co-hired from 88 applicants. This fall we hosted or co-hosted five events.",
         "did": [
-          "I turn what the club needs into tickets, decide the order, and check in with both of them every week.",
-          "I build and look after the chapter’s website.",
-          "I wrote the setup and contributing guides, so someone new can get going without me.",
-          "I ran setup for Shipaton, which more than 90 students came to."
+          "Rebuilt the home, events and team pages of the chapter’s website, and look after the whole site.",
+          "Lead both associates’ work: I write and prioritize their tickets, review their code and check in with them every week.",
+          "Wrote the setup and contributing guides, so someone new can get going without me.",
+          "Ran setup for our hackathon speaker night with Shipaton, which more than 90 students came to.",
+          "As a team we also hosted LARP Hacks, a resume night with speakers from KPMG, Microsoft and Bell, and a web app workshop with Coding Café."
         ],
-        "pic": "crowd"
+        "result": "We finished the term co-hosting DevFest Toronto with the city’s other chapters, and it sold out.",
+        "href": "https://website-ten-kappa-60.vercel.app",
+        "link": "See the chapter’s website",
+        "pic": "event",
+        "logo": "gdg"
       },
       {
         "org": "University of Toronto",
@@ -171,33 +176,37 @@
         "role": "Honours BSc, Computer Science Specialist, Co-op",
         "dates": "Sep 2024 to Apr 2028",
         "big": "Dean’s List, both years",
-        "lead": "I’m in third year, and I’ve made the Dean’s List both years so far.",
+        "lead": "Dean’s List in both years so far, with a 3.6 GPA and the J.S. McLean Scholarship.",
         "did": [
-          "I also have the J.S. McLean Scholarship.",
+          "In third year of the computer science specialist, in the co-op program.",
           "This fall I took databases, algorithms and software engineering."
         ],
-        "pic": "cap"
+        "pic": "cap",
+        "logo": "uoft"
       },
       {
         "org": "Outamation",
         "group": "before",
         "role": "AI and Automation Extern",
         "dates": "May to Aug 2025",
-        "lead": "I built a tool that answers questions about mortgage documents, then worked on what it finds until it was about 25% more relevant on a set of test questions."
+        "lead": "Built a tool that answers questions about mortgage documents, and made what it finds about 25% more relevant on a set of test questions.",
+        "logo": "outamation"
       },
       {
         "org": "Chester-Hill Solutions",
         "group": "before",
         "role": "Software QA Tester, Intern",
         "dates": "Jun to Nov 2024",
-        "lead": "I automated tests for more than 50 user flows, so people had less to check by hand before each release."
+        "lead": "Cut down the checking people did by hand before each release, by automating tests for more than 50 user flows.",
+        "logo": "chester"
       },
       {
         "org": "Ontario Liberal Party",
         "group": "before",
         "role": "Front-End Developer",
         "dates": "May to Sep 2023",
-        "lead": "I built parts of the website in React and brought pages up to accessibility standards (WCAG 2.1)."
+        "lead": "Built parts of the party’s website in React, and brought pages up to accessibility standards (WCAG 2.1).",
+        "logo": "liberal"
       }
     ],
     "skills": "I use Jira, Excel, SQL and Python.",
@@ -275,7 +284,7 @@
       },
       {
         "need": "Has led a team",
-        "proof": "There were seven of us on Foundry. I ran the client meetings, the backlog and the release plan, and our third release went out on time.",
+        "proof": "I led seven people on Foundry through three releases, and the last one went out on time with everything we’d planned. At Google Developer Groups I lead two associates I co-hired from 88 applicants.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
@@ -298,7 +307,9 @@
     "Looking for a product or business analyst internship for Summer 2027.",
     "",
     "- Starting at Interac in January as a Business Systems & AI Intern (Jan to Apr 2027)",
-    "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and releases",
+    "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and three releases",
+    "- Cut daily crew planning at Velox Systems from about 2 hours to under 20 minutes with a route planner",
+    "- Runs the website and leads two associates at Google Developer Groups, UofT",
     "- Built a lease checker for Ontario tenants, LeaseGuard, solo",
     "- Uses Jira, Excel, SQL and Python"
   ],
