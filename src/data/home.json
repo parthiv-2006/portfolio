@@ -18,12 +18,12 @@
       "what": "The team I led for Harvard Business School Foundry. Course staff nominated us as a top team"
     },
     {
-      "fact": "5 events, 2 hires, 1 website",
+      "fact": "5 events, 2 hires",
       "what": "Our fall at Google Developer Groups. I run the site and co-hired two associates from 88 applicants"
     },
     {
       "fact": "23 of 23 problems found",
-      "what": "By LeaseGuard, my lease checker, on clauses I labelled myself"
+      "what": "LeaseGuard, my lease checker, tested on 45 clauses I labelled"
     }
   ],
   "leaseguard": {
@@ -34,7 +34,7 @@
   "foundry": {
     "heading": "Harvard Business School Foundry",
     "text": "I led a team of seven on this for a UofT course. Foundry’s staff were matching founders with mentors in spreadsheets. I interviewed them and wrote the spec, then we built a tool that suggests matches for them to approve.",
-    "note": "This is my drawing, not the real tool."
+    "note": "I drew this one. It isn’t a screenshot."
   },
   "angler": {
     "text": "It helps you decide which ad to make next.",
@@ -78,17 +78,18 @@
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
         "big": "7 people, 3 releases",
-        "lead": "Led a team of seven to build the tool Foundry’s staff can use, in place of spreadsheets, to match founders with mentors.",
+        "lead": "Led a team of seven that built a tool to replace the spreadsheets Foundry’s staff used to match founders with mentors.",
         "did": [
-          "Mapped how staff matched 30 to 60 founders with 40 to 80 mentors by hand, by interviewing the people who did it.",
-          "Turned those interviews into the spec and user stories, built around the three kinds of meetings they already ran.",
-          "Ran the client meeting every week and kept the backlog in priority order, deciding what went into each of our three releases and what had to wait.",
+          "Interviewed the staff and mapped how they matched 30 to 60 founders with 40 to 80 mentors by hand.",
+          "Wrote the spec and user stories from those interviews, based on the three kinds of meetings staff already ran.",
+          "Ran the weekly client meeting, kept the backlog in priority order and decided what went into each of our three releases.",
           "Shipped the third release on time with everything we’d planned, by giving every task an owner and acceptance criteria before anyone started it."
         ],
         "result": "Course staff nominated us as a top team for UofT’s CS Project Showcase.",
         "href": "/work/foundry",
         "link": "How we built it",
-        "pic": "pair"
+        "pic": "pair",
+        "logo": "foundry"
       },
       {
         "org": "Velox Systems",
@@ -111,14 +112,14 @@
         "group": "now",
         "role": "Full-Stack Developer, Contract",
         "dates": "Jul to Sep 2026",
-        "big": "Every pricing rule, tested",
+        "big": "Every pricing rule tested",
         "lead": "Turned a non-technical client’s pricing rules into working software, from requirements to launch, and led several of the client meetings.",
         "did": [
-          "Kept the client involved twice a week by showing them what was already working.",
-          "Turned their pricing rules into the requirements and Jira tickets that a team of three developers built from.",
+          "Showed the client what we had working in twice-weekly meetings.",
+          "Wrote the requirements and Jira tickets for a team of three developers.",
           "Built the step from free trial to paid plan, with fees based on member count, Stripe checkout and reminders, and covered it with 130 automated tests."
         ],
-        "result": "Coordinated the launch, after taking the client through acceptance testing for every single pricing rule.",
+        "result": "Coordinated the launch after taking the client through acceptance testing for every pricing rule.",
         "pic": "tag"
       },
       {
@@ -155,11 +156,11 @@
         "group": "campus",
         "role": "Technology Executive, UofT",
         "dates": "Aug 2026 to present",
-        "big": "5 events, 2 hires, 1 website",
-        "lead": "I’m in charge of the UofT chapter’s website, and I lead two associates I co-hired from 88 applicants. This fall we hosted or co-hosted five events.",
+        "big": "5 events, 2 hires",
+        "lead": "In charge of the UofT chapter’s website, and lead two associates I co-hired from 88 applicants. This fall we hosted or co-hosted five events.",
         "did": [
-          "Rebuilt the home, events and team pages of the chapter’s website, and look after the whole site.",
-          "Lead both associates’ work: I write and prioritize their tickets, review their code and check in with them every week.",
+          "Rebuilt the home, events and team pages of the chapter’s website.",
+          "Write and prioritize the associates’ tickets, review their code and check in with them every week.",
           "Wrote the setup and contributing guides, so someone new can get going without me.",
           "Ran setup for our hackathon speaker night with Shipaton, which more than 90 students came to.",
           "As a team we also hosted LARP Hacks, a resume night with speakers from KPMG, Microsoft and Bell, and a web app workshop with Coding Café."
@@ -176,9 +177,9 @@
         "role": "Honours BSc, Computer Science Specialist, Co-op",
         "dates": "Sep 2024 to Apr 2028",
         "big": "Dean’s List, both years",
-        "lead": "Dean’s List in both years so far, with a 3.6 GPA and the J.S. McLean Scholarship.",
+        "lead": "3.6 GPA and the J.S. McLean Scholarship, on top of the Dean’s List.",
         "did": [
-          "In third year of the computer science specialist, in the co-op program.",
+          "Now in third year.",
           "This fall I took databases, algorithms and software engineering."
         ],
         "pic": "cap",
@@ -189,7 +190,7 @@
         "group": "before",
         "role": "AI and Automation Extern",
         "dates": "May to Aug 2025",
-        "lead": "Built a tool that answers questions about mortgage documents, and made what it finds about 25% more relevant on a set of test questions.",
+        "lead": "Built a tool that answers questions about mortgage documents, and improved the relevance of what it finds by about 25% on a set of test questions.",
         "logo": "outamation"
       },
       {
@@ -197,7 +198,7 @@
         "group": "before",
         "role": "Software QA Tester, Intern",
         "dates": "Jun to Nov 2024",
-        "lead": "Cut down the checking people did by hand before each release, by automating tests for more than 50 user flows.",
+        "lead": "Cut manual checking before each release by automating tests for more than 50 user flows.",
         "logo": "chester"
       },
       {
@@ -218,7 +219,7 @@
   "plan": {
     "heading": "This used to take about two hours a day.",
     "lead": "My route planner got crew planning at Velox Systems down to under 20 minutes.",
-    "ask": "Have a go. Tap the seven trees in the order you’d visit them.",
+    "ask": "Try it yourself. Tap the seven trees in the order you’d visit them.",
     "note": "This is a toy version. The real one worked from several thousand city trees.",
     "stops": [
       "far left",
@@ -232,7 +233,7 @@
   },
   "first": {
     "heading": "What ships first?",
-    "lead": "On Foundry we had four good requests, and they couldn’t all go first.",
+    "lead": "These are four things we were asked for on Foundry.",
     "ask": "Which one would you do first?",
     "right": "That’s the one I picked too. The other three need ratings to exist, so I moved them to a later release.",
     "cards": [
@@ -242,7 +243,7 @@
       },
       {
         "name": "Reminder emails",
-        "no": "Good idea, but it needs ratings to exist first. Try another."
+        "no": "There’s nothing to remind anyone about yet. Try another."
       },
       {
         "name": "Private ratings",
@@ -272,13 +273,13 @@
       },
       {
         "need": "Writes clear specs",
-        "proof": "I wrote the spec and user stories for Foundry. At Applied Optimal I wrote a client’s pricing rules up as requirements, then went through testing every one of them with the client.",
+        "proof": "I wrote the spec and user stories for Foundry. At Applied Optimal I wrote a client’s pricing rules up as requirements, then tested each one with the client.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
       {
-        "need": "Can say “not yet”",
-        "proof": "On Foundry, editing a rating and reminder emails were both fair things to ask for. But they needed ratings to exist first, so I left them for later.",
+        "need": "Can prioritize",
+        "proof": "On Foundry, editing a rating and reminder emails both needed ratings to exist first. I left them for a later release.",
         "href": "/work/foundry",
         "link": "More on Foundry"
       },
@@ -296,7 +297,7 @@
       },
       {
         "need": "Can build it too",
-        "proof": "I made LeaseGuard on my own, and Angler on my own in 10 days. I also use Jira, Excel, SQL and Python.",
+        "proof": "I built LeaseGuard and Angler on my own, and Angler took 10 days. I also use Jira, Excel, SQL and Python.",
         "href": "https://www.angler.software",
         "link": "See Angler"
       }
@@ -310,7 +311,7 @@
     "- Led a team of seven on a UofT course project for Harvard Business School Foundry: interviews, spec, backlog and three releases",
     "- Cut daily crew planning at Velox Systems from about 2 hours to under 20 minutes with a route planner",
     "- Runs the website and leads two associates at Google Developer Groups, UofT",
-    "- Built a lease checker for Ontario tenants, LeaseGuard, solo",
+    "- Built LeaseGuard, a lease checker for Ontario tenants, solo",
     "- Uses Jira, Excel, SQL and Python"
   ],
   "hobbies": {
@@ -333,7 +334,7 @@
         "Just",
         "for me."
       ],
-      "lead": "I’m self-taught, and I only really play for me. You can listen, though.",
+      "lead": "I taught myself. You can listen, though.",
       "ask": "Pick a chord, or strum the strings."
     },
     "read": {
@@ -352,7 +353,7 @@
     },
     "travel": {
       "wall": "I plan trips around food.",
-      "lead": "I usually go with family or friends, and I’m the one with the plan.",
+      "lead": "I usually go with family or friends, and I do the planning.",
       "ask": "Get on, or tap a place and we’ll stop for a bite.",
       "places": [
         [

@@ -7,6 +7,7 @@ import clauses from '../data/clauses.json';
 import me from '../assets/parthiv.webp';
 import JobPic from './JobPic.astro';
 import Logo from './Logo.astro';
+import Person from './Person.astro';
 import { getWork } from '../data/work';
 
 const { hero, glance, leaseguard, foundry, angler, experience, plan, first, needs, hobbies, contact, summary } = home;
@@ -85,11 +86,10 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <section id="foundry" data-spread="foundry" data-title="Foundry">
       <h2>{foundry.heading}</h2>
       <p>{foundry.text}</p>
-      <svg class="flat-only drawn pairs" viewBox="0 0 400 230" aria-hidden="true">
-        {[[0, 1], [1, 0], [2, 2]].map(([a, b]) => <path d={`M50 ${40 + a * 75}C190 ${40 + a * 75} 210 ${40 + b * 75} 350 ${40 + b * 75}`} />)}
-        {[0, 1, 2].map((n) => <><circle class="founder" cx="42" cy={40 + n * 75} r="30" /><circle class="mentor" cx="358" cy={40 + n * 75} r="30" /></>)}
-        {[42, 358].flatMap((x) => [40, 115, 190].map((y) => <path class="smile" d={`M${x - 11} ${y - 9}V${y - 3}M${x + 11} ${y - 9}V${y - 3}M${x - 12} ${y + 9}Q${x} ${y + 21} ${x + 12} ${y + 9}`} />))}
-      </svg>
+      <div class="flat-only drawn pairs" aria-hidden="true">
+        <svg class="strands" viewBox="0 0 400 230" preserveAspectRatio="none">{[[0, 1], [1, 0], [2, 2]].map(([a, b]) => <path d={`M0 ${40 + a * 75}C190 ${40 + a * 75} 210 ${40 + b * 75} 400 ${40 + b * 75}`} />)}</svg>
+        {[['money', 'hiring'], ['hiring', 'money'], ['product', 'product']].map(([a, b], i) => <><Person id={`f${i}`} card={a} /><Person id={`m${[0, 1, 3][i]}`} flip card={b} /></>)}
+      </div>
       <p class="go"><button class="button approve book-only">Approve this match</button> <a href="/work/foundry">How we built it</a></p>
       <p class="small">{foundry.note}</p>
     </section>
@@ -111,8 +111,8 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
       <h2>{leaseguard.heading}</h2>
       <div class="about">
         <p class="lead"><span class="book-only">{leaseguard.tabs}</span> {leaseguard.text}</p>
-        <p class="go"><button class="button play book-only">Try to beat it</button> <a class="flat-button" href="/work/leaseguard">How I built it</a> <a class="flat-only" href={live}>Try LeaseGuard</a></p>
-        <p class="small hint book-only">There’s a key up there. Tap the dot and it’ll jump.</p>
+        <p class="go"><button class="button play book-only">Play against it</button> <a class="flat-button" href="/work/leaseguard">How I built it</a> <a class="flat-only" href={live}>Try LeaseGuard</a></p>
+        <p class="small hint book-only">Want the key? Tap the dot to make it jump.</p>
       </div>
       <div class="card book-only" aria-live="polite" hidden></div>
       <p class="flat-only drawn bars" aria-hidden="true">{clauses.toSorted((a, b) => ((a.id * 19) % 45) - ((b.id * 19) % 45)).map((c) => <i class:list={{ bad: c.problem }} style={`flex-grow:${c.text.length}`} />)}</p>
@@ -144,8 +144,8 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
 
   <section data-spread="run" data-title="Mind the scissors" class="book-only">
     <h2>Mind the scissors.</h2>
-    <p class="lead">Stay on the thread for as long as you can.</p>
-    <p class="small told" aria-live="polite">Tap anywhere or press space to jump.</p>
+    <p class="lead">They’re right behind you, so keep going.</p>
+    <p class="small told" aria-live="polite">Tap or press space to jump, and again in the air to flip. Buttons slow the scissors down.</p>
     <p class="go"><button class="button dash">Start running</button></p>
   </section>
 
@@ -178,6 +178,6 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <p class="go"><button class="button copy book-only" data-copy={contact.email}>Copy my email</button> <button class="copy takeaway text for-hiring book-only" data-copy={[...summary, ...foot].join('\n')} data-head={summary.join('\n')} data-foot={foot.join('\n')}>Copy a summary</button> <i class="break book-only"></i> <a href={contact.resume}>Resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a></p>
     <p class="small angler">I also built <a href={angler.url}>Angler</a> {angler.lead} {angler.text}</p>
     <p class="small missed book-only">Missed one? Tap it to go back.</p>
-    <p class="small aside">{contact.aside}</p>
+    <p class="small aside">{contact.aside} There’s also <a href="/?for=looking#run">a game with scissors</a>.</p>
   </section>
 </div>

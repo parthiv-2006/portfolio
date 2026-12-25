@@ -25,17 +25,17 @@ I interviewed Foundry staff and mapped how a match was made from start to finish
 
 The staff also knew things about people that you’d never find in a profile, so we didn’t want to build something that picked the matches for them.
 
-## What we decided
+## Decisions
 
 ### Who picks the mentor
 
-The platform puts mentors in order using clear rules and adds a short reason for each suggestion. Nothing goes out until a person on staff approves it. AI writes the short reason, but it doesn’t choose the mentor.
+Rules put the mentors in order, and AI only writes the short reason for each one. Staff approve every match, because they know things the rules don’t.
 
 ### Private ratings
 
 Founders and mentors each rate a session, and the other person doesn’t see it. It’s easier to be honest that way, and staff get some idea of how sessions are going.
 
-### What we left for later
+### Left for later
 
 We were also asked for a way to edit a rating, reminder emails and an average for each mentor. They made sense, but they all needed ratings to exist first, so I moved them to a later release.
 
@@ -45,12 +45,10 @@ I met with our Foundry contacts every week and kept a backlog of what they asked
 
 For the third release, no task started until it had an owner and acceptance criteria.
 
-## The third release and the handover
-
-The third release shipped on time with everything we had planned. Course staff nominated us as a top team for the University of Toronto’s CS Project Showcase.
+## The handover
 
 We handed the platform over to Foundry at the end of the course.
 
-## What I’d still like to know
+## Still to find out
 
 I’d want to know how long a match takes from request to approval, and how often staff override the top suggestion. If that happens a lot, the rules are probably missing something the staff know, and I’d go back and ask them what it is.
