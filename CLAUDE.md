@@ -3,7 +3,7 @@
 Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` deploys to the live site, so work on a branch and share the preview first.
 
 - Home page copy: `src/data/home.json`
-- The words of the home page: `src/components/Words.astro`. The paper: `src/components/Scene.astro` and `Paper.astro`. What moves it: `src/scripts/book.js`, and `folder.js` for the job folders. The drawing for each job: `JobPic.astro`. The real logos: `src/data/logos.ts` and `public/logos`. The people on the Foundry page: `Person.astro`. The games: `plan.js`, `run.js`, `copycat.js`
+- The words of the home page: `src/components/Words.astro`. The paper: `src/components/Scene.astro` and `Paper.astro`. What moves it: `src/scripts/book.js`, and `folder.js` for the job folders. The drawing for each job: `JobPic.astro`. The real logos: `src/data/logos.ts` and `public/logos`. The people on the Foundry page: `Person.astro`. The games: `plan.js`, `run.js`, `copycat.js`. The letter people can write from any page: `Letter.astro` and `letter.js`
 - Case studies: `src/content/work/*.md`. `published: false` hides one everywhere.
 - Shared colours and project pages: `src/styles/global.css`. The book: `src/styles/book.css`
 - Resume: `public/parthiv-paul-resume.pdf`. Keep its titles and dates the same as the site.
@@ -25,6 +25,7 @@ Parthiv Paul's portfolio. Astro, static, plain CSS, hosted on Vercel. `main` dep
 - Page turns are timed, never tied to scroll position. Nothing loops, and nothing makes a sound until someone plays the guitar page. The run only moves after someone presses start, and stops when the scissors catch the dot.
 - One solid button per page of the book at most (`.button`). Everything else is a link or part of the paper.
 - The words sit on white paper in ink, 17px on a desktop. Keep it that way: it's what makes the book readable.
+- Any link with `data-letter` opens the letter, starting with whatever words are in the attribute. It's a `mailto:` link underneath, so it still works without JavaScript. The letter goes through EmailJS, and its three ids come from `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`, in `.env` and in Vercel. Without them there's no letter, only the links. The plane flies only once the letter has really gone. When testing, fake `api.emailjs.com` so nothing gets sent.
 - A job folder opens on a double click or double tap, and its tag says so. One tap raises it, a second opens it, and the button always works too.
 - Jobs read like good resume bullets: what changed, by how much, and how Parthiv did it. Start with the verb and only use confirmed numbers. Google Developer Groups events were run by the whole team, so they're "we", and DevFest Toronto was co-hosted.
 - Logos are the real ones, never redrawn or recoloured. Foundry's is from its own website, and Parthiv asked for it to be here. Harvard's rules ask for permission, so if anyone objects, take `foundry` out of `logos.ts`, `home.json` and the Foundry wall in `Scene.astro`. Applied Optimal has no logo online, so it has only a drawing.
