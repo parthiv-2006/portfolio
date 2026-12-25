@@ -430,8 +430,8 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
 .booked .say .logo{height:20px;padding:6px 8px;margin-bottom:10px}
 .booked .say .logo.square{height:36px;padding:4px}.booked .say .logo.mid{height:28px}
 .booked .say .earlier .logo{display:none}
-.booked .say .quick{margin-top:12px;font-weight:650}
-.quick a{text-decoration-thickness:2px}
+.booked .say .quick{margin-top:4px;font-weight:650}
+.quick a{display:inline-block;padding:8px 0;text-decoration-thickness:2px}
 .booked:not(.shut,.arriving) .quick{display:none}
 .booked .say .story :is(p,li){font-size:1.0625rem;line-height:1.45}
 .booked .say .did{display:none}
@@ -617,7 +617,7 @@ html:not(.booked) #contact h2{margin-bottom:24px;font-size:clamp(3rem,9vw,7.5rem
   .booked .card{justify-self:stretch;text-align:left}
   .booked .skip{bottom:236px;right:8px}
   .booked .choose{margin-top:6px}
-  .booked .say .quick{margin-top:8px}
+  .booked .say .quick{margin-top:2px}
   .shut .choose,.arriving .choose{display:none}
   .booked .pages{left:0;right:0;justify-content:center;bottom:max(4px,1svh)}
   .booked .pages{display:flex;gap:2px}

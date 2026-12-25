@@ -58,7 +58,9 @@ const schema = {
       const how = performance.getEntriesByType('navigation')[0]?.type;
       let been = null, place = null;
       try { been = sessionStorage.getItem('opened'); place = sessionStorage.getItem('place'); } catch {}
-      if ((!been || (how === 'reload' && /^name/.test(place ?? 'name'))) && how !== 'back_forward' && !location.hash && !/[?&]for=/.test(location.search)) root.classList.add('arriving');
+      // Going back to a cover nobody had opened finds it shut.
+      const unopened = !been && /^(name|$)/.test(history.state?.page ?? '');
+      if ((!been || (how === 'reload' && /^name/.test(place ?? 'name'))) && (how !== 'back_forward' || unopened) && !location.hash && !/[?&]for=/.test(location.search)) root.classList.add('arriving');
       // If the script never arrives, the plain page is still a whole page.
       setTimeout(() => window.bookReady || root.classList.remove('booked', 'arriving'), 5000);
     })();
@@ -101,7 +103,7 @@ const schema = {
         const pic = li.querySelector('.pic');
         seen.observe(pic);
         li.addEventListener('mouseenter', () => {
-          if (pic.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
+          if (pic.getAnimations({ subtree: true }).some((a) => a.animationName && a.playState === 'running')) return;
           pic.classList.remove('moves');
           pic.getBoundingClientRect();
           pic.classList.add('moves');

@@ -893,7 +893,7 @@ if (root.classList.contains('booked')) {
     o.since += dt;
     if (o.phase === 'gather') {
       if (!o.dots.step(dt)) return;
-      root.classList.remove('arriving');
+      root.classList.replace('arriving', 'shut');
       o.from = { x: small ? 46 : 58, d: small ? 90 : 46, h: 2.2 };
       Object.assign(pos, o.from, { legs: 0, size: 0.2 });
       dot.style.visibility = 'visible';
@@ -948,6 +948,8 @@ if (root.classList.contains('booked')) {
     const o = opening;
     o.phase = 'shut';
     o.at = performance.now();
+    fly.air = false;
+    pos.hop = 0;
     root.classList.add('shut');
     lid.goal = AJAR;
     o.nudges = [600, 3600, 8600].map((wait) => setTimeout(() => {
@@ -1009,7 +1011,8 @@ if (root.classList.contains('booked')) {
   // While it's still gathering, anything hurries it along. Once the cover is waiting, scrolling or a key opens it, the way it would turn any other page.
   const hurry = (e) => {
     const { phase } = opening ?? {}, keys = [' ', 'Enter', 'ArrowDown', 'ArrowRight', 'PageDown'];
-    const onward = e.type === 'wheel' ? e.deltaY > 0 : e.type === 'touchmove' ? grip === null : e.type === 'keydown' && keys.includes(e.key) && !e.target.closest('a, button');
+    const pressing = [' ', 'Enter'].includes(e.key) && e.target.closest('a, button');
+    const onward = e.type === 'wheel' ? e.deltaY > 0 : e.type === 'touchmove' ? grip === null : e.type === 'keydown' && keys.includes(e.key) && !pressing;
     if (phase === 'gather' || phase === 'out') {
       rate = 7;
       if (onward) opening.eager = true;
@@ -1197,6 +1200,7 @@ if (root.classList.contains('booked')) {
     measure();
     fit();
     if (cur) go(here, along);
+    if (opening?.phase === 'shut') Object.assign(pos, beside());
     cam.set = false;
     wake();
   });
