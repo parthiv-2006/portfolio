@@ -1,0 +1,28 @@
+---
+// A letter to me. It goes through EmailJS, whose three ids are public ones made for the browser.
+// Without them, or without JavaScript, every "Write to me" link just opens the reader's email app.
+const { VITE_EMAILJS_SERVICE_ID: service, VITE_EMAILJS_TEMPLATE_ID: template, VITE_EMAILJS_PUBLIC_KEY: key } = import.meta.env;
+interface Props { email: string }
+const { email } = Astro.props;
+---
+
+{service && template && key && (
+  <dialog class="letter" aria-labelledby="letter-hi" data-service={service} data-template={template} data-key={key} data-to={email}>
+    <div class="desk">
+      <form class="writing">
+        <svg class="postage" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D3FC0" d="M0 0H24V24H0Z" /><path fill="#F6BFCB" d="M3 3H21V21H3Z" /><path fill="#0D5A4C" d="M3 21 9.6 9.4 13.4 15.4 15.6 12.6 21 21Z" /><ellipse cx="16.6" cy="7.4" rx="2" ry="2" fill="#D43520" /></svg>
+        <p id="letter-hi" class="lead">Hi Parthiv,</p>
+        <label class="sr" for="letter-words">Your message</label>
+        <textarea id="letter-words" name="message" required maxlength="4000" placeholder="Tell me about a role, or just say hi."></textarea>
+        <label class="from" for="letter-from">Your email, so I can write back</label>
+        <input id="letter-from" name="from" type="email" required maxlength="200" autocomplete="email" inputmode="email" />
+        <input class="trap" name="fax" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="reply" role="status"></p>
+        <p class="go"><button class="button inked">Send it</button> <button class="text" type="button" data-shut>Close</button></p>
+      </form>
+      <i class="creased left"></i><i class="creased right"></i><i class="flank left"></i><i class="flank right"></i>
+      <svg class="darted" viewBox="-28 -24 62 48" aria-hidden="true"><path d="M-26-1 32 5 -15 9Z" fill="#FFFDF8" stroke="#15161C" stroke-width="1" stroke-linejoin="round" /><path d="M-15 9 32 5 -11 19Z" fill="#F6BFCB" stroke="#15161C" stroke-width="1" stroke-linejoin="round" /></svg>
+    </div>
+  </dialog>
+  <script>import '../scripts/letter.js';</script>
+)}

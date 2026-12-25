@@ -1,4 +1,5 @@
 ---
+import Letter from '../components/Letter.astro';
 import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import sans from '../fonts/figtree-latin-wght-normal.woff2?url';
@@ -81,10 +82,11 @@ const image = new URL(ogImage, Astro.site).href;
       <footer>
         <h2>Say hi</h2>
         <p class="lead mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-        <p class="go"><a class="button" href={contact.resume}>See my resume</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a> <a class="return" href="/#top">Back to the start</a></p>
+        <p class="go"><a class="button" href={contact.resume}>See my resume</a> <a href={`mailto:${contact.email}`} data-letter="">Write to me</a> <a href={contact.linkedin}>LinkedIn</a> <a href={contact.github}>GitHub</a> <a class="return" href="/#top">Back to the start</a></p>
       </footer>
       <script>import '../scripts/stroll.js';</script>
     )}
+    <Letter email={contact.email} />
     <Analytics />
   </body>
 </html>
