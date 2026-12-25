@@ -1,17 +1,39 @@
 // Seven trees and a truck. The visitor picks an order, the dot goes there, and the shortest round trip is worked out by trying every one.
 const TRUCK = [50, 0.13];
+// Everyone gets the same trees on the same day. Each one stays in its own part of town, so its name still fits.
+const today = new Date(), day = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+const scatter = (at) => {
+  let seed = day;
+  const roll = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296 - 0.5;
+  };
+  for (let n = 0; n < 200; n++) {
+    const next = at.map(([x, back]) => [Math.min(90, Math.max(9, x + roll() * 18)), back + roll() * 0.09]);
+    // None of them hides another.
+    if (next.every(([x, back], i) => next.every(([x2, back2], j) => j <= i || Math.abs(x - x2) > 10.5 || Math.abs(back - back2) > 0.42))) return next;
+  }
+  return at;
+};
 
 export const planDay = ({ $, $$, page, view, leap, toss }) => {
   const stops = $$('.stop', page.el).sort((a, b) => a.dataset.i - b.dataset.i), lines = $$('.route path', page.el), route = $('.route', page.el);
-  const told = $('.told', page.say), ask = told.textContent, show = $('.planner', page.say), again = $('.replan', page.say);
-  const at = stops.map((el) => [parseFloat(el.style.left), parseFloat(el.style.getPropertyValue('--at'))]);
-  let order = [], last = null, showing = false, longer = null;
+  const told = $('.told', page.say), ask = told.textContent, show = $('.planner', page.say), again = $('.replan', page.say), share = $('.share', page.say);
+  const at = scatter(stops.map((el) => [parseFloat(el.style.left), parseFloat(el.style.getPropertyValue('--at'))]));
+  stops.forEach((el, i) => {
+    el.style.left = `${at[i][0].toFixed(1)}em`;
+    el.style.setProperty('--at', at[i][1].toFixed(3));
+  });
+  let order = [], last = null, showing = false, longer = null, goes = 0, shown = false;
 
   const point = (i) => {
     const [x, back] = i < 0 ? TRUCK : at[i];
     return [x, view().D * (1 - back)];
   };
-  const far = (a, b) => Math.hypot(point(a)[0] - point(b)[0], point(a)[1] - point(b)[1]);
+  // The page is deeper on a phone. The trip is measured on one fixed size, so the same route always scores the same.
+  const spot = (i) => (i < 0 ? TRUCK : at[i]), far = (a, b) => Math.hypot(spot(a)[0] - spot(b)[0], (spot(a)[1] - spot(b)[1]) * 70);
   const round = (list) => [...list, -1].reduce(([sum, from], to) => [sum + far(from, to), to], [0, -1])[0];
   const shortest = () => {
     let best = null, least = Infinity;
@@ -45,7 +67,7 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
   };
   const reset = () => {
     wipe();
-    again.hidden = true;
+    again.hidden = share.hidden = true;
     show.hidden = false;
     told.textContent = ask;
   };
@@ -65,6 +87,10 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
     longer = Math.round((round(order) / round(shortest()) - 1) * 100);
     told.textContent = longer ? `Your trip is ${longer}% longer than the shortest one.` : 'You found the shortest trip. Nice.';
     show.hidden = !longer;
+    goes++;
+    // Tracing the answer after being shown it isn't a result.
+    share.hidden = shown;
+    share.dataset.copy = `I planned today’s seven trees on parthivpaul.me. ${longer ? `My trip was ${longer}% longer than the shortest one.` : `I found the shortest trip${goes === 1 ? ' on my first go' : ` in ${goes} goes`}.`} Can you beat that? https://parthivpaul.me/#plan`;
     leap({ long: 0.45, high: 9, land: () => {
       draw(at.length, i, -1);
       last = -1;
@@ -75,7 +101,8 @@ export const planDay = ({ $, $$, page, view, leap, toss }) => {
   const demo = () => {
     const mine = longer, best = shortest();
     wipe();
-    showing = true;
+    showing = shown = true;
+    share.hidden = true;
     // The button is about to go, so whoever pressed it with a key waits on the page itself.
     page.say.tabIndex = -1;
     if (page.say.contains(document.activeElement)) page.say.focus({ preventScroll: true });
