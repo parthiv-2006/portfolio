@@ -8,6 +8,24 @@
     "about": "Computer science at the University of Toronto. Joining Interac in January.",
     "photoAlt": "Parthiv Paul, smiling, in a grey knit sweater."
   },
+  "glance": [
+    {
+      "fact": "2 hours down to under 20 minutes",
+      "what": "Daily crew planning at Velox Systems"
+    },
+    {
+      "fact": "7 people",
+      "what": "The team I led for Harvard Business School Foundry"
+    },
+    {
+      "fact": "88 applicants, 2 hires",
+      "what": "Co-hired at Google Developer Groups"
+    },
+    {
+      "fact": "23 of 23 problems found",
+      "what": "LeaseGuard, on clauses I labelled myself"
+    }
+  ],
   "leaseguard": {
     "heading": "My lease checker flagged all 23 problem clauses and none of the 22 fair ones."
   },
@@ -23,57 +41,195 @@
   },
   "experience": {
     "heading": "Experience",
+    "groups": [
+      [
+        "now",
+        "Now and recent"
+      ],
+      [
+        "campus",
+        "On campus"
+      ],
+      [
+        "before",
+        "Before that"
+      ]
+    ],
     "items": [
       {
         "org": "Interac",
-        "role": "Incoming Business Systems & AI Intern",
+        "group": "now",
+        "role": "Incoming Business Systems & AI Intern, Product Foundation",
         "dates": "Jan to Apr 2027",
-        "detail": "I’ll help improve how API specifications get reviewed, including testing an AI proof of concept."
+        "big": "Starting in January",
+        "lead": "I start in January on the Product Foundation team, in Money Movement.",
+        "did": [
+          "I’ll work with business systems analysts, product partners and developers to see how API specifications get reviewed today.",
+          "Then I’ll build and test an AI proof of concept that flags gaps in a specification, with people checking what it finds."
+        ]
       },
       {
         "org": "Harvard Business School Foundry",
+        "group": "now",
         "role": "Team Lead, UofT course project",
         "dates": "Sep to Dec 2026",
-        "detail": "Ran the weekly client meetings, the backlog and release planning. Our third release shipped on time, and course staff nominated us as a top team for UofT’s CS Project Showcase."
-      },
-      {
-        "org": "UofT Blueprint",
-        "role": "Senior Developer",
-        "dates": "Aug 2026 to present",
-        "detail": "On a student team building a box score tracker for Canada Basketball."
-      },
-      {
-        "org": "Google Developer Groups, UofT",
-        "role": "Technology Executive",
-        "dates": "Aug 2026 to present",
-        "detail": "Co-hired two associates from 88 applicants and manage their work."
-      },
-      {
-        "org": "Applied Optimal",
-        "role": "Full-Stack Developer, Contract",
-        "dates": "Jul to Sep 2026",
-        "detail": "Wrote up a non-technical client’s pricing rules as requirements and walked them through acceptance testing."
+        "big": "7 people, 3 releases",
+        "lead": "I led a team of seven building a tool to replace the spreadsheets staff used to match founders with mentors.",
+        "did": [
+          "Interviewed Foundry staff and mapped how they matched 30 to 60 founders with 40 to 80 mentors by hand.",
+          "Wrote the product spec and user stories around the three kinds of meetings they already ran: office hours, recurring matches and one-off requests.",
+          "Ran the weekly client meetings and turned what came up into a prioritized backlog.",
+          "Decided what went into each of the three releases, and what had to wait.",
+          "Gave every task in the third release an owner and acceptance criteria before anyone started on it."
+        ],
+        "result": "The third release shipped on time with everything we’d planned, and course staff nominated us as a top team for UofT’s CS Project Showcase.",
+        "href": "/work/foundry",
+        "link": "How we built it"
       },
       {
         "org": "Velox Systems",
+        "group": "now",
         "role": "Software Engineer",
         "dates": "Jul to Sep 2026",
-        "detail": "Worked directly with the operations supervisor as the only developer on the project."
+        "big": "2 hours down to 20 minutes",
+        "lead": "An operations supervisor spent about two hours a day planning crews. I was the only developer on the tool that took it over.",
+        "did": [
+          "Mapped how the supervisor planned each day, by hand and in an older tool, and turned it into requirements for a route planner.",
+          "Analyzed a registry of several thousand city trees in Python and Excel to set the planning rules.",
+          "Replaced both the manual work and the older tool, instead of adding a third way to do it.",
+          "Designed offline updates, because crews often work without signal."
+        ],
+        "result": "Daily planning went from about 2 hours to under 20 minutes. Crew leads were using it for daily scheduling within 3 weeks."
+      },
+      {
+        "org": "Applied Optimal",
+        "group": "now",
+        "role": "Full-Stack Developer, Contract",
+        "dates": "Jul to Sep 2026",
+        "big": "Every pricing rule, tested",
+        "lead": "I led several of the client meetings and turned a non-technical client’s pricing rules into working software.",
+        "did": [
+          "Met with the client twice a week, showed them working builds and led several of the meetings myself.",
+          "Turned their pricing rules into written requirements and Jira tickets for a team of three developers.",
+          "Built the move from free trial to paid plan: fees by member count, Stripe checkout, reminders and 130 automated tests.",
+          "Coordinated the launch."
+        ],
+        "result": "Before launch, I walked the client through acceptance testing of every pricing rule."
       },
       {
         "org": "GenLedge",
+        "group": "now",
         "role": "Software Developer, Contract",
         "dates": "Mar to May 2026",
-        "detail": "Built the Stripe connection that lets AI accounting agents look up live payment data."
+        "big": "Payments that file themselves",
+        "lead": "I connected Stripe to a team of AI accounting agents, so they could work from live payment data.",
+        "did": [
+          "Built 12 tools the agents can use to look up charges, invoices, subscriptions and disputes.",
+          "Built the part that checks each payment event is genuine and sends it to the right agent. It handles 12 types of event."
+        ],
+        "result": "Payment events turned into general ledger entries automatically."
+      },
+      {
+        "org": "UofT Blueprint",
+        "group": "campus",
+        "role": "Senior Developer",
+        "dates": "Aug 2026 to present",
+        "big": "For Canada Basketball",
+        "lead": "I’m on a student team building a box score tracker for Canada Basketball, a non-profit.",
+        "did": [
+          "Built the form for recording what happens in a game, play by play.",
+          "Built the downloads for camp, player and game data, so it can be opened in a spreadsheet.",
+          "Set up the form styles the rest of the app uses. We work in two-week sprints."
+        ]
+      },
+      {
+        "org": "Google Developer Groups, UofT",
+        "group": "campus",
+        "role": "Technology Executive",
+        "dates": "Aug 2026 to present",
+        "big": "88 applicants, 2 hires",
+        "lead": "I co-hired two associates from 88 applicants, and I manage their work.",
+        "did": [
+          "Turn what the club needs into prioritized tickets, and check in with both associates every week.",
+          "Build and look after the chapter’s website.",
+          "Wrote the setup and contributing guides, so a new person can get going without me.",
+          "Ran setup for Shipaton, which more than 90 students came to."
+        ]
       },
       {
         "org": "University of Toronto",
-        "role": "Computer science",
-        "dates": "Graduating 2028",
-        "detail": "Dean’s List both years."
+        "group": "campus",
+        "role": "Honours BSc, Computer Science Specialist, Co-op",
+        "dates": "Sep 2024 to Apr 2028",
+        "big": "Dean’s List, both years",
+        "lead": "I’m in third year, and I’ve made the Dean’s List in both years I’ve finished.",
+        "did": [
+          "J.S. McLean Scholarship.",
+          "This fall: databases, algorithms and software engineering."
+        ]
+      },
+      {
+        "org": "Outamation",
+        "group": "before",
+        "role": "AI and Automation Extern",
+        "dates": "May to Aug 2025",
+        "lead": "Built a tool that answers questions about mortgage documents, and made what it finds about 25% more relevant on a set of test questions."
+      },
+      {
+        "org": "Chester-Hill Solutions",
+        "group": "before",
+        "role": "Software QA Tester, Intern",
+        "dates": "Jun to Nov 2024",
+        "lead": "Automated tests for more than 50 user flows, which cut down the checking people did by hand before each release."
+      },
+      {
+        "org": "Ontario Liberal Party",
+        "group": "before",
+        "role": "Front-End Developer",
+        "dates": "May to Sep 2023",
+        "lead": "Built parts of the website in React and brought pages up to accessibility standards (WCAG 2.1)."
       }
     ],
     "skills": "I use Jira, Excel, SQL and Python."
+  },
+  "plan": {
+    "heading": "Two hours a day, down to under 20 minutes.",
+    "lead": "That’s what my route planner did for daily crew planning at Velox Systems.",
+    "ask": "Your turn. Tap all seven trees in the best order.",
+    "note": "This one’s a toy. The real planner worked from several thousand city trees.",
+    "stops": [
+      "far left",
+      "back left",
+      "middle",
+      "back right",
+      "far right",
+      "front right",
+      "front left"
+    ]
+  },
+  "first": {
+    "heading": "What ships first?",
+    "lead": "All four were reasonable requests on Foundry. They couldn’t all go first.",
+    "ask": "Which would you ship first?",
+    "right": "That’s the one I shipped first. The other three only work once there are ratings, so I scheduled them for a later release.",
+    "cards": [
+      {
+        "name": "Edit a rating",
+        "no": "Down it goes. There’s nothing to edit yet. What has to be there first?"
+      },
+      {
+        "name": "Reminder emails",
+        "no": "Down it goes. There’s nothing to remind anyone about yet. What has to be there first?"
+      },
+      {
+        "name": "Private ratings",
+        "first": true
+      },
+      {
+        "name": "Mentor averages",
+        "no": "Down it goes. There’s nothing to average yet. What has to be there first?"
+      }
+    ]
   },
   "contact": {
     "email": "parthiv.paul@mail.utoronto.ca",
