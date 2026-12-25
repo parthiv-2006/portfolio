@@ -6,6 +6,7 @@ import home from '../data/home.json';
 import clauses from '../data/clauses.json';
 import me from '../assets/parthiv.webp';
 import JobPic from './JobPic.astro';
+import Logo from './Logo.astro';
 import { getWork } from '../data/work';
 
 const { hero, glance, leaseguard, foundry, angler, experience, plan, first, needs, hobbies, contact, summary } = home;
@@ -28,6 +29,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
     <p class="lead">{hero.goal}</p>
     <p class="small">{hero.about}</p>
     <p class="go"><button class="button turn book-only">Open the book</button> <a class="flat-button" href={contact.resume}>See my resume</a> <a class="flat-only" href={`mailto:${contact.email}`}>Email me</a></p>
+    <p class="quick book-only"><a href="/?plain">Skip the book, read the plain version</a></p>
     <div class="choose book-only">
       <p class="small">Who’s reading? Pick an outfit on the book.</p>
       <button data-pick="hiring">I’m hiring</button>
@@ -45,7 +47,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
       {jobs.map((r, i) => (
         <li data-paper={papers[i]}>
           {(!i || r.group !== jobs[i - 1].group) && <p class="flat-only group">{label[r.group]}</p>}
-          <div class="who-when"><h3>{r.org}</h3><p class="what">{r.role}</p><p class="when">{r.dates}</p></div>
+          <div class="who-when"><Logo id={r.logo} /><h3>{r.org}</h3><p class="what">{r.role}</p><p class="when">{r.dates}</p></div>
           <span class="flat-only node"><JobPic id={r.pic!} /></span>
           <div class="story">
             <p class="gist">{r.lead}</p>
@@ -60,7 +62,7 @@ const foot = ['', `Resume: ${new URL(contact.resume, Astro.site)}`, `Email: ${co
         <div class="who-when book-only"><h3>{label.before}</h3><p class="what">Three earlier roles</p><p class="when">2023 to 2025</p></div>
         <span class="flat-only node"><JobPic id="papers" /></span>
         <div class="story earlier">
-          {before.map((r) => <div><h4>{r.org}</h4><p class="what">{r.role}</p><p class="when">{r.dates}</p><p>{r.lead}</p></div>)}
+          {before.map((r) => <div><Logo id={r.logo} /><h4>{r.org}</h4><p class="what">{r.role}</p><p class="when">{r.dates}</p><p>{r.lead}</p></div>)}
         </div>
       </li>
     </ul>

@@ -4,12 +4,14 @@
 import home from '../data/home.json';
 import clauses from '../data/clauses.json';
 import { portrait } from '../data/face';
+import JobPic from './JobPic.astro';
+import Logo from './Logo.astro';
 
 interface Props { photo: string }
 const { photo } = Astro.props;
 const { leaseguard, foundry, experience, plan, first, needs, hobbies } = home;
 // The drawer. The three earliest jobs share a folder.
-const files = [...experience.items.filter((r) => r.group !== 'before'), { org: 'Before that', big: 'Three earlier roles' }];
+const files = [...experience.items.filter((r) => r.group !== 'before'), { org: 'Before that', big: 'Three earlier roles', pic: 'papers', logo: undefined }];
 
 const { dots, gap } = await portrait(44);
 const face = dots.filter((d) => d.weight > 2).map(({ x, y, weight }) => {
@@ -103,7 +105,7 @@ const strings = [0, 1, 2, 3, 4, 5];
     <div class="page leaf" data-leaf="experience">
       <div class="face ground pink"></div>
       {files.map((r, i) => (
-        <div class:list={['layer folder', papers[i], `pos${i % 3}`]} style={`--at:${(0.87 - i * 0.088).toFixed(3)}`}><div class="pull"><b><span>{r.org}</span></b><i><em>{r.big}</em></i><u><span class="mouse">{experience.how.mouse}</span><span class="touch">{experience.how.touch}</span></u></div></div>
+        <div class:list={['layer folder', papers[i], `pos${i % 3}`]} style={`--at:${(0.87 - i * 0.088).toFixed(3)}`}><div class="pull"><b>{r.logo ? <Logo id={r.logo} mark /> : <span class="logo mark"><JobPic id={r.pic!} /></span>}<span>{r.org}</span></b><i><em>{r.big}</em></i><u><span class="mouse">{experience.how.mouse}</span><span class="touch">{experience.how.touch}</span></u></div></div>
       ))}
       <svg class="shade thread ink" style="--at:.055" viewBox="0 0 100 26"><path /></svg>
       <div class="layer thread ink" style="--at:.055"><svg viewBox="0 0 100 26"><path /></svg><i class="grab"></i></div>
